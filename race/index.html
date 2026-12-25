@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/race/">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Porto Notte: a night street race in VR</title>
+<meta name="description" content="A Formula-style VR racing game that runs in the browser. Hold the wheel, learn the car, race the city.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23d40a1a'/%3E%3Cpath d='M4 12V4h5a2.5 2.5 0 010 5H6' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+html,body{margin:0;height:100%;background:#05060d;color:#e9ebf5;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none}
+canvas{display:block;width:100%;height:100%;outline:none}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#05060d;transition:opacity .5s}
+#load h1{font-size:clamp(34px,8vw,84px);margin:0;letter-spacing:.02em}
+#bar{width:min(420px,70vw);height:6px;background:#1b1e30;border-radius:3px;overflow:hidden}
+#fill{height:100%;width:0;background:#d40a1a;transition:width .2s}
+#msg{color:#a9afc8;font-size:16px;max-width:36em;text-align:center;padding:0 20px;line-height:1.5}
+</style>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Your browser does not support canvas.</canvas>
+<div id="load"><h1>PORTO NOTTE</h1><div id="bar"><div id="fill"></div></div><div id="msg">Warming the tyres...</div></div>
+<script>
+// Godot's WebXR layer exposes neither controller haptics nor foveation, so both are bridged here.
+(function(){
+  var session=null, layers=[], fov=0.7;
+  window.pnHapticCount=0;
+  window.pnHaptic=function(hand,amp,ms){
+    if(!session) return;
+    for(var s of session.inputSources){
+      if(s.handedness!==hand||!s.gamepad) continue;
+      var h=(s.gamepad.hapticActuators&&s.gamepad.hapticActuators[0])||null;
+      try{ if(h&&h.pulse){h.pulse(amp,ms);window.pnHapticCount++;}
+        else if(s.gamepad.vibrationActuator){s.gamepad.vibrationActuator.playEffect('dual-rumble',{duration:ms,strongMagnitude:amp,weakMagnitude:amp});window.pnHapticCount++;} }catch(e){}
+    }
+  };
+  function setFov(l){try{if(l&&'fixedFoveation' in l)l.fixedFoveation=fov;}catch(e){}}
+  window.pnFoveate=function(v){fov=v;layers.forEach(setFov);};
+  if(navigator.xr&&navigator.xr.requestSession){
+    var rs=navigator.xr.requestSession.bind(navigator.xr);
+    navigator.xr.requestSession=function(m,o){return rs(m,o).then(function(s){session=s;layers=[];s.addEventListener('end',function(){session=null;layers=[];});return s;});};
+  }
+  if(window.XRWebGLBinding&&XRWebGLBinding.prototype.createProjectionLayer){
+    var cp=XRWebGLBinding.prototype.createProjectionLayer;
+    XRWebGLBinding.prototype.createProjectionLayer=function(o){var l=cp.call(this,o);layers.push(l);setFov(l);return l;};
+  }
+  if(window.XRWebGLLayer){
+    var L=window.XRWebGLLayer;
+    window.XRWebGLLayer=new Proxy(L,{construct:function(T,a){var l=new T(...a);layers.push(l);setFov(l);return l;}});
+  }
+})();
+</script>
+<script src="index.js"></script>
+<script>
+(function(){
+  var cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1793000,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, fill=document.getElementById('fill'), msg=document.getElementById('msg'), load=document.getElementById('load');
+  function fail(e){msg.textContent=e&&e.message||String(e);console.error(e);}
+  var missing=Engine.getMissingFeatures({threads:false});
+  if(missing.length){fail('This browser is missing: '+missing.join(', '));return;}
+  new Engine(cfg).startGame({onProgress:function(c,t){if(t>0){fill.style.width=(100*c/t)+'%';if(c>=t)msg.textContent='Building the city...';}}})
+    .then(function(){load.style.opacity=0;setTimeout(function(){load.remove();},500);document.getElementById('canvas').focus();},fail);
+})();
+</script>
+</body>
+</html>
+
