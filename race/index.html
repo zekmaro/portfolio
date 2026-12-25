@@ -51,10 +51,23 @@ canvas{display:block;width:100%;height:100%;outline:none}
   }
 })();
 </script>
+<script>
+// Headset browsers keep pages alive for days. When a newer build is online, reload, but never during a VR session.
+window.pnBuild='25 Dec 16:11';
+(function(){var xr=0,busy=false;
+  if(navigator.xr&&navigator.xr.requestSession){var rs=navigator.xr.requestSession.bind(navigator.xr);
+    navigator.xr.requestSession=function(){return rs.apply(null,arguments).then(function(s){xr++;s.addEventListener('end',function(){xr--;setTimeout(check,300);});return s;});};}
+  function check(){if(busy||xr||document.hidden)return;busy=true;
+    fetch('index.version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){busy=false;t=t.trim();
+      if(!t||t===window.pnBuild||xr)return;
+      if(sessionStorage.pnTried===t)return;sessionStorage.pnTried=t;location.reload();}).catch(function(){busy=false;});}
+  document.addEventListener('visibilitychange',check);window.addEventListener('pageshow',check);window.addEventListener('focus',check);
+})();
+</script>
 <script src="index.js"></script>
 <script>
 (function(){
-  var cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3610212,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, fill=document.getElementById('fill'), msg=document.getElementById('msg'), load=document.getElementById('load');
+  var cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3610276,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, fill=document.getElementById('fill'), msg=document.getElementById('msg'), load=document.getElementById('load');
   function fail(e){msg.textContent=e&&e.message||String(e);console.error(e);}
   var missing=Engine.getMissingFeatures({threads:false});
   if(missing.length){fail('This browser is missing: '+missing.join(', '));return;}
