@@ -54,7 +54,7 @@ canvas{display:block;width:100%;height:100%;outline:none}
 </script>
 <script>
 // Headset browsers keep pages alive for days. When a newer build is online, reload, but never during a VR session.
-window.pnBuild='27 Dec 16:14';
+window.pnBuild='27 Dec 16:50';
 (function(){var xr=0,busy=false;
   if(navigator.xr&&navigator.xr.requestSession){var rs=navigator.xr.requestSession.bind(navigator.xr);
     navigator.xr.requestSession=function(){return rs.apply(null,arguments).then(function(s){xr++;s.addEventListener('end',function(){xr--;setTimeout(check,300);});return s;});};}
@@ -65,10 +65,10 @@ window.pnBuild='27 Dec 16:14';
   document.addEventListener('visibilitychange',check);window.addEventListener('pageshow',check);window.addEventListener('focus',check);
 })();
 </script>
-<script src="pn-1227161425.js"></script>
+<script src="pn-1227165032.js"></script>
 <script>
 (function(){
-  var cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"pn-1227161425","experimentalVK":false,"fileSizes":{"pn-1227161425.pck":21047100,"pn-1227161425.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, fill=document.getElementById('fill'), msg=document.getElementById('msg'), load=document.getElementById('load');
+  var cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"pn-1227165032","experimentalVK":false,"fileSizes":{"pn-1227165032.pck":21047740,"pn-1227165032.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, fill=document.getElementById('fill'), msg=document.getElementById('msg'), load=document.getElementById('load');
   function fail(e){msg.textContent=e&&e.message||String(e);console.error(e);}
   var missing=Engine.getMissingFeatures({threads:false});
   if(missing.length){fail('This browser is missing: '+missing.join(', '));return;}
