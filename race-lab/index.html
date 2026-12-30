@@ -22,6 +22,23 @@ canvas{display:block;width:100%;height:100%;outline:none}
 <canvas id="canvas" tabindex="0">Your browser does not support canvas.</canvas>
 <div id="load"><h1>SWITCHBACK</h1><div id="bar"><div id="fill"></div></div><div id="msg">Warming the tyres...</div></div>
 <script>
+// Loud moments (crash + rock + engine) add up to more than the speakers can play and would crackle: everything goes through a limiter.
+(() => { const link = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (to, ...a) {
+    if (!(to instanceof AudioDestinationNode) || this.pnLast) return link.call(this, to, ...a);
+    const c = this.context;
+    if (!c.pnIn) { const l = c.createDynamicsCompressor(), g = c.createGain(); g.pnLast = true;
+      l.threshold.value = -5; l.knee.value = 4; l.ratio.value = 20; l.attack.value = 0.001; l.release.value = 0.12;
+      g.gain.value = 0.72; link.call(l, g); g.connect(to); c.pnIn = l; }   // 0.72 takes back the gain the browser adds by itself
+    link.call(this, c.pnIn, ...a); return to; };
+  // The layers of a song are started one after the other; "now" can differ by a few milliseconds between them, so they share one start time.
+  const go = AudioBufferSourceNode.prototype.start; let at = 0, said = -1e9;
+  AudioBufferSourceNode.prototype.start = function (when = 0, ...a) {
+    if (when || !(this.buffer?.duration > 30)) return go.call(this, when, ...a);
+    const n = performance.now(); if (n - said > 40) at = this.context.currentTime + 0.05;
+    said = n; return go.call(this, at, ...a); }; })();
+</script>
+<script>
 // Godot's WebXR layer exposes neither controller haptics nor foveation, so both are bridged here.
 (function(){
   var session=null, layers=[], fov=0.7;
@@ -53,7 +70,7 @@ canvas{display:block;width:100%;height:100%;outline:none}
 </script>
 <script>
 // Headset browsers keep pages alive for days. When a newer build is online, reload, but never during a VR session.
-window.pnLab=true;window.pnBuild='30 Dec 14:40';
+window.pnLab=true;window.pnBuild='30 Dec 15:30';
 (function(){var xr=0,busy=false;
   if(navigator.xr&&navigator.xr.requestSession){var rs=navigator.xr.requestSession.bind(navigator.xr);
     navigator.xr.requestSession=function(){return rs.apply(null,arguments).then(function(s){xr++;s.addEventListener('end',function(){xr--;setTimeout(check,300);});return s;});};}
@@ -64,10 +81,10 @@ window.pnLab=true;window.pnBuild='30 Dec 14:40';
   document.addEventListener('visibilitychange',check);window.addEventListener('pageshow',check);window.addEventListener('focus',check);
 })();
 </script>
-<script src="pn-1230144055.js"></script>
+<script src="pn-1230153030.js"></script>
 <script>
 (function(){
-  var cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"pn-1230144055","experimentalVK":false,"fileSizes":{"pn-1230144055.pck":31860432,"pn-1230144055.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, fill=document.getElementById('fill'), msg=document.getElementById('msg'), load=document.getElementById('load');
+  var cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"pn-1230153030","experimentalVK":false,"fileSizes":{"pn-1230153030.pck":36275172,"pn-1230153030.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, fill=document.getElementById('fill'), msg=document.getElementById('msg'), load=document.getElementById('load');
   function fail(e){msg.textContent=e&&e.message||String(e);console.error(e);}
   var missing=Engine.getMissingFeatures({threads:false});
   if(missing.length){fail('This browser is missing: '+missing.join(', '));return;}
