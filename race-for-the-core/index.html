@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Race for the Core: a VR racing game about a city that went dark</title>
+<meta name="description" content="Eight cars started the race. Then the city went dark, and only you came back. Play chapter 1 in your browser, with a VR headset or a keyboard.">
+<meta name="theme-color" content="#07060d">
+<link rel="canonical" href="https://arama.dev/race-for-the-core">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arama.dev/race-for-the-core">
+<meta property="og:title" content="Race for the Core">
+<meta property="og:description" content="Eight cars started. The city went dark. They say you did it. Play chapter 1 in your browser, in VR or on a keyboard.">
+<meta property="og:image" content="https://arama.dev/race-for-the-core/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307060d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2327caff'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4' fill='none' stroke='%23ff2d92' stroke-width='2' transform='rotate(-18 16 16)'/%3E%3C/svg%3E">
+<link rel="preload" href="/race-for-the-core/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Saira XC";src:url("/race-for-the-core/fonts/display.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Saira;src:url("/race-for-the-core/fonts/body.woff2") format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
+:root{--night:#07060d;--wet:#110f1d;--line:#2a2540;--paper:#f3effa;--dim:#aca4c2;--pink:#ff2d92;--cyan:#27caff;--sodium:#ff9824;
+  --pad:clamp(20px,5vw,84px);--big:"Saira XC","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--night);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{color:var(--paper);font:400 clamp(17px,1.15vw,20px)/1.55 Saira,system-ui,sans-serif;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--big);font-weight:800;text-transform:uppercase;line-height:.86;letter-spacing:-.005em;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+#city{position:fixed;left:0;bottom:0;width:100%;height:52vh;z-index:0;pointer-events:none}
+main,footer,header{position:relative;z-index:1}
+
+.go,.film{display:inline-flex;align-items:center;gap:.6em;min-height:58px;padding:0 1.35em;font:700 1.12rem/1 Saira,sans-serif;font-stretch:88%;text-decoration:none;border:0;cursor:pointer;color:inherit;white-space:nowrap}
+.go{background:var(--pink);color:#16000b;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);padding-right:1.9em;transition:background .15s}
+.go:hover{background:#ff64ae}
+.film{background:#07060db8;box-shadow:inset 0 0 0 2px #f3effa55;transition:box-shadow .15s}
+.film:hover{box-shadow:inset 0 0 0 2px var(--paper)}
+.film i{width:0;height:0;border:8px solid transparent;border-left:13px solid var(--cyan);border-right:0}
+.acts{display:flex;flex-wrap:wrap;gap:14px}
+
+/* opening */
+.open{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(28px,5vh,60px);overflow:hidden;background:var(--night)}
+.open video,.open .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.open::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07060d66 0,#07060d00 24%,#07060d00 42%,#07060dd9 82%,#07060d 100%)}
+.open>div{position:relative;z-index:1}
+h1{font-size:clamp(74px,min(17.5vw,34vh),340px);margin-left:-.03em;text-shadow:0 0 60px #07060d99}
+h1 span{display:block}
+.under{display:grid;grid-template-columns:minmax(0,36em) auto;gap:22px 60px;align-items:end;justify-content:space-between;margin-top:22px}
+.lead{font-size:clamp(18px,1.5vw,25px);line-height:1.42;font-weight:500}
+.where{color:var(--dim);font-size:.94rem;margin-top:12px}
+
+/* what happened */
+.night{padding:22vh var(--pad) 34vh}
+.night p{font:800 clamp(42px,8.2vw,150px)/.9 var(--big);text-transform:uppercase;max-width:11.5em;margin-bottom:.5em;text-wrap:balance;opacity:.16;transition:opacity .5s}
+.night p.on{opacity:1}
+.night p:nth-child(even){margin-left:auto;text-align:right}
+.night b{font-weight:800;color:var(--cyan)}.night .you{color:var(--pink)}
+
+section{padding:0 var(--pad)}
+h2{font-size:clamp(54px,8.6vw,158px)}
+.say{max-width:34em;color:#e4dff0;text-shadow:0 0 10px var(--night),0 0 22px var(--night),0 0 34px var(--night)}
+
+/* sliding */
+.slide{padding-bottom:18vh}
+.slide header{display:grid;grid-template-columns:auto minmax(0,30em);gap:20px 70px;align-items:end;justify-content:space-between;margin-bottom:34px}
+.road{position:relative;background:var(--wet);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.road canvas{display:block;width:100%;height:clamp(300px,44vw,560px)}
+.road button{position:absolute;left:50%;bottom:26px;translate:-50% 0;min-height:64px;padding:0 1.8em;border:0;background:var(--paper);color:var(--night);font:700 1.15rem/1 Saira,sans-serif;font-stretch:88%;cursor:pointer;touch-action:none;-webkit-touch-callout:none;white-space:nowrap}
+.road button.held{background:var(--c,var(--paper))}
+.lamps{position:absolute;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);top:clamp(16px,3vw,34px);display:grid;grid-template-columns:1fr 1.25fr 1.5fr;gap:6px}
+.lamps div{height:12px;background:#ffffff1c;overflow:hidden}
+.lamps div i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--c)}
+.lamps span{font-size:.9rem;color:var(--dim)}
+.lamps span.lit{color:var(--c)}
+.won{position:absolute;right:clamp(16px,4vw,60px);top:50%;margin-top:-.5em;font:800 clamp(40px,7.4vw,118px)/1 var(--big);text-transform:uppercase;opacity:0;pointer-events:none}
+
+/* hands */
+.hands{padding-bottom:20vh}
+.hands .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:start;margin-top:34px}
+.hands .shot{aspect-ratio:16/10;object-fit:cover;width:100%;height:auto;background:var(--wet)}
+.pick{display:flex;gap:26px;margin-bottom:14px}
+.pick button{background:none;border:0;padding:8px 0 10px;color:var(--dim);font:700 1.1rem/1 Saira,sans-serif;font-stretch:88%;cursor:pointer;border-bottom:3px solid transparent}
+.pick button[aria-selected=true]{color:var(--paper);border-color:var(--cyan)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:0 26px}
+dt,dd{padding:11px 0;border-top:1px solid var(--line)}
+dt{font-weight:700}
+dd{color:#d6d0e4;margin:0}
+.plate{background:#07060dd9;padding:4px 20px 12px}
+
+/* missions */
+.chapter{padding-bottom:24vh}
+.chapter .say{margin:22px 0 44px}
+.jobs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:54px clamp(18px,2.4vw,40px);list-style:none;padding:0}
+.jobs li{grid-column:span 5}
+.jobs li:nth-child(1){grid-column:span 12}.jobs li:nth-child(2),.jobs li:nth-child(5){grid-column:span 7}
+.jobs .clip{position:relative;overflow:hidden;background:var(--wet)}
+.jobs video{width:100%;height:clamp(230px,30vw,520px);object-fit:cover}
+.jobs li:first-child video{height:clamp(240px,46vw,760px)}
+.jobs h3{font-size:clamp(40px,4.6vw,84px);margin:16px 0 8px}
+.jobs p{max-width:33em;color:#d6d0e4}
+
+/* end */
+.last{min-height:112vh;padding-top:12vh;padding-bottom:40vh}
+.last h2{font-size:clamp(66px,13.5vw,250px);margin-bottom:.16em}
+.last .say{margin-bottom:28px}
+.need{display:none;margin-top:16px;color:var(--sodium);max-width:30em}
+footer{padding:22px var(--pad);display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between;background:var(--night);border-top:1px solid var(--line);font-size:.94rem;color:var(--dim)}
+footer a{color:var(--paper)}
+
+dialog{border:0;padding:0;background:#000;width:min(1280px,94vw);max-width:none;margin:auto;color:var(--paper);overflow:visible}
+dialog::backdrop{background:#040309ee}
+dialog video{width:100%;height:auto;aspect-ratio:16/9;max-height:86vh}
+dialog button{position:absolute;right:0;top:-52px;min-height:44px;background:none;border:0;color:inherit;font:700 1rem Saira,sans-serif;cursor:pointer}
+
+@media (max-width:860px){
+  .under,.slide header,.hands .grid{grid-template-columns:minmax(0,1fr)}
+  .jobs li,.jobs li:nth-child(n){grid-column:span 12}
+  .jobs video,.jobs li:first-child video{height:56vw}
+  .night{padding-top:14vh}
+  .night p:nth-child(even){text-align:left;margin-left:0}
+  .road canvas{height:400px}
+  .won{top:19%}
+}
+@media (max-width:860px) and (pointer:coarse){.need{display:block}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.night p{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="city" aria-hidden="true"></canvas>
+<main>
+
+<div class="open">
+  <video id="hero" muted loop playsinline preload="auto" poster="/race-for-the-core/media/hero.jpg" aria-label="Driving through the neon city from inside the cockpit"><source src="/race-for-the-core/media/hero.mp4" type="video/mp4"></video>
+  <div>
+    <h1><span>Race for</span><span>the Core</span></h1>
+    <div class="under">
+      <div>
+        <p class="lead">Eight cars started tonight. Then the whole city went dark, and only you came back. Now every screen says you did it.</p>
+        <p class="where">Runs in the browser. VR headset or keyboard.</p>
+      </div>
+      <div class="acts"><a class="go" href="/race-lab">Play chapter 1</a><button class="film" data-film><i></i>Watch the trailer</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="night" id="night">
+  <p>One battery runs the whole city. <b>They call it the Core.</b></p>
+  <p>Tonight, somebody took it.</p>
+  <p>Seven racers never came home.</p>
+  <p class="you">You did. So they are hunting you.</p>
+</div>
+
+<section class="slide">
+  <header>
+    <h2>Slide long.<br>Leave fast.</h2>
+    <p class="say">You almost never brake. Throw the car into the bend, hold the slide, and it charges: blue, orange, pink. Straighten up and it all comes out at once.</p>
+  </header>
+  <div class="road" id="road">
+    <canvas id="drift" role="img" aria-label="The car sliding along a wet road"></canvas>
+    <div class="lamps" aria-hidden="true">
+      <div style="--c:#36a6ff"><i></i></div><div style="--c:#ff9824"><i></i></div><div style="--c:#ff2d92"><i></i></div>
+      <span style="--c:#36a6ff">Push</span><span style="--c:#ff9824">Kick</span><span style="--c:#ff2d92">Hold on</span>
+    </div>
+    <div class="won" id="won" aria-live="polite"></div>
+    <button id="hold" type="button">Hold to slide</button>
+  </div>
+</section>
+
+<section class="hands">
+  <h2>Both hands<br>on the wheel</h2>
+  <div class="grid">
+    <video class="shot loop" muted loop playsinline preload="none" poster="/race-for-the-core/media/hands.jpg" data-src="/race-for-the-core/media/hands.mp4" aria-label="The view from the driver's seat"></video>
+    <div class="plate">
+      <div class="pick" role="tablist" aria-label="Controls">
+        <button role="tab" id="t-vr" aria-controls="p-vr" aria-selected="true">VR headset</button>
+        <button role="tab" id="t-key" aria-controls="p-key" aria-selected="false" tabindex="-1">Keyboard</button>
+      </div>
+      <dl id="p-vr" role="tabpanel" aria-labelledby="t-vr">
+        <dt>Steer</dt><dd>Grip the wheel and turn it. The car only turns when you do.</dd>
+        <dt>Gas</dt><dd>Right trigger</dd>
+        <dt>Slide</dt><dd>Turn in and tap the left trigger</dd>
+        <dt>Attack</dt><dd>Grab an orb beside you and throw it</dd>
+        <dt>Send a shot back</dt><dd>Y, right as the ring closes</dd>
+        <dt>Boost</dt><dd>X</dd>
+        <dt>Slow time</dt><dd>B. Everything slows down, except your hands.</dd>
+      </dl>
+      <dl id="p-key" role="tabpanel" aria-labelledby="t-key" hidden>
+        <dt>Steer</dt><dd>A and D</dd>
+        <dt>Gas</dt><dd>W</dd>
+        <dt>Slide</dt><dd>Turn in and tap S</dd>
+        <dt>Attack</dt><dd>E</dd>
+        <dt>Send a shot back</dt><dd>F, right as the ring closes</dd>
+        <dt>Boost</dt><dd>Shift</dd>
+        <dt>Slow time</dt><dd>Space</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="chapter">
+  <h2>Chapter 1:<br>Torch</h2>
+  <p class="say">Somebody mined the road and left a flame painted on every mine. Five missions to find out who, and no two of them play the same.</p>
+  <ol class="jobs">
+    <li><div class="clip"><video class="loop" muted loop playsinline preload="none" poster="/race-for-the-core/media/m1.jpg" data-src="/race-for-the-core/media/m1.mp4" aria-label="Lights Out gameplay"></video></div>
+      <h3>Lights Out</h3><p>An easy street race against seven others, until the road blows up, the lights go out and the police come for you.</p></li>
+    <li><div class="clip"><video class="loop" muted loop playsinline preload="none" poster="/race-for-the-core/media/m2.jpg" data-src="/race-for-the-core/media/m2.mp4" aria-label="No Witnesses gameplay"></video></div>
+      <h3>No Witnesses</h3><p>Torch's crew races in the dead city. Whoever is last gets blown up, and every bomb takes more of the lights with it.</p></li>
+    <li><div class="clip"><video class="loop" muted loop playsinline preload="none" poster="/race-for-the-core/media/m3.jpg" data-src="/race-for-the-core/media/m3.mp4" aria-label="The Mine Road gameplay"></video></div>
+      <h3>The Mine Road</h3><p>His mines travel by truck, with guards and guns. Stop it before the border and you have your proof.</p></li>
+    <li><div class="clip"><video class="loop" muted loop playsinline preload="none" poster="/race-for-the-core/media/m4.jpg" data-src="/race-for-the-core/media/m4.mp4" aria-label="Rockslide gameplay"></video></div>
+      <h3>Rockslide</h3><p>He blows up the canyon to bury you and the truck. It is right behind you, and it doesn't slow down.</p></li>
+    <li><div class="clip"><video class="loop" muted loop playsinline preload="none" poster="/race-for-the-core/media/m5.jpg" data-src="/race-for-the-core/media/m5.mp4" aria-label="Duel with Torch gameplay"></video></div>
+      <h3>Duel: Torch</h3><p>Nothing gets through his armour. Send his own shots back at him and it opens.</p></li>
+  </ol>
+</section>
+
+<section class="last" id="last">
+  <h2>You're the only one<br>still driving</h2>
+  <p class="say">Chapter 1 is playable right now. No install and no account: open this page in your headset's browser, or play on a computer. The rest of the story is still being built.</p>
+  <div class="acts"><a class="go" id="end" href="/race-lab">Play chapter 1</a><button class="film" data-film><i></i>Watch the trailer</button></div>
+  <p class="need">The game needs a VR headset or a computer with a keyboard. On a phone, watch the trailer and save this page for later.</p>
+</section>
+</main>
+<footer><span>Race for the Core is in development.</span><a href="/">Made by arama.dev</a></footer>
+
+<dialog id="film" aria-label="Trailer"><button type="button" id="shut">Close</button><video id="trailer" controls playsinline preload="none" poster="/race-for-the-core/media/share.jpg"><source src="/race-for-the-core/media/trailer.mp4" type="video/mp4"></video></dialog>
+
+<script>
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches, clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+
+// ---- clips play only while they are on screen
+const eye=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{
+  if(!on){v.pause();return}
+  if(v.dataset.src&&!still){v.src=v.dataset.src;delete v.dataset.src}
+  if(!still) v.play().catch(()=>{});
+}),{rootMargin:'15% 0px'});
+$$('.loop,#hero').forEach(v=>eye.observe(v));
+const lines=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting||e.boundingClientRect.top<0)),{rootMargin:'0px 0px -30% 0px'});
+$$('.night p').forEach(p=>lines.observe(p));
+
+// ---- trailer
+const film=$('#film'), tr=$('#trailer');
+$$('[data-film]').forEach(b=>b.onclick=()=>{film.showModal();tr.play().catch(()=>{})});
+$('#shut').onclick=()=>film.close(); film.onclick=e=>{if(e.target===film)film.close()}; film.addEventListener('close',()=>tr.pause());
+
+// ---- controls, two tabs
+const tabs=$$('[role=tab]');
+const tab=t=>tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on});
+tabs.forEach((t,i)=>{t.onclick=()=>tab(t);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[1-i];tab(n);n.focus()}}});
+
+// ---- the city: every block has its moment to go dark; the Core goes first. One car keeps driving.
+const city=$('#city'), cx=city.getContext('2d'); let W=0,H=0,blocks=[],lit=1,relight=0,carX=-.2,seen=true,lastKey='';
+const rnd=(s=>()=>(s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>14)>>>0)/4294967296))(91);
+const glow=['#ffd9a0','#bfe4ff','#ffc071','#8fb8ff','#ffe9c9'], signs=['#ff2d92','#27caff','#ff9824','#8f5bff','#38ffb0'];
+function build(){
+  const d=Math.min(devicePixelRatio||1,1.5); W=innerWidth; H=Math.round(innerHeight*.52); city.width=W*d; city.height=H*d; cx.setTransform(d,0,0,d,0,0); blocks=[];
+  for(const [z,hmin,hmax,w0] of [[0,.28,.6,64],[1,.16,.42,92]]) for(let x=-20;x<W+20;){
+    const w=w0*(.6+rnd()*.9), h=H*(hmin+rnd()*rnd()*(hmax-hmin)), mid=Math.abs((x+w/2)/W-.5)*2, off=clamp(.30+mid*.34+rnd()*.26,.3,.9), win=[], s=z?7:5, tone=glow[rnd()*5|0];
+    for(let wy=10;wy<h-18;wy+=s*1.9){ if(rnd()<.24) continue; for(let wx=5;wx<w-s;wx+=s*1.5) if(rnd()<.44) win.push([wx,wy,.22+rnd()*.6]); }
+    const pic=document.createElement('canvas'); pic.width=Math.ceil(w*d); pic.height=Math.ceil(h*d); const c=pic.getContext('2d'); c.scale(d,d); c.fillStyle=tone;   // lit windows, drawn once
+    for(const q of win){ c.globalAlpha=q[2]*(z?.72:.42); c.fillRect(q[0],q[1],s,s*.8) }
+    if(z&&rnd()<.55){ c.globalAlpha=.85; c.fillStyle=signs[rnd()*5|0]; c.fillRect(w-5,h*(rnd()*.5+.15),3,h*.3) }
+    blocks.push({x,w,h,z,off,pic}); x+=w+(z?rnd()*30:2);
+  }
+  lastKey='';
+}
+function draw(now){
+  const max=document.documentElement.scrollHeight-innerHeight, p=clamp(scrollY/max), dark=clamp((p-.05)/.72);
+  relight+=((wake?1:0)-relight)*.09; if(relight<.004)relight=0;
+  if(!still&&dark>.05) carX+=.0034; if(carX>1.35) carX=-.35;
+  const key=dark.toFixed(3)+relight.toFixed(2)+(still?'':carX.toFixed(3)); if(key===lastKey) return; lastKey=key;
+  const on=o=>{ const q=o-dark; if(relight>o*.9) return 1; if(q>.03) return 1; if(q<0) return 0; return still?1:(Math.sin(q*900)>0?.9:.12) };
+  cx.clearRect(0,0,W,H);
+  const g=cx.createLinearGradient(0,0,0,H), haze=1-dark*.85+relight*.7; g.addColorStop(0,'#1b0d3300'); g.addColorStop(1,`rgba(74,24,104,${.42*clamp(haze)})`); cx.fillStyle=g; cx.fillRect(0,0,W,H);
+  const base=H-34;
+  // the Core's tower
+  const tx=W*.5, th=H*.70, c=on(.12);
+  cx.fillStyle='#0d0a18'; cx.beginPath(); cx.moveTo(tx-13,base); cx.lineTo(tx-3,base-th+20); cx.lineTo(tx+3,base-th+20); cx.lineTo(tx+13,base); cx.fill();
+  if(c){ const r=cx.createRadialGradient(tx,base-th+12,2,tx,base-th+12,112); r.addColorStop(0,`rgba(39,202,255,${.6*c})`); r.addColorStop(1,'#27caff00'); cx.fillStyle=r; cx.fillRect(tx-112,base-th-100,224,224);
+    cx.fillStyle='#d8f6ff'; cx.globalAlpha=c; cx.beginPath(); cx.arc(tx,base-th+12,7,0,7); cx.fill(); cx.strokeStyle='#27caff'; cx.lineWidth=2.5; cx.beginPath(); cx.ellipse(tx,base-th+12,23,6,-.3,0,7); cx.stroke(); cx.globalAlpha=1 }
+  for(const z of [0,1]) for(const b of blocks) if(b.z===z){
+    const y=base-b.h, a=on(b.off); cx.fillStyle=z?'#0a0813':'#100c1c'; cx.fillRect(b.x,y,b.w,b.h);
+    if(a){ cx.globalAlpha=a; cx.drawImage(b.pic,b.x,y,b.w,b.h); cx.globalAlpha=1 }
+  }
+  cx.fillStyle='#07060d'; cx.fillRect(0,base,W,34); cx.fillStyle='#2a2540'; cx.fillRect(0,base+1,W,1);
+  if(dark>.05){ const x=carX*W, y=base+15, len=170;                       // the last car, and what is after it
+    const t=cx.createLinearGradient(x-len,0,x,0); t.addColorStop(0,'#ff2d9200'); t.addColorStop(1,'#ff2d92'); cx.fillStyle=t; cx.fillRect(x-len,y,len,3);
+    const f=cx.createLinearGradient(x+20,0,x+190,0); f.addColorStop(0,'#fff3d877'); f.addColorStop(1,'#fff3d800'); cx.fillStyle=f; cx.beginPath(); cx.moveTo(x+20,y+1); cx.lineTo(x+190,y-15); cx.lineTo(x+190,y+13); cx.fill();
+    cx.fillStyle='#e0123f'; cx.beginPath(); cx.moveTo(x-2,y+4); cx.lineTo(x+2,y-4); cx.lineTo(x+10,y-3); cx.lineTo(x+25,y+3); cx.lineTo(x+25,y+4); cx.fill();
+    if(dark>.6) for(let i=0;i<3;i++){ const q=x-250-i*54, r=(now/130+i|0)%2, col=r?'255,40,60':'50,110,255', s=cx.createRadialGradient(q,y,1,q,y,46); s.addColorStop(0,`rgba(${col},.9)`); s.addColorStop(1,`rgba(${col},0)`); cx.fillStyle=s; cx.fillRect(q-46,y-46,92,92) } }
+}
+let wake=false; const end=$('#end'); for(const [e,v] of [['pointerenter',1],['focus',1],['pointerleave',0],['blur',0]]) end.addEventListener(e,()=>wake=!!v);
+const spin=t=>{ if(!document.hidden&&scrollY>innerHeight*.25) draw(t); requestAnimationFrame(spin) };
+build(); let wide=innerWidth; addEventListener('resize',()=>{ if(innerWidth!==wide||Math.abs(innerHeight*.52-H)>90){wide=innerWidth;build()} });
+requestAnimationFrame(spin);
+
+// ---- hold to slide
+const road=$('#road'), dc=$('#drift'), d=dc.getContext('2d'), btn=$('#hold'), won=$('#won'), fills=$$('.lamps i'), names=$$('.lamps span'), COL=['#36a6ff','#ff9824','#ff2d92'], AT=[.7,1.6,2.8], WORD=['Blue push','Orange kick','Pink. Go!'], PUSH=[1.1,1.9,2.8];
+let held=false,charge=0,boost=0,boostCol=COL[0],ang=0,pace=1,off=0,sparks=[],view=false,prev=0,DW=0,DH=0;
+const size=()=>{const q=Math.min(devicePixelRatio||1,2);DW=dc.clientWidth;DH=dc.clientHeight;dc.width=DW*q;dc.height=DH*q;d.setTransform(q,0,0,q,0,0)}; size(); addEventListener('resize',size);
+const level=()=>charge>=AT[2]?3:charge>=AT[1]?2:charge>=AT[0]?1:0;
+const press=()=>{held=true;charge=0;btn.classList.add('held');btn.textContent='Let go to boost'};
+const free=()=>{ if(!held)return; held=false; const l=level(); btn.classList.remove('held'); btn.style.removeProperty('--c'); btn.textContent='Hold to slide';
+  if(l){ boost=PUSH[l-1]; boostCol=COL[l-1]; won.textContent=WORD[l-1]; won.style.color=boostCol; won.animate(still?[{opacity:1},{opacity:1},{opacity:0}]:[{opacity:0,transform:'translateX(-30%) skewX(-24deg)'},{opacity:1,transform:'none',offset:.14},{opacity:1,offset:.7},{opacity:0,transform:'translateX(40%) skewX(-24deg)'}],{duration:1300,easing:'cubic-bezier(.2,.8,.3,1)'}) } charge=0 };
+btn.addEventListener('pointerdown',e=>{btn.setPointerCapture(e.pointerId);press()}); for(const e of ['pointerup','pointercancel','lostpointercapture','blur']) btn.addEventListener(e,free);
+btn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)press()}}); btn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')free()}); btn.addEventListener('contextmenu',e=>e.preventDefault());
+new IntersectionObserver(([e])=>view=e.isIntersecting).observe(road);
+const marks=Array.from({length:64},()=>[Math.random(),Math.random(),.3+Math.random()]);
+function race(now){
+  requestAnimationFrame(race); const dt=Math.min((now-prev)/1000,.05); prev=now; if(!view||document.hidden) return;
+  if(held) charge=Math.min(charge+dt,3.2); boost=Math.max(0,boost-dt); const l=level();
+  ang+=((held?-.52:0)-ang)*Math.min(1,dt*7); pace+=(((boost>0?2.7:held?.86:1))-pace)*Math.min(1,dt*(boost>0?9:3)); off+=dt*pace*(still?.12:1)*DW*.95;
+  fills.forEach((f,i)=>{const a=i?AT[i-1]:0; f.style.transform=`scaleX(${clamp((charge-a)/(AT[i]-a))})`; names[i].classList.toggle('lit',l>i)}); if(l) btn.style.setProperty('--c',COL[l-1]);
+  d.fillStyle='#0c0a16'; d.fillRect(0,0,DW,DH); const mid=DH*.5, hw=DH*.25;
+  d.fillStyle='#15121f'; d.fillRect(0,mid-hw,DW,hw*2);
+  for(const [col,y] of [['#ff2d92',mid-hw],['#27caff',mid+hw]]){ const g=d.createLinearGradient(0,y-26,0,y+26); g.addColorStop(0,col+'00'); g.addColorStop(.5,col+'55'); g.addColorStop(1,col+'00'); d.fillStyle=g; d.fillRect(0,y-26,DW,52); d.fillStyle=col; d.fillRect(0,y-2,DW,4) }
+  d.fillStyle='#f3effa'; const gap=DW*.16; for(let x=-(off%gap);x<DW;x+=gap){ d.globalAlpha=.5; d.fillRect(x,mid-2,gap*.42*Math.min(1.6,pace),4) }
+  for(const m of marks){ const x=DW-((off*m[2]*1.25+m[0]*DW*1.3)%(DW*1.3)), y=m[1]*DH, inside=Math.abs(y-mid)<hw; d.globalAlpha=(inside?.10:.26)*Math.min(1.8,pace); d.fillStyle=boost>0?boostCol:'#9d8fd0'; d.fillRect(x,y,(16+60*m[2])*pace*pace*.55,2) } d.globalAlpha=1;
+  const s=clamp(DH/420,.7,1.35)*1.25, x=DW*(.42)+(pace-1)*DW*.055, y=mid+Math.sin(ang)*-hw*.62;
+  if(held&&!still) for(let i=0;i<3;i++) sparks.push([x-46*s,y+(20+Math.random()*24)*s,-260-Math.random()*420,30+Math.random()*190,.45,l?COL[l-1]:'#cfc8e6']);
+  if(boost>0&&!still) for(let i=0;i<4;i++) sparks.push([x-60*s,y+(Math.random()-.5)*70*s,-700-Math.random()*500,(Math.random()-.5)*30,.35,boostCol]);
+  sparks=sparks.filter(p=>(p[4]-=dt)>0); for(const p of sparks){ p[0]+=p[2]*dt; p[1]+=p[3]*dt; d.globalAlpha=clamp(p[4]*2.6); d.fillStyle=p[5]; d.fillRect(p[0],p[1],boost>0?26:9,3) } d.globalAlpha=1;
+  d.save(); d.translate(x,y); d.rotate(ang); d.scale(s,s);                                    // your car from above: long nose, two pods, three engines
+  const fl=(boost>0?92:held?18:34)*(still?1:.8+Math.random()*.4), fc=boost>0?boostCol:'#ff2d92'; for(const [ex,ey] of [[-52,0],[-44,-36],[-44,36]]){ const g=d.createLinearGradient(ex,0,ex-fl,0); g.addColorStop(0,fc); g.addColorStop(1,fc+'00'); d.fillStyle=g; d.beginPath(); d.moveTo(ex,ey-5); d.lineTo(ex-fl,ey); d.lineTo(ex,ey+5); d.fill() }
+  const P=(c,...q)=>{d.fillStyle=c;d.beginPath();q.forEach(([a,b],i)=>i?d.lineTo(a,b):d.moveTo(a,b));d.fill()};
+  P('#2a2540',[-26,-34],[-10,-34],[10,-8],[10,8],[-10,34],[-26,34],[-18,0]);
+  for(const k of [-1,1]) P('#c50f38',[-46,30*k],[36,31*k],[62,35*k],[34,41*k],[-46,42*k]);
+  P('#e8143f',[-52,-10],[8,-13],[104,0],[8,13],[-52,10]); P('#ff6d8d',[-20,-3],[96,0],[-20,3]); P('#0b0913',[-14,-7],[12,-6],[18,0],[12,6],[-14,7]); P('#e8143f',[-54,-20],[-40,-9],[-40,9],[-54,20]);
+  d.restore();
+}
+requestAnimationFrame(race);
+</script>
+</body>
+</html>
