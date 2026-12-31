@@ -3,334 +3,667 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Race for the Core: a VR racing game about a city that went dark</title>
-<meta name="description" content="Eight cars started the race. Then the city went dark, and only you came back. Play chapter 1 in your browser, with a VR headset or a keyboard.">
-<meta name="theme-color" content="#07060d">
+<title>Race for the Core: a VR combat racing game, free in your browser</title>
+<meta name="description" content="The city went dark, seven racers died, and everyone thinks it was you. Sit in a hover racing car, hold the wheel with both hands and hunt the people who did it. Free to play in the browser, in VR on Meta Quest or with a keyboard.">
+<meta name="theme-color" content="#05060c">
 <link rel="canonical" href="https://arama.dev/race-for-the-core">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arama.dev/race-for-the-core">
 <meta property="og:title" content="Race for the Core">
-<meta property="og:description" content="Eight cars started. The city went dark. They say you did it. Play chapter 1 in your browser, in VR or on a keyboard.">
-<meta property="og:image" content="https://arama.dev/race-for-the-core/media/share.jpg">
+<meta property="og:description" content="The city went dark. Seven racers died. Everyone thinks it was you. A VR combat racing game, free in your browser.">
+<meta property="og:image" content="https://arama.dev/race-for-the-core/media/share.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The title Race for the Core over the view from the cockpit, driving through a neon city at night">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307060d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2327caff'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4' fill='none' stroke='%23ff2d92' stroke-width='2' transform='rotate(-18 16 16)'/%3E%3C/svg%3E">
-<link rel="preload" href="/race-for-the-core/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2305060c'/%3E%3Crect x='6' y='6' width='20' height='20' rx='7' fill='none' stroke='%23e60d17' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%233be6ff'/%3E%3C/svg%3E">
+<link rel="preload" href="/race-for-the-core/fonts/body.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/race-for-the-core/media/hero.webp" as="image" type="image/webp" media="(min-width:700px)" fetchpriority="high">
+<link rel="preload" href="/race-for-the-core/media/hero-phone.webp" as="image" type="image/webp" media="(max-width:699.98px)" fetchpriority="high">
+<script>document.documentElement.className='js'</script>
+<!-- Font: Saira by Omnibus-Type, SIL Open Font License 1.1, hosted here. -->
 <style>
-@font-face{font-family:"Saira XC";src:url("/race-for-the-core/fonts/display.woff2") format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:Saira;src:url("/race-for-the-core/fonts/body.woff2") format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
-:root{--night:#07060d;--wet:#110f1d;--line:#2a2540;--paper:#f3effa;--dim:#aca4c2;--pink:#ff2d92;--cyan:#27caff;--sodium:#ff9824;
-  --pad:clamp(20px,5vw,84px);--big:"Saira XC","Arial Narrow",Impact,sans-serif}
+@font-face{font-family:"Saira fallback";src:local("Arial Black"),local("Arial Bold"),local("Roboto Bold");size-adjust:96%;ascent-override:113%;descent-override:44%}
+:root{--ink:#05060c;--deep:#0a0d18;--line:#232a40;--paper:#eef2fa;--dim:#a3adc6;--red:#e60d17;--hot:#ff3a42;--cyan:#3be6ff;--amber:#ffb02e;
+  --blue:#1aa6ff;--orange:#ff8a1a;--pink:#ff2da6;--pad:clamp(18px,5vw,88px);--bar:60px;
+  --sign:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34' viewBox='0 0 120 34'%3E%3Cpath d='M0 0h60L42 17l18 17H0l-18-17zM120 0h18l-18 17 18 17h-18l-18-17z' fill='%235c0a12'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{background:var(--night);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{color:var(--paper);font:400 clamp(17px,1.15vw,20px)/1.55 Saira,system-ui,sans-serif;overflow-x:hidden}
-img,video{display:block;max-width:100%}
-h1,h2,h3{font-family:var(--big);font-weight:800;text-transform:uppercase;line-height:.86;letter-spacing:-.005em;text-wrap:balance}
+html{background:var(--ink);scroll-behavior:smooth;scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
+body{color:var(--paper);font:400 clamp(17px,1.12vw,20px)/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
+img,video,svg,canvas{display:block;max-width:100%}
 a{color:inherit}
+ol,ul{list-style:none;padding:0}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
-#city{position:fixed;left:0;bottom:0;width:100%;height:52vh;z-index:0;pointer-events:none}
-main,footer,header{position:relative;z-index:1}
+.wide,h1,h2,h3{font-family:Saira,"Saira fallback",sans-serif;font-weight:900;font-stretch:125%;text-transform:uppercase;line-height:.92;letter-spacing:-.025em}
+h2,h3{transform:skewX(-8deg);transform-origin:0 100%;text-wrap:balance}
+h2{font-size:clamp(38px,6.3vw,112px)}
+.say{max-width:33em;color:#d3daea;text-wrap:pretty}
+.skip{position:absolute;left:-999px;top:0;z-index:20;background:var(--paper);color:var(--ink);padding:14px 20px}
+.skip:focus{left:0}
 
-.go,.film{display:inline-flex;align-items:center;gap:.6em;min-height:58px;padding:0 1.35em;font:700 1.12rem/1 Saira,sans-serif;font-stretch:88%;text-decoration:none;border:0;cursor:pointer;color:inherit;white-space:nowrap}
-.go{background:var(--pink);color:#16000b;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);padding-right:1.9em;transition:background .15s}
-.go:hover{background:#ff64ae}
-.film{background:#07060db8;box-shadow:inset 0 0 0 2px #f3effa55;transition:box-shadow .15s}
-.film:hover{box-shadow:inset 0 0 0 2px var(--paper)}
+/* the O in CORE is the Core. It glows until somebody takes it. */
+.o{display:inline-block;width:.79em;height:.72em;vertical-align:-.005em;margin:0 .04em 0 .05em;overflow:visible}
+symbol{overflow:visible}
+.ring{fill:none;stroke:var(--ring,#e9fdff);stroke-width:var(--rw,19);stroke-dasharray:var(--dash,none)}
+.halo{fill:none;stroke:#3be6ff;stroke-width:21;opacity:var(--lit,.8);filter:blur(8px)}
+.heart{fill:#3be6ff;opacity:var(--lit,1)}
+.o.gone{--ring:#66738f;--rw:3;--dash:11 8;--lit:0}
+.bar .o.gone{--ring:#8d99b8;--rw:9;--dash:20 15}
+
+/* buttons */
+.go,.film{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:60px;padding:0 1.6em;font:800 1.16rem/1 Saira,sans-serif;font-stretch:112%;text-decoration:none;border:0;cursor:pointer;color:#fff;white-space:nowrap}
+.go{background:var(--red);clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);transition:background .15s,color .15s}
+.go:hover{background:#fff;color:var(--red)}
+.go:focus-visible{outline:0;background:#fff;color:#b00009;box-shadow:inset 0 0 0 4px var(--cyan)}
+.go.big{min-height:74px;padding:0 2.1em;font-size:1.45rem}
+.film{padding:0 .4em}
+.film span{border-bottom:2px solid #ffffff66;padding-bottom:4px;transition:border-color .15s}
+.film:hover span{border-color:#fff}
 .film i{width:0;height:0;border:8px solid transparent;border-left:13px solid var(--cyan);border-right:0}
-.acts{display:flex;flex-wrap:wrap;gap:14px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+
+/* top bar */
+.bar{position:fixed;inset:0 0 auto;z-index:10;height:var(--bar);display:flex;align-items:center;gap:clamp(16px,2.2vw,36px);padding:0 var(--pad);background:var(--ink);border-bottom:1px solid var(--line)}
+.js .bar{background:#05060c00;border-color:#0000;transition:background .25s,border-color .25s}
+.js .bar.on{background:#05060cf2;border-color:var(--line)}
+.bar .name{margin-right:auto;text-decoration:none;font-size:19px;white-space:nowrap;transform:skewX(-8deg)}
+.bar nav{display:flex;gap:clamp(14px,2vw,32px)}
+.bar nav a{text-decoration:none;font-weight:600;font-size:1rem;padding:10px 0;color:#d3daea}
+.bar nav a:hover{color:#fff;box-shadow:inset 0 -2px var(--red)}
+.bar .go{min-height:40px;width:7.4rem;padding:0;font-size:1rem}
+.js .bar:not(.on) .name,.js .bar:not(.on) .go{visibility:hidden}
+.js .bar nav{transition:transform .25s}
+.js .bar:not(.on) nav{transform:translateX(calc(7.4rem + clamp(16px,2.2vw,36px)))}
 
 /* opening */
-.open{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(28px,5vh,60px);overflow:hidden;background:var(--night)}
-.open video,.open .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.open::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07060d66 0,#07060d00 24%,#07060d00 42%,#07060dd9 82%,#07060d 100%)}
-.open>div{position:relative;z-index:1}
-h1{font-size:clamp(74px,min(17.5vw,34vh),340px);margin-left:-.03em;text-shadow:0 0 60px #07060d99}
-h1 span{display:block}
-.under{display:grid;grid-template-columns:minmax(0,36em) auto;gap:22px 60px;align-items:end;justify-content:space-between;margin-top:22px}
-.lead{font-size:clamp(18px,1.5vw,25px);line-height:1.42;font-weight:500}
-.where{color:var(--dim);font-size:.94rem;margin-top:12px}
+.open{position:relative;height:100svh;min-height:560px;max-height:1200px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--bar) + 3.2vh) var(--pad) clamp(22px,4.4vh,48px)}
+.open .view,.open .view img,.open .view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.open .view video{opacity:0;transition:opacity .4s}
+.open .view video.run{opacity:1}
+.open .view::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05060c99 0,#05060c40 38%,#05060c00 50%,#05060c00 70%,#05060cc4 93%,var(--ink) 100%),linear-gradient(90deg,#05060c8c 0,#05060c00 26%,#05060c00 74%,#05060c8c 100%)}
+h1{position:relative;align-self:center;font-size:min(14.2vw,27vh);line-height:.8;transform:skewX(-8deg);white-space:nowrap;text-shadow:0 2px 40px #05060c80}
+h1 .top{display:flex;align-items:center;gap:.3em;font-size:.36em;margin:0 0 .28em .06em}
+h1 .top::after{content:"";flex:1;height:.17em;background:linear-gradient(90deg,var(--red),#e60d1700)}
+.under{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+.lead{font-size:clamp(20px,1.75vw,30px);line-height:1.28;font-weight:600;max-width:17em;text-wrap:balance}
+.need{color:#cbd3e6;font-size:1rem;margin-top:14px;text-align:right}
+.open .acts{justify-content:flex-end}
 
-/* what happened */
-.night{padding:22vh var(--pad) 34vh}
-.night p{font:800 clamp(42px,8.2vw,150px)/.9 var(--big);text-transform:uppercase;max-width:11.5em;margin-bottom:.5em;text-wrap:balance;opacity:.16;transition:opacity .5s}
-.night p.on{opacity:1}
-.night p:nth-child(even){margin-left:auto;text-align:right}
-.night b{font-weight:800;color:var(--cyan)}.night .you{color:var(--pink)}
+/* the night it happened */
+.night{position:relative;background:var(--ink)}
+.night li{position:relative;height:100svh;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--pad) 9vh}
+.night li>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.night .wanted>img{object-position:57% 50%}
+.night li::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05060c00 40%,#05060ce6 100%)}
+.night p{position:relative;z-index:1;font-size:clamp(30px,5vw,92px);transform:skewX(-8deg);transform-origin:0 100%;max-width:11.5em;text-wrap:balance}
+.night em{font-style:normal;color:var(--cyan)}.night .bad{color:var(--hot)}
+.js .night{height:420svh}
+.js .night ol{position:sticky;top:0;height:100svh;overflow:hidden}
+.js .night li{position:absolute;inset:0;opacity:0;visibility:hidden}
+.js .night li.on{opacity:1;visibility:visible}
+.js .night li.on p{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+.js .night li.on>img.half{animation:die .75s step-end both}
+@keyframes up{from{opacity:0;translate:0 24px}}
+@keyframes die{0%{opacity:1}34%{opacity:0}46%{opacity:1}72%{opacity:0}100%{opacity:0}}
 
-section{padding:0 var(--pad)}
-h2{font-size:clamp(54px,8.6vw,158px)}
-.say{max-width:34em;color:#e4dff0;text-shadow:0 0 10px var(--night),0 0 22px var(--night),0 0 34px var(--night)}
+/* road barrier, as in the game */
+.wall{height:34px;background:var(--sign) 0 0/120px 34px #12050a;border-top:3px solid var(--red)}
+@supports (animation-timeline:view()){.wall{animation:roll linear;animation-timeline:view()}@keyframes roll{to{background-position:-720px 0}}}
 
-/* sliding */
-.slide{padding-bottom:18vh}
-.slide header{display:grid;grid-template-columns:auto minmax(0,30em);gap:20px 70px;align-items:end;justify-content:space-between;margin-bottom:34px}
-.road{position:relative;background:var(--wet);user-select:none;-webkit-user-select:none;touch-action:pan-y}
-.road canvas{display:block;width:100%;height:clamp(300px,44vw,560px)}
-.road button{position:absolute;left:50%;bottom:26px;translate:-50% 0;min-height:64px;padding:0 1.8em;border:0;background:var(--paper);color:var(--night);font:700 1.15rem/1 Saira,sans-serif;font-stretch:88%;cursor:pointer;touch-action:none;-webkit-touch-callout:none;white-space:nowrap}
-.road button.held{background:var(--c,var(--paper))}
-.lamps{position:absolute;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);top:clamp(16px,3vw,34px);display:grid;grid-template-columns:1fr 1.25fr 1.5fr;gap:6px}
-.lamps div{height:12px;background:#ffffff1c;overflow:hidden}
-.lamps div i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--c)}
-.lamps span{font-size:.9rem;color:var(--dim)}
-.lamps span.lit{color:var(--c)}
-.won{position:absolute;right:clamp(16px,4vw,60px);top:50%;margin-top:-.5em;font:800 clamp(40px,7.4vw,118px)/1 var(--big);text-transform:uppercase;opacity:0;pointer-events:none}
+section{position:relative}
+.head{padding:clamp(80px,13vh,150px) var(--pad) clamp(28px,5vh,56px);display:grid;gap:20px}
 
-/* hands */
-.hands{padding-bottom:20vh}
-.hands .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:start;margin-top:34px}
-.hands .shot{aspect-ratio:16/10;object-fit:cover;width:100%;height:auto;background:var(--wet)}
-.pick{display:flex;gap:26px;margin-bottom:14px}
-.pick button{background:none;border:0;padding:8px 0 10px;color:var(--dim);font:700 1.1rem/1 Saira,sans-serif;font-stretch:88%;cursor:pointer;border-bottom:3px solid transparent}
-.pick button[aria-selected=true]{color:var(--paper);border-color:var(--cyan)}
-dl{display:grid;grid-template-columns:auto 1fr;gap:0 26px}
-dt,dd{padding:11px 0;border-top:1px solid var(--line)}
-dt{font-weight:700}
-dd{color:#d6d0e4;margin:0}
-.plate{background:#07060dd9;padding:4px 20px 12px}
+/* who did it */
+.who{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(22px,3vw,54px);padding:0 var(--pad);align-items:start}
+.poster{position:relative;border:3px solid var(--red);padding:10px;background:repeating-linear-gradient(125deg,#3d050b 0 5px,#19030a 5px 12px)}
+.poster:nth-child(1){transform:rotate(-1.1deg)}
+.poster:nth-child(2){transform:rotate(.9deg);margin-top:clamp(0px,7vw,110px)}
+.poster>div{background:#0b0509}
+.poster img{width:100%;aspect-ratio:13/9;height:auto;object-fit:cover}
+.poster .txt{padding:0 clamp(16px,2vw,34px) clamp(20px,2.2vw,36px)}
+.poster h3{font-size:clamp(58px,9vw,164px);line-height:.8;margin:-.42em 0 .22em -.03em;position:relative}
+.poster .did{font-weight:700;font-size:1.22em;line-height:1.32;max-width:22em}
+.poster .how{margin-top:.7em;color:#dccfd5;max-width:26em}
+.rest{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:20px clamp(22px,4vw,70px);align-items:center;padding:clamp(50px,9vh,110px) var(--pad) clamp(70px,12vh,140px)}
+.rest p{font-weight:600;font-size:1.15em;line-height:1.35;max-width:17em}
+.rest .row{display:grid;grid-template-columns:repeat(4,1fr);background:radial-gradient(ellipse 60% 90% at 50% 78%,#4a5a86,#141a2e 80%);padding:clamp(26px,4vw,64px) clamp(8px,1.4vw,26px) clamp(14px,2vw,30px);gap:clamp(6px,1vw,20px);border-bottom:3px solid #7484ad}
+.rest svg{width:100%;height:auto;overflow:visible}
 
-/* missions */
-.chapter{padding-bottom:24vh}
-.chapter .say{margin:22px 0 44px}
-.jobs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:54px clamp(18px,2.4vw,40px);list-style:none;padding:0}
-.jobs li{grid-column:span 5}
-.jobs li:nth-child(1){grid-column:span 12}.jobs li:nth-child(2),.jobs li:nth-child(5){grid-column:span 7}
-.jobs .clip{position:relative;overflow:hidden;background:var(--wet)}
-.jobs video{width:100%;height:clamp(230px,30vw,520px);object-fit:cover}
-.jobs li:first-child video{height:clamp(240px,46vw,760px)}
-.jobs h3{font-size:clamp(40px,4.6vw,84px);margin:16px 0 8px}
-.jobs p{max-width:33em;color:#d6d0e4}
+/* try it */
+.try{background:#070912}
+.stage{position:relative;height:clamp(520px,84svh,900px);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.js .stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#070912e6 0,#070912a0 26%,#07091200 48%);-webkit-mask:linear-gradient(#000 55%,#0000 78%);mask:linear-gradient(#000 55%,#0000 78%)}
+.moves,.hold,.shout{z-index:2}
+.moves{position:absolute;left:var(--pad);top:clamp(26px,6vh,64px);max-width:min(25em,40vw)}
+.moves h3{font-size:clamp(28px,3.7vw,64px)}
+.moves button{all:unset;cursor:pointer;display:block;padding:.13em 0;color:#7f8aa8;transition:color .15s}
+.moves button:hover{color:#c6d0e6}
+.moves button[aria-pressed=true]{color:var(--paper)}
+.moves button:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+.moves p{padding:8px 0 18px;color:#dbe2f1;text-shadow:0 0 12px #070912,0 0 3px #070912}
+.js .moves li:not(.on) p{display:none}
+.moves b.b{color:#5cc0ff}.moves b.o2{color:#ffa04a}.moves b.p{color:#ff6fc4}
+.hold{position:absolute;right:var(--pad);bottom:clamp(24px,6vh,60px);min-width:min(15em,78vw);min-height:78px;padding:0 1.4em;border:0;background:var(--paper);color:var(--ink);font:800 1.24rem/1.1 Saira,sans-serif;font-stretch:112%;cursor:pointer;touch-action:none;-webkit-touch-callout:none;clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%)}
+.hold:focus-visible{outline:0;box-shadow:inset 0 0 0 5px #0077a8}
+.hold.held{background:var(--c,#cfd8ea)}
+.shout{position:absolute;right:var(--pad);bottom:calc(clamp(24px,6vh,60px) + 100px);font-size:clamp(30px,4.6vw,80px);text-align:right;transform:skewX(-8deg);opacity:0;pointer-events:none}
+.stage .off{display:none}
+html:not(.js) .stage{height:auto;padding:0 var(--pad) 60px}html:not(.js) .stage>:not(.moves){display:none}html:not(.js) .moves{position:static;max-width:40em}html:not(.js) .moves button{color:var(--paper);cursor:auto}
+
+/* chapter 1: each picture slides over the one before */
+.torch ol{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:repeat(5,minmax(94vh,auto));column-gap:clamp(24px,4vw,72px);padding-right:var(--pad)}
+.torch li{display:contents}
+.torch .pic{grid-column:1;grid-row:var(--n)/6;align-self:start;position:sticky;top:max(calc(var(--bar) + 14px),calc(50vh - 17.5vw));margin:10vh 0;background:var(--deep)}
+.torch li:last-child .pic{margin-bottom:0}
+.pic img,.pic video{width:100%;aspect-ratio:16/9;height:auto;object-fit:cover}
+.pic video,.slats video{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .3s}
+.pic video.run,.slats video.run{opacity:1}
+.torch .txt{grid-column:2;grid-row:var(--n);padding:calc(10vh + 17.5vw - 90px) 0 14vh}
+.torch .txt>div{position:sticky;top:calc(50vh - 90px);display:grid;gap:16px}
+.torch h3{font-size:clamp(32px,3.7vw,66px)}
+.torch .txt p{color:#d3daea}
+
+/* chapter 2: slanted strips */
+.slats{display:flex;gap:10px;overflow:hidden;height:clamp(520px,78vh,860px);padding:0}
+.slats li{position:relative;flex:1 1 0;min-width:0;overflow:hidden;transform:skewX(-8deg);transition:flex-grow .45s cubic-bezier(.2,.8,.2,1);background:var(--deep)}
+.slats li:first-child{margin-left:-70px}.slats li:last-child{margin-right:-70px}
+.slats .in{position:absolute;inset:0 -90px;transform:skewX(8deg)}
+.slats img,.slats video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50%) 50%}
+.slats .in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05060c00 36%,#05060ce0 74%,#05060cf5 100%)}
+.slats .txt{position:absolute;left:clamp(16px,1.8vw,34px);right:clamp(14px,1.4vw,26px);bottom:clamp(22px,4vh,44px);z-index:1}
+.slats li:first-child .txt{left:calc(119px + var(--pad)*.55)}.slats li:last-child .txt{right:calc(70px + 20px)}
+.slats h3{transform:none;font-size:clamp(26px,2.45vw,46px);margin-bottom:12px}
+.slats p{transform:skewX(8deg);transform-origin:0 100%;color:#dbe2f1;max-width:24em;line-height:1.42}
+@media (hover:hover){.slats li:hover{flex-grow:1.35}}
+
+/* medals and garage */
+.pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:50px clamp(30px,6vw,110px);padding:clamp(90px,15vh,170px) var(--pad)}
+.pay h2{font-size:clamp(34px,4.4vw,78px);margin-bottom:34px}
+.medals li{display:grid;grid-template-columns:76px 1fr;gap:4px 22px;align-items:center;padding:14px 0}
+.medals svg{width:76px;height:76px}
+.medals b{font-stretch:112%;font-weight:800;font-size:1.25em;color:var(--m)}
+.medals span{display:block;color:#d3daea;line-height:1.4}
+.parts li{display:grid;grid-template-columns:minmax(0,5.4em) minmax(0,1fr) auto;gap:16px;align-items:center;min-height:64px;padding:10px 18px;margin-bottom:6px;background:#0e1220}
+.parts li:first-child{background:var(--red)}
+.parts b{font-weight:800;font-stretch:112%}
+.parts span{color:#d3daea}.parts li:first-child span{color:#fff}
+.parts i{display:block;width:78px;height:12px;background:linear-gradient(90deg,var(--amber) 22px,#0000 22px 28px,#ffffff30 28px 50px,#0000 50px 56px,#ffffff30 56px)}
+.pay .say{margin-top:22px}
+
+/* controls */
+.wheel{background:var(--deep)}
+.hands{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:50px clamp(30px,5vw,90px);padding:0 var(--pad) clamp(80px,13vh,150px)}
+.hands h3{font-size:clamp(22px,1.9vw,34px);margin-bottom:22px}
+.yoke{position:relative}
+.yoke svg{width:100%;height:auto}
+.yoke dl{display:contents}
+.tag{position:absolute;width:29%}
+.tag dt{font-weight:800;font-size:1.12em;font-stretch:112%;line-height:1.2}
+.tag dd{color:#c3ccdf;font-size:.95em;line-height:1.35;margin:2px 0 0}
+.tag.r{text-align:right}
+.keys{display:grid;gap:12px}
+.keys div{display:grid;grid-template-columns:7.6em 1fr;align-items:center;gap:18px}
+.keys dt{display:flex;gap:6px}
+kbd{display:grid;place-items:center;min-width:48px;height:48px;padding:0 10px;font:800 1.02rem/1 Saira,sans-serif;color:var(--paper);background:#1a2136;border-bottom:4px solid #060810;box-shadow:inset 0 2px #34405f}
+kbd.sp{width:100%}
+.keys dd{margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px 40px;padding:26px var(--pad);background:var(--red);color:#fff;font-weight:600;font-size:1.1em;line-height:1.35}
+.steps li{display:flex;gap:14px;align-items:center}
+.steps li::before{content:counter(s);counter-increment:s;font-weight:900;font-stretch:125%;font-size:2em;line-height:1}
+.steps{counter-reset:s}
+.steps a{color:#fff}
 
 /* end */
-.last{min-height:112vh;padding-top:12vh;padding-bottom:40vh}
-.last h2{font-size:clamp(66px,13.5vw,250px);margin-bottom:.16em}
-.last .say{margin-bottom:28px}
-.need{display:none;margin-top:16px;color:var(--sodium);max-width:30em}
-footer{padding:22px var(--pad);display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between;background:var(--night);border-top:1px solid var(--line);font-size:.94rem;color:var(--dim)}
+.last{min-height:100svh;display:grid;align-content:center;justify-items:start;gap:26px;padding:120px var(--pad) 90px;background:url(/race-for-the-core/media/night-dark.webp) 50% 40%/cover}
+.last::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink),#05060c40 30%,#05060c80 60%,var(--ink))}
+.last>*{position:relative}
+.last .title{font-size:min(13vw,24vh);line-height:.84;transform:skewX(-8deg);transform-origin:0 100%;color:#c9d1e2}
+.last .title span{display:block;font-size:.36em;margin-bottom:.26em}
+.last .say{font-size:1.2em;font-weight:500}
+.phone{display:none;color:#ffc766;max-width:30em}
+.phone button{all:unset;cursor:pointer;color:#fff;font-weight:700;border-bottom:2px solid var(--amber);padding:8px 0;display:block;width:max-content}
+.phone button:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+footer{padding:30px var(--pad) 40px;display:flex;flex-wrap:wrap;gap:8px 40px;border-top:1px solid var(--line);font-size:.96rem;color:var(--dim)}
+footer>:last-child{margin-left:auto}
 footer a{color:var(--paper)}
+footer details{flex:1 0 100%;margin-bottom:8px}
+footer summary{cursor:pointer;max-width:max-content;line-height:1.5}
+footer summary:hover{color:var(--paper)}
+footer details ul{padding:14px 0 10px 1.1em;display:grid;gap:8px;line-height:1.5}
 
 dialog{border:0;padding:0;background:#000;width:min(1280px,94vw);max-width:none;margin:auto;color:var(--paper);overflow:visible}
-dialog::backdrop{background:#040309ee}
-dialog video{width:100%;height:auto;aspect-ratio:16/9;max-height:86vh}
-dialog button{position:absolute;right:0;top:-52px;min-height:44px;background:none;border:0;color:inherit;font:700 1rem Saira,sans-serif;cursor:pointer}
+dialog::backdrop{background:#020306f2}
+dialog video{width:100%;height:auto;aspect-ratio:16/9;max-height:84vh}
+dialog button{position:absolute;right:0;top:-54px;min-height:48px;padding:0 6px;background:none;border:0;color:inherit;font:700 1.05rem Saira,sans-serif;cursor:pointer}
 
-@media (max-width:860px){
-  .under,.slide header,.hands .grid{grid-template-columns:minmax(0,1fr)}
-  .jobs li,.jobs li:nth-child(n){grid-column:span 12}
-  .jobs video,.jobs li:first-child video{height:56vw}
-  .night{padding-top:14vh}
-  .night p:nth-child(even){text-align:left;margin-left:0}
-  .road canvas{height:400px}
-  .won{top:19%}
+@media (max-width:1000px){
+  .torch ol{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:0;gap:54px}
+  .torch li{display:block}
+  .torch .pic{position:relative;top:0;margin:0}
+  .torch .txt>div{position:static}
+  .torch .txt{padding:18px var(--pad) 0;gap:10px}
+  .torch h3{font-size:clamp(30px,7vw,60px)}
+  .slats{flex-direction:column;height:auto;gap:8px}
+  .slats li,.slats li:first-child,.slats li:last-child{transform:none;margin:0;flex:none;height:max(300px,52vw)}
+  .slats .in{inset:0;transform:none}
+  .slats .txt,.slats li:first-child .txt,.slats li:last-child .txt{left:var(--pad);right:var(--pad)}
+  .slats h3{transform:skewX(-8deg);font-size:clamp(30px,5.4vw,50px)}
+  .slats p{transform:none;max-width:34em}
+  .hands,.pay{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:1fr}
 }
-@media (max-width:860px) and (pointer:coarse){.need{display:block}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.night p{transition:none}}
+@media (max-width:760px){
+  .bar nav{display:none}
+  .open .view{bottom:16svh;height:auto;-webkit-mask:linear-gradient(#000 74%,#0000);mask:linear-gradient(#000 74%,#0000)}
+  .open .view img,.open .view video{object-position:50% 100%}
+  .open .view::after{background:linear-gradient(180deg,#05060c8c 0,#05060c33 34%,#05060c00 46%,#05060c8c 72%,#05060cd9 100%)}
+  .open{padding-top:calc(var(--bar) + 2vh)}
+  h1{font-size:16.2vw;align-self:flex-start;margin-left:.05em}
+  .under{flex-direction:column;align-items:stretch;gap:18px}
+  .lead{font-size:clamp(20px,5.7vw,26px)}
+  .open .acts{justify-content:flex-start}
+  .open .go{flex:1 1 100%;order:-1}
+  .need{text-align:left;margin-top:12px;font-size:.95rem}
+  .night p{font-size:clamp(28px,8.6vw,52px)}
+  .night li{padding-bottom:12vh}
+  .night .wanted>img{height:66%;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
+  .who,.rest{grid-template-columns:minmax(0,1fr)}
+  .poster:nth-child(2){margin-top:0}
+  .poster h3{font-size:19vw}
+  .rest .row{grid-template-columns:1fr 1fr;padding:34px 22px 26px;gap:30px 26px}
+  .stage{height:max(640px,92svh);max-height:820px}
+  .moves{right:var(--pad);max-width:none;top:0}
+  .moves ul,.moves{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:0 10px}
+  .moves h3{font-size:clamp(17px,5.1vw,28px)}
+  .moves button{padding:.7em 0}
+  .moves li{display:contents}
+  .moves p{grid-column:1/-1;grid-row:2;padding:4px 0}
+  .hold{left:var(--pad);right:var(--pad);width:auto;bottom:22px}
+  .shout{bottom:auto;top:200px;left:var(--pad);right:auto;text-align:left}
+  .yoke{display:grid;gap:22px;overflow:hidden}
+  .yoke svg{width:190%;max-width:none;margin-left:-45%}
+  .yoke dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+  .tag,.tag.r{position:static!important;width:auto;text-align:left}
+  .parts li{grid-template-columns:minmax(0,5em) minmax(0,1fr) auto;padding:10px 12px;gap:10px}
+  .parts i{width:54px;background:linear-gradient(90deg,var(--amber) 15px,#0000 15px 19px,#ffffff30 19px 34px,#0000 34px 38px,#ffffff30 38px 53px,#0000 53px)}
+  .keys div{grid-template-columns:7em 1fr;gap:14px}
+  .last{align-content:end}
+  .go.big{width:100%}
+  footer>:last-child{margin-left:0}
+}
+@media (max-width:760px) and (pointer:coarse){.phone{display:block}}
+@media (min-width:761px) and (max-height:640px){h1{font-size:min(14vw,24vh)}}
+@media (min-width:761px) and (max-height:520px){.open{min-height:320px;padding-top:var(--bar);padding-bottom:16px}.go.big{min-height:54px;font-size:1.2rem}.need{margin-top:8px;font-size:.88rem}.lead{font-size:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .night li.on>img.half{opacity:0}}
 </style>
 </head>
 <body>
-<canvas id="city" aria-hidden="true"></canvas>
-<main>
+<a class="skip" href="#story">Skip to the story</a>
 
-<div class="open">
-  <video id="hero" muted loop playsinline preload="auto" poster="/race-for-the-core/media/hero.jpg" aria-label="Driving through the neon city from inside the cockpit"><source src="/race-for-the-core/media/hero.mp4" type="video/mp4"></video>
-  <div>
-    <h1><span>Race for</span><span>the Core</span></h1>
-    <div class="under">
-      <div>
-        <p class="lead">Eight cars started tonight. Then the whole city went dark, and only you came back. Now every screen says you did it.</p>
-        <p class="where">Runs in the browser. VR headset or keyboard.</p>
-      </div>
-      <div class="acts"><a class="go" href="/race-lab">Play chapter 1</a><button class="film" data-film><i></i>Watch the trailer</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="core" viewBox="0 0 110 100"><path class="halo" d="M34 9.500H76Q100.500 9.500 100.500 34V66Q100.500 90.500 76 90.500H34Q9.500 90.500 9.500 66V34Q9.500 9.500 34 9.500Z"/><path class="ring" d="M34 9.500H76Q100.500 9.500 100.500 34V66Q100.500 90.500 76 90.500H34Q9.500 90.500 9.500 66V34Q9.500 9.500 34 9.500Z"/><circle class="heart" cx="55" cy="50" r="13"/></symbol>
+  <symbol id="brute" viewBox="0 0 200 96"><path fill="#020308" d="M8 34q0-6 6-6h26q6 0 6 6v8l20-8 14-2 4-18h32l4 18 14 2 20 8v-8q0-6 6-6h26q6 0 6 6v50q0 6-6 6h-26q-6 0-6-6v-8h-14v10h-9V76h-10v14h-9V76h-24v14h-9V76H79v14h-9V80H46v4q0 6-6 6H14q-6 0-6-6z"/><path fill="currentColor" d="M52 62h28v4H52zM120 62h28v4h-28z"/></symbol>
+  <symbol id="wraith" viewBox="0 0 200 96"><path fill="#020308" d="M100 26l15 12 4 8 44-28 9 7-3 6 18 34q5 12-4 14t-11-8L156 40l-30 28-9 10q-17 9-34 0l-9-10-30-28-16 31q-2 10-11 8t-4-14l18-34-3-6 9-7 44 28 4-8z"/><path fill="currentColor" d="M88 60h24v4H88zM18 72h9v4h-9zM173 72h9v4h-9z"/></symbol>
+</svg>
+
+<header class="bar" id="bar">
+  <a class="name wide" href="#top" aria-label="Race for the Core, back to the top">Race for the C<svg class="o" aria-hidden="true"><use href="#core"/></svg>re</a>
+  <nav aria-label="On this page"><a href="#story">Story</a><a href="#moves">Moves</a><a href="#missions">Missions</a><a href="#controls">Controls</a></nav>
+  <a class="go" href="/race-lab">Play now</a>
+</header>
+
+<main id="top">
+
+<div class="open" id="open">
+  <div class="view">
+    <!-- first picture and film: media/hero.webp + hero.mp4 (16:9), media/hero-phone.webp + hero-phone.mp4 (2:3) -->
+    <picture><source media="(max-width:699.98px)" srcset="/race-for-the-core/media/hero-phone.webp" width="720" height="1080"><img src="/race-for-the-core/media/hero.webp" width="1600" height="900" alt="View from the cockpit: both hands on the wheel, racing through a neon city at night" fetchpriority="high"></picture>
+    <video id="hero" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  </div>
+  <h1 aria-label="Race for the Core"><span class="top" aria-hidden="true">Race for</span><span aria-hidden="true">the C<svg class="o"><use href="#core"/></svg>re</span></h1>
+  <div class="under">
+    <p class="lead">The city went dark. Seven racers died. Everyone thinks it was you.</p>
+    <div>
+      <div class="acts"><a class="film" data-film href="/race-for-the-core/media/trailer.mp4"><i></i><span>Watch the trailer</span></a><a class="go big" href="/race-lab">Play now</a></div>
+      <p class="need">Free in your browser. In VR on Meta Quest, or on a computer with a keyboard.</p>
     </div>
   </div>
 </div>
 
-<div class="night" id="night">
-  <p>One battery runs the whole city. <b>They call it the Core.</b></p>
-  <p>Tonight, somebody took it.</p>
-  <p>Seven racers never came home.</p>
-  <p class="you">You did. So they are hunting you.</p>
+<div class="night" id="story">
+  <ol>
+    <li class="on"><img src="/race-for-the-core/media/night-city.webp" width="1600" height="900" loading="lazy" alt=""><p class="wide">The city of Lago runs on one battery. <em>The Core.</em></p></li>
+    <li><img src="/race-for-the-core/media/night-lit.webp" width="1600" height="900" loading="lazy" alt=""><p class="wide">You were in a street race. Eight cars.</p></li>
+    <li><img src="/race-for-the-core/media/night-dark.webp" width="1600" height="900" loading="lazy" alt=""><img class="half" src="/race-for-the-core/media/night-half.webp" width="1600" height="900" loading="lazy" alt=""><p class="wide">Then the lights went out. Seven racers died.</p></li>
+    <li class="wanted"><img src="/race-for-the-core/media/night-wanted.webp" width="1600" height="900" loading="lazy" alt="A billboard in the dark city: Wanted, with a picture of your car. The Core is gone."><p class="wide">The Core was stolen. You lived. <span class="bad">So they hunt you.</span></p></li>
+  </ol>
 </div>
 
-<section class="slide">
-  <header>
-    <h2>Slide long.<br>Leave fast.</h2>
-    <p class="say">You almost never brake. Throw the car into the bend, hold the slide, and it charges: blue, orange, pink. Straighten up and it all comes out at once.</p>
-  </header>
-  <div class="road" id="road">
-    <canvas id="drift" role="img" aria-label="The car sliding along a wet road"></canvas>
-    <div class="lamps" aria-hidden="true">
-      <div style="--c:#36a6ff"><i></i></div><div style="--c:#ff9824"><i></i></div><div style="--c:#ff2d92"><i></i></div>
-      <span style="--c:#36a6ff">Push</span><span style="--c:#ff9824">Kick</span><span style="--c:#ff2d92">Hold on</span>
-    </div>
-    <div class="won" id="won" aria-live="polite"></div>
-    <button id="hold" type="button">Hold to slide</button>
+<section aria-labelledby="h-who">
+  <div class="head"><h2 id="h-who">Find out who did it</h2><p class="say">Your engineer Mara is on the radio. You take the car, and you go after them, one by one.</p></div>
+  <div class="who">
+    <article class="poster"><div>
+      <img src="/race-for-the-core/media/car-torch.webp" width="1100" height="762" loading="lazy" alt="Torch's car: long, orange, with six big wheels, in a red canyon">
+      <div class="txt"><h3>Torch</h3><p class="did">He made the bombs that killed seven racers.</p><p class="how">Nothing gets through his armour, except his own shot. Send it back to him.</p></div>
+    </div></article>
+    <article class="poster"><div>
+      <img src="/race-for-the-core/media/car-silk.webp" width="1100" height="762" loading="lazy" alt="Silk's car: a thin silver needle with a high tail, in a violet city">
+      <div class="txt"><h3>Silk</h3><p class="did">She sells secrets. She told the police it was you.</p><p class="how">You will see three of her. Only one is real, and only the real one leaves a slipstream.</p></div>
+    </div></article>
   </div>
-</section>
-
-<section class="hands">
-  <h2>Both hands<br>on the wheel</h2>
-  <div class="grid">
-    <video class="shot loop" muted loop playsinline preload="none" poster="/race-for-the-core/media/hands.jpg" data-src="/race-for-the-core/media/hands.mp4" aria-label="The view from the driver's seat"></video>
-    <div class="plate">
-      <div class="pick" role="tablist" aria-label="Controls">
-        <button role="tab" id="t-vr" aria-controls="p-vr" aria-selected="true">VR headset</button>
-        <button role="tab" id="t-key" aria-controls="p-key" aria-selected="false" tabindex="-1">Keyboard</button>
-      </div>
-      <dl id="p-vr" role="tabpanel" aria-labelledby="t-vr">
-        <dt>Steer</dt><dd>Grip the wheel and turn it. The car only turns when you do.</dd>
-        <dt>Gas</dt><dd>Right trigger</dd>
-        <dt>Slide</dt><dd>Turn in and tap the left trigger</dd>
-        <dt>Attack</dt><dd>Grab an orb beside you and throw it</dd>
-        <dt>Send a shot back</dt><dd>Y, right as the ring closes</dd>
-        <dt>Boost</dt><dd>X</dd>
-        <dt>Slow time</dt><dd>B. Everything slows down, except your hands.</dd>
-      </dl>
-      <dl id="p-key" role="tabpanel" aria-labelledby="t-key" hidden>
-        <dt>Steer</dt><dd>A and D</dd>
-        <dt>Gas</dt><dd>W</dd>
-        <dt>Slide</dt><dd>Turn in and tap S</dd>
-        <dt>Attack</dt><dd>E</dd>
-        <dt>Send a shot back</dt><dd>F, right as the ring closes</dd>
-        <dt>Boost</dt><dd>Shift</dd>
-        <dt>Slow time</dt><dd>Space</dd>
-      </dl>
+  <div class="rest">
+    <p>Torch and Silk are in the game now. More names are behind them, and their chapters are still being made.</p>
+    <div class="row" role="img" aria-label="Four cars in the dark. You cannot see who they are yet.">
+      <svg viewBox="0 0 200 96" style="color:#3f8cff"><use href="#brute"/></svg><svg viewBox="0 0 200 96" style="color:#35f09a"><use href="#wraith"/></svg><svg viewBox="0 0 200 96" style="color:#ff3a42"><use href="#brute"/></svg><svg viewBox="0 0 200 96" style="color:#fff3d6"><use href="#wraith"/></svg>
     </div>
   </div>
 </section>
 
-<section class="chapter">
-  <h2>Chapter 1:<br>Torch</h2>
-  <p class="say">Somebody mined the road and left a flame painted on every mine. Five missions to find out who, and no two of them play the same.</p>
-  <ol class="jobs">
-    <li><div class="clip"><video class="loop" muted loop playsinline preload="none" poster="/race-for-the-core/media/m1.jpg" data-src="/race-for-the-core/media/m1.mp4" aria-label="Lights Out gameplay"></video></div>
-      <h3>Lights Out</h3><p>An easy street race against seven others, until the road blows up, the lights go out and the police come for you.</p></li>
-    <li><div class="clip"><video class="loop" muted loop playsinline preload="none" poster="/race-for-the-core/media/m2.jpg" data-src="/race-for-the-core/media/m2.mp4" aria-label="No Witnesses gameplay"></video></div>
-      <h3>No Witnesses</h3><p>Torch's crew races in the dead city. Whoever is last gets blown up, and every bomb takes more of the lights with it.</p></li>
-    <li><div class="clip"><video class="loop" muted loop playsinline preload="none" poster="/race-for-the-core/media/m3.jpg" data-src="/race-for-the-core/media/m3.mp4" aria-label="The Mine Road gameplay"></video></div>
-      <h3>The Mine Road</h3><p>His mines travel by truck, with guards and guns. Stop it before the border and you have your proof.</p></li>
-    <li><div class="clip"><video class="loop" muted loop playsinline preload="none" poster="/race-for-the-core/media/m4.jpg" data-src="/race-for-the-core/media/m4.mp4" aria-label="Rockslide gameplay"></video></div>
-      <h3>Rockslide</h3><p>He blows up the canyon to bury you and the truck. It is right behind you, and it doesn't slow down.</p></li>
-    <li><div class="clip"><video class="loop" muted loop playsinline preload="none" poster="/race-for-the-core/media/m5.jpg" data-src="/race-for-the-core/media/m5.mp4" aria-label="Duel with Torch gameplay"></video></div>
-      <h3>Duel: Torch</h3><p>Nothing gets through his armour. Send his own shots back at him and it opens.</p></li>
+<div class="wall" aria-hidden="true"></div>
+<section class="try" id="moves" aria-labelledby="h-try">
+  <div class="head"><h2 id="h-try">Three moves win races</h2><p class="say">You drive at 450 km/h and more, and you almost never brake. Try the moves here with one button.</p></div>
+  <div class="stage" id="stage">
+    <canvas id="road" role="img" aria-label="Your car on a wet road at night, seen from behind"></canvas>
+    <ul class="moves">
+      <li class="on"><h3><button type="button" aria-pressed="true">Drift</button></h3><p>Slide through the bend. The longer you hold it, the bigger the boost: <b class="b">blue</b>, <b class="o2">orange</b>, <b class="p">pink</b>.</p></li>
+      <li><h3><button type="button" aria-pressed="false">Parry</button></h3><p>Somebody shoots at you. Press when the ring closes, and the shot flies back to him.</p></li>
+      <li><h3><button type="button" aria-pressed="false">Slingshot</button></h3><p>Sit right behind a car, where the air is thin. Then pull out, and it throws you past.</p></li>
+    </ul>
+    <p class="shout wide" id="shout" aria-live="polite"></p>
+    <button class="hold" id="hold" type="button">Hold to drift</button>
+  </div>
+</section>
+<div class="wall" aria-hidden="true"></div>
+
+<!-- Missions. Every clip is media/<name>.mp4 with its still media/<name>.webp. A mission without data-clip shows only the still. -->
+<section class="torch" id="missions" aria-labelledby="h-c1">
+  <div class="head"><h2 id="h-c1">Chapter&nbsp;1: Torch</h2><p class="say">The police want you, so you need proof. Five missions lead from the first race to the man who made the bombs.</p></div>
+  <ol role="list">
+    <li role="listitem" style="--n:1"><div class="pic"><img src="/race-for-the-core/media/lights-out.webp" width="1200" height="675" loading="lazy" alt="Your car on a wet street between neon signs"><video data-clip="lights-out" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="txt"><div><h3>Lights Out</h3><p>A normal street race against seven others. Then the city goes dark, and you must lose the police.</p></div></div></li>
+    <li role="listitem" style="--n:2"><div class="pic"><img src="/race-for-the-core/media/no-witnesses.webp" width="1100" height="619" loading="lazy" alt="Fire on a dark bridge, seen from the cockpit"><video data-clip="no-witnesses" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="txt"><div><h3>No Witnesses</h3><p>Torch's crew holds a race. Whoever is last blows up, again and again. Don't be last, and catch his rider.</p></div></div></li>
+    <li role="listitem" style="--n:3"><div class="pic"><img src="/race-for-the-core/media/mine-road.webp" width="1100" height="619" loading="lazy" alt="Next to a black truck in a red canyon, a shot coming in"><video data-clip="mine-road" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="txt"><div><h3>The Mine Road</h3><p>His truck carries your proof, and a rival gang wants it too. Get there first, break it open, reach the border.</p></div></div></li>
+    <li role="listitem" style="--n:4"><div class="pic"><img src="/race-for-the-core/media/rockslide.webp" width="1100" height="619" loading="lazy" alt="Your car on a canyon road under a purple sky"><video data-clip="rockslide" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="txt"><div><h3>Rockslide</h3><p>Torch blows up the whole canyon to bury you. The rock takes the last car, and the bridge holds only two.</p></div></div></li>
+    <li role="listitem" style="--n:5"><div class="pic"><img src="/race-for-the-core/media/duel-torch.webp" width="1100" height="619" loading="lazy" alt="Side by side with Torch's crew in front of a burning furnace"><video data-clip="duel-torch" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="txt"><div><h3>Duel: Torch</h3><p>Five furnaces, his whole crew, then him. Send his shots back until the armour breaks. Then he comes for you.</p></div></div></li>
   </ol>
 </section>
 
-<section class="last" id="last">
-  <h2>You're the only one<br>still driving</h2>
-  <p class="say">Chapter 1 is playable right now. No install and no account: open this page in your headset's browser, or play on a computer. The rest of the story is still being built.</p>
-  <div class="acts"><a class="go" id="end" href="/race-lab">Play chapter 1</a><button class="film" data-film><i></i>Watch the trailer</button></div>
-  <p class="need">The game needs a VR headset or a computer with a keyboard. On a phone, watch the trailer and save this page for later.</p>
+<section aria-labelledby="h-c2">
+  <div class="head"><h2 id="h-c2">Chapter&nbsp;2: Silk</h2><p class="say">Silk has a film of what really happened that night. She will sell it to anybody, and she will sell you too.</p></div>
+  <ol class="slats" role="list">
+    <li style="--at:62%"><div class="in"><img src="/race-for-the-core/media/auction.webp" width="1100" height="619" loading="lazy" alt="Golden towers, and the glowing case in front of you"><video data-clip="auction" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="txt"><h3>The Auction</h3><p>The film is in a glowing case. Hit whoever has it, then carry it through the golden gates.</p></div></li>
+    <li style="--at:50%"><div class="in"><img src="/race-for-the-core/media/sold-out.webp" width="1200" height="675" loading="lazy" alt="Right behind a blue car in the night market"></div>
+      <div class="txt"><h3>Sold Out</h3><p>A race through doors that shut behind the first car. Only the winner gets the code.</p></div></li>
+    <li style="--at:50%"><div class="in"><img src="/race-for-the-core/media/jailbreak.webp" width="1100" height="619" loading="lazy" alt="Grey prison walls and searchlights"><video data-clip="jailbreak" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+      <div class="txt"><h3>Jailbreak</h3><p>One car cannot break the prison gate. Free the others, then hit it side by side.</p></div></li>
+    <li style="--at:52%"><div class="in"><img src="/race-for-the-core/media/silk.webp" width="1200" height="675" loading="lazy" alt="A road over the clouds, a violet gate and the moon"></div>
+      <div class="txt"><h3>Silk</h3><p>Over the clouds to her tower. Pass her messengers, break her shield, find the real one.</p></div></li>
+  </ol>
+</section>
+
+<section class="pay" aria-label="Medals and garage">
+  <div>
+    <h2>A win is only bronze</h2>
+    <ul class="medals">
+      <li style="--m:#f08c47"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#medal"/></svg><div><b>Bronze</b><span>You won the mission.</span></div></li>
+      <li style="--m:#ccdfff"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#medal"/></svg><div><b>Silver</b><span>You won it in one go, from start to end.</span></div></li>
+      <li style="--m:#ffd138"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#medal"/></svg><div><b>Gold</b><span>In one go, and one hard extra goal. Every mission has its own.</span></div></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Build your car</h2>
+    <ul class="parts">
+      <li><b>Engine</b><span>more top speed</span><i aria-hidden="true"></i></li>
+      <li><b>Booster</b><span>longer boosts</span><i aria-hidden="true"></i></li>
+      <li><b>Drift</b><span>slides charge sooner</span><i aria-hidden="true"></i></li>
+      <li><b>Armour</b><span>takes one more hit</span><i aria-hidden="true"></i></li>
+      <li><b>Reactor</b><span>slow time lasts longer</span><i aria-hidden="true"></i></li>
+    </ul>
+    <p class="say">Wins pay money, and better medals pay more. Every part has three steps.</p>
+  </div>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="medal" viewBox="0 0 80 80"><path fill="var(--m)" d="M40 2l33 19v38L40 78 7 59V21z"/><path fill="#05060c" opacity=".82" d="M40 11l25 14.500v29L40 69 15 54.500v-29z"/><path fill="var(--m)" d="M22 28h12l8 12-8 12H22l8-12zM39 28h12l8 12-8 12H39l8-12z"/></symbol></svg>
+
+<section class="wheel" id="controls" aria-labelledby="h-how">
+  <div class="head"><h2 id="h-how">Both hands on the wheel</h2><p class="say">In VR you grip the wheel and turn it, like in a real car. Nothing steers for you.</p></div>
+  <div class="hands">
+    <div>
+      <h3>In VR</h3>
+      <div class="yoke">
+        <svg viewBox="0 0 900 430" aria-hidden="true">
+          <g fill="none" stroke="#3a4666" stroke-width="2"><path d="M262 60H318V132M262 178H296V196M262 330H300V262M638 60H582V132M638 172H606V188M638 262H628V222H612M638 352H590V262"/></g>
+          <path fill="#161d31" d="M330 250l70 60h100l70-60 24 40-74 74H380l-74-74z"/><path fill="#e60d17" d="M392 326h116l-10 16H402z"/>
+          <circle cx="450" cy="236" r="66" fill="#0b0f1c" stroke="#232a40" stroke-width="4"/><path d="M412 282a60 60 0 010-92" fill="none" stroke="#3be6ff" stroke-width="9" stroke-dasharray="7 3"/><path d="M488 282a60 60 0 000-92" fill="none" stroke="#ffb02e" stroke-width="9" stroke-dasharray="7 3"/>
+          <text x="450" y="246" fill="#eef2fa" font-family="Saira,sans-serif" font-weight="800" font-size="34" text-anchor="middle">482</text>
+          <g id="grip"><path fill="#262f4a" d="M288 128q4-14 20-14h26q14 0 16 14l10 150q0 18-16 20l-30 4q-18 0-20-18z"/><path fill="#ff2da6" d="M286 150l66-4 2 12-68 4z"/><path fill="#3be6ff" d="M304 132h28v-26q-14-12-28 0z"/></g>
+          <use href="#grip" transform="matrix(-1 0 0 1 900 0)"/>
+          <circle cx="306" cy="198" r="13" fill="#05060c" stroke="#eef2fa" stroke-width="2.500"/><text x="306" y="204" fill="#eef2fa" font-family="Saira,sans-serif" font-weight="800" font-size="16" text-anchor="middle">Y</text>
+          <circle cx="600" cy="194" r="13" fill="#05060c" stroke="#eef2fa" stroke-width="2.500"/><text x="600" y="200" fill="#eef2fa" font-family="Saira,sans-serif" font-weight="800" font-size="16" text-anchor="middle">B</text>
+          <circle cx="592" cy="226" r="13" fill="#05060c" stroke="#eef2fa" stroke-width="2.500"/><text x="592" y="232" fill="#eef2fa" font-family="Saira,sans-serif" font-weight="800" font-size="16" text-anchor="middle">A</text>
+        </svg>
+        <dl>
+          <div class="tag" style="left:0;top:9%"><dt>Left trigger</dt><dd>Brake. Tap it in a turn to drift.</dd></div>
+          <div class="tag" style="left:0;top:36.500%"><dt>Y</dt><dd>Parry</dd></div>
+          <div class="tag" style="left:0;top:71%"><dt>Both grips</dt><dd>Hold the wheel and steer</dd></div>
+          <div class="tag r" style="right:0;top:9%"><dt>Right trigger</dt><dd>Gas</dd></div>
+          <div class="tag r" style="right:0;top:35%"><dt>B</dt><dd>Slow time</dd></div>
+          <div class="tag r" style="right:0;top:56%"><dt>A</dt><dd>Fire</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div>
+      <h3>On a keyboard</h3>
+      <dl class="keys">
+        <div><dt><kbd>W</kbd></dt><dd>Gas</dd></div>
+        <div><dt><kbd>A</kbd><kbd>D</kbd></dt><dd>Steer</dd></div>
+        <div><dt><kbd>S</kbd></dt><dd>Brake. Tap it in a turn to drift.</dd></div>
+        <div><dt><kbd>E</kbd></dt><dd>Fire</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Parry</dd></div>
+        <div><dt><kbd class="sp">Space</kbd></dt><dd>Slow time</dd></div>
+      </dl>
+    </div>
+  </div>
+  <ol class="steps"><li><span>Put on your Quest and open its browser.</span></li><li><span>Go to <a href="/race-lab">arama.dev/race-lab</a></span></li><li><span>Press ENTER VR, sit down, take the wheel.</span></li></ol>
+</section>
+
+<section class="last" id="last" aria-labelledby="h-last">
+  <h2 id="h-last" class="title" aria-label="Race for the Core. Go and get it back."><span aria-hidden="true">Race for</span><b aria-hidden="true">the C<svg class="o gone" id="empty"><use href="#core"/></svg>re</b></h2>
+  <p class="say">Something is missing. Go and get it back. Two chapters are free to play right now, with no account and nothing to install.</p>
+  <div class="acts"><a class="go big" id="end" href="/race-lab">Play now</a><a class="film" data-film href="/race-for-the-core/media/trailer.mp4"><i></i><span>Watch the trailer</span></a></div>
+  <div class="phone"><p>You are on a phone. The game needs a VR headset or a computer with a keyboard.</p><button type="button" id="send">Send yourself the link</button></div>
 </section>
 </main>
-<footer><span>Race for the Core is in development.</span><a href="/">Made by arama.dev</a></footer>
 
-<dialog id="film" aria-label="Trailer"><button type="button" id="shut">Close</button><video id="trailer" controls playsinline preload="none" poster="/race-for-the-core/media/share.jpg"><source src="/race-for-the-core/media/trailer.mp4" type="video/mp4"></video></dialog>
+<footer>
+  <!-- the only place where the music is named. Titles, links and licences are the same as in CREDITS.md of the game. -->
+  <details id="music"><summary>Music by Bogart VGM, Alexandr Zhelanov, Zander Noriega, Tri-Tachyon, Matthew Pablo, PetterTheSturgeon and Of Far Different Nature</summary>
+    <ul>
+      <li>Bogart VGM: <a href="https://opengameart.org/content/maximum-overdrive">Maximum Overdrive</a> (CC BY 3.0), <a href="https://opengameart.org/content/neon-action-ii">Neon Action II</a> (CC BY 4.0)</li>
+      <li>Alexandr Zhelanov: <a href="https://opengameart.org/content/countdown-0">Countdown 0</a>, <a href="https://opengameart.org/content/heart-of-machine">Heart of Machine</a> (CC BY 3.0), <a href="https://opengameart.org/content/rocktheme">Rocktheme</a> (CC BY 4.0)</li>
+      <li>Zander Noriega: <a href="https://opengameart.org/content/perpetual-tension">Perpetual Tension</a>, <a href="https://opengameart.org/content/fight-them-until-we-cant">Fight Them Until We Can’t</a> (CC BY 3.0)</li>
+      <li>Tri-Tachyon: <a href="https://opengameart.org/content/heavy-metal-riffs-monolith">Heavy Metal Riffs: Monolith</a> (CC BY 4.0)</li>
+      <li>Matthew Pablo: <a href="https://opengameart.org/content/tactical-pursuit">Tactical Pursuit</a> (CC BY 3.0)</li>
+      <li>PetterTheSturgeon: <a href="https://opengameart.org/content/digital-slash">Digital Slash</a> (CC BY 3.0)</li>
+      <li>Of Far Different Nature: <a href="https://fardifferent.itch.io/another-step-back">Another Step Back</a> (CC BY 4.0)</li>
+      <li>The songs were only set to the same loudness, and silence at the end was cut. Licences: <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+    </ul>
+  </details>
+  <p>Font: Saira, SIL Open Font License</p>
+  <p>The game is still in development.</p>
+  <p>Made by <a href="/">arama.dev</a></p>
+</footer>
+
+<!-- trailer: media/trailer.mp4 (its still: media/share.jpg) -->
+<dialog id="film" aria-label="Trailer"><button type="button" id="shut">Close</button><video id="trailer" controls playsinline preload="none" src="/race-for-the-core/media/trailer.mp4"></video></dialog>
 
 <script>
-const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)];
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches, clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const $=(q,r=document)=>r.querySelector(q), $$=(q,r=document)=>[...r.querySelectorAll(q)], M='/race-for-the-core/media/';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, thrift=!!navigator.connection?.saveData, clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 
-// ---- clips play only while they are on screen
-const eye=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{
-  if(!on){v.pause();return}
-  if(v.dataset.src&&!still){v.src=v.dataset.src;delete v.dataset.src}
-  if(!still) v.play().catch(()=>{});
-}),{rootMargin:'15% 0px'});
-$$('.loop,#hero').forEach(v=>eye.observe(v));
-const lines=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting||e.boundingClientRect.top<0)),{rootMargin:'0px 0px -30% 0px'});
-$$('.night p').forEach(p=>lines.observe(p));
+// ---- films: loaded late, and only running while somebody can see them
+const films=!calm&&!thrift, play=v=>{ if(!v.src) v.src=v.dataset.src; v.play().then(()=>v.classList.add('run')).catch(()=>{}) };
+if(films){
+  const hero=$('#hero'); hero.dataset.src=M+(matchMedia('(max-width:699.98px)').matches?'hero-phone.mp4':'hero.mp4');
+  let there=false; const look=new IntersectionObserver(([e])=>{there=e.isIntersecting; there?play(hero):hero.pause()});
+  const start=()=>setTimeout(()=>look.observe($('#open')),150); document.readyState==='complete'?start():addEventListener('load',start);
+  const eye=new IntersectionObserver(es=>es.forEach(({target:t,isIntersecting:on})=>on?play(t.film):t.film.pause()),{rootMargin:'-18% 0px -18% 0px'});
+  $$('[data-clip]').forEach(v=>{ v.dataset.src=M+v.dataset.clip+'.mp4'; const li=v.closest('li'), t=v.closest('.torch')?$('.txt',li):li; t.film=v; eye.observe(t) });
+}
+
+// ---- top bar, the night in four pictures, and the Core that disappears
+const bar=$('#bar'), night=$('#story'), steps=$$('.night li'), name=$('.bar .o'); let at=0;
+const scrolled=()=>{
+  bar.classList.toggle('on',scrollY>innerHeight*.72);
+  const r=night.getBoundingClientRect(), p=clamp(-r.top/(r.height-innerHeight)), k=Math.min(3,Math.floor(p*3.999));
+  if(k!==at){ steps[at].classList.remove('on'); steps[k].classList.add('on'); at=k }
+  name.classList.toggle('gone',r.top<0&&k>1);
+};
+let asked=false; addEventListener('scroll',()=>{ if(!asked){asked=true;requestAnimationFrame(()=>{asked=false;scrolled()})} },{passive:true}); addEventListener('resize',scrolled); scrolled();
+new IntersectionObserver(([e],o)=>{ if(e.isIntersecting){ $$('.night img').forEach(i=>i.loading='eager'); o.disconnect() } },{rootMargin:'100% 0px'}).observe(night);
+
+// ---- the Core comes back while you are about to play
+const end=$('#end'), empty=$('#empty'); for(const [e,v] of [['pointerenter',0],['focus',0],['pointerleave',1],['blur',1]]) end.addEventListener(e,()=>empty.classList.toggle('gone',!!v));
 
 // ---- trailer
 const film=$('#film'), tr=$('#trailer');
-$$('[data-film]').forEach(b=>b.onclick=()=>{film.showModal();tr.play().catch(()=>{})});
+$$('[data-film]').forEach(b=>b.onclick=e=>{ if(!film.showModal||e.metaKey||e.ctrlKey) return; e.preventDefault(); tr.poster=M+'share.jpg'; film.showModal(); tr.play().catch(()=>{}) });
 $('#shut').onclick=()=>film.close(); film.onclick=e=>{if(e.target===film)film.close()}; film.addEventListener('close',()=>tr.pause());
 
-// ---- controls, two tabs
-const tabs=$$('[role=tab]');
-const tab=t=>tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on});
-tabs.forEach((t,i)=>{t.onclick=()=>tab(t);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[1-i];tab(n);n.focus()}}});
+// ---- on a phone: send the link to a device that can play
+$('#send').onclick=async e=>{ const url='https://arama.dev/race-lab', b=e.currentTarget; try{ if(navigator.share) await navigator.share({title:'Race for the Core',url}); else { await navigator.clipboard.writeText(url); b.textContent='Link copied' } }catch(x){ if(x.name!=='AbortError') b.textContent='arama.dev/race-lab' } };
 
-// ---- the city: every block has its moment to go dark; the Core goes first. One car keeps driving.
-const city=$('#city'), cx=city.getContext('2d'); let W=0,H=0,blocks=[],lit=1,relight=0,carX=-.2,seen=true,lastKey='';
-const rnd=(s=>()=>(s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>14)>>>0)/4294967296))(91);
-const glow=['#ffd9a0','#bfe4ff','#ffc071','#8fb8ff','#ffe9c9'], signs=['#ff2d92','#27caff','#ff9824','#8f5bff','#38ffb0'];
-function build(){
-  const d=Math.min(devicePixelRatio||1,1.5); W=innerWidth; H=Math.round(innerHeight*.52); city.width=W*d; city.height=H*d; cx.setTransform(d,0,0,d,0,0); blocks=[];
-  for(const [z,hmin,hmax,w0] of [[0,.28,.6,64],[1,.16,.42,92]]) for(let x=-20;x<W+20;){
-    const w=w0*(.6+rnd()*.9), h=H*(hmin+rnd()*rnd()*(hmax-hmin)), mid=Math.abs((x+w/2)/W-.5)*2, off=clamp(.30+mid*.34+rnd()*.26,.3,.9), win=[], s=z?7:5, tone=glow[rnd()*5|0];
-    for(let wy=10;wy<h-18;wy+=s*1.9){ if(rnd()<.24) continue; for(let wx=5;wx<w-s;wx+=s*1.5) if(rnd()<.44) win.push([wx,wy,.22+rnd()*.6]); }
-    const pic=document.createElement('canvas'); pic.width=Math.ceil(w*d); pic.height=Math.ceil(h*d); const c=pic.getContext('2d'); c.scale(d,d); c.fillStyle=tone;   // lit windows, drawn once
-    for(const q of win){ c.globalAlpha=q[2]*(z?.72:.42); c.fillRect(q[0],q[1],s,s*.8) }
-    if(z&&rnd()<.55){ c.globalAlpha=.85; c.fillStyle=signs[rnd()*5|0]; c.fillRect(w-5,h*(rnd()*.5+.15),3,h*.3) }
-    blocks.push({x,w,h,z,off,pic}); x+=w+(z?rnd()*30:2);
-  }
-  lastKey='';
-}
-function draw(now){
-  const max=document.documentElement.scrollHeight-innerHeight, p=clamp(scrollY/max), dark=clamp((p-.05)/.72);
-  relight+=((wake?1:0)-relight)*.09; if(relight<.004)relight=0;
-  if(!still&&dark>.05) carX+=.0034; if(carX>1.35) carX=-.35;
-  const key=dark.toFixed(3)+relight.toFixed(2)+(still?'':carX.toFixed(3)); if(key===lastKey) return; lastKey=key;
-  const on=o=>{ const q=o-dark; if(relight>o*.9) return 1; if(q>.03) return 1; if(q<0) return 0; return still?1:(Math.sin(q*900)>0?.9:.12) };
-  cx.clearRect(0,0,W,H);
-  const g=cx.createLinearGradient(0,0,0,H), haze=1-dark*.85+relight*.7; g.addColorStop(0,'#1b0d3300'); g.addColorStop(1,`rgba(74,24,104,${.42*clamp(haze)})`); cx.fillStyle=g; cx.fillRect(0,0,W,H);
-  const base=H-34;
-  // the Core's tower
-  const tx=W*.5, th=H*.70, c=on(.12);
-  cx.fillStyle='#0d0a18'; cx.beginPath(); cx.moveTo(tx-13,base); cx.lineTo(tx-3,base-th+20); cx.lineTo(tx+3,base-th+20); cx.lineTo(tx+13,base); cx.fill();
-  if(c){ const r=cx.createRadialGradient(tx,base-th+12,2,tx,base-th+12,112); r.addColorStop(0,`rgba(39,202,255,${.6*c})`); r.addColorStop(1,'#27caff00'); cx.fillStyle=r; cx.fillRect(tx-112,base-th-100,224,224);
-    cx.fillStyle='#d8f6ff'; cx.globalAlpha=c; cx.beginPath(); cx.arc(tx,base-th+12,7,0,7); cx.fill(); cx.strokeStyle='#27caff'; cx.lineWidth=2.5; cx.beginPath(); cx.ellipse(tx,base-th+12,23,6,-.3,0,7); cx.stroke(); cx.globalAlpha=1 }
-  for(const z of [0,1]) for(const b of blocks) if(b.z===z){
-    const y=base-b.h, a=on(b.off); cx.fillStyle=z?'#0a0813':'#100c1c'; cx.fillRect(b.x,y,b.w,b.h);
-    if(a){ cx.globalAlpha=a; cx.drawImage(b.pic,b.x,y,b.w,b.h); cx.globalAlpha=1 }
-  }
-  cx.fillStyle='#07060d'; cx.fillRect(0,base,W,34); cx.fillStyle='#2a2540'; cx.fillRect(0,base+1,W,1);
-  if(dark>.05){ const x=carX*W, y=base+15, len=170;                       // the last car, and what is after it
-    const t=cx.createLinearGradient(x-len,0,x,0); t.addColorStop(0,'#ff2d9200'); t.addColorStop(1,'#ff2d92'); cx.fillStyle=t; cx.fillRect(x-len,y,len,3);
-    const f=cx.createLinearGradient(x+20,0,x+190,0); f.addColorStop(0,'#fff3d877'); f.addColorStop(1,'#fff3d800'); cx.fillStyle=f; cx.beginPath(); cx.moveTo(x+20,y+1); cx.lineTo(x+190,y-15); cx.lineTo(x+190,y+13); cx.fill();
-    cx.fillStyle='#e0123f'; cx.beginPath(); cx.moveTo(x-2,y+4); cx.lineTo(x+2,y-4); cx.lineTo(x+10,y-3); cx.lineTo(x+25,y+3); cx.lineTo(x+25,y+4); cx.fill();
-    if(dark>.6) for(let i=0;i<3;i++){ const q=x-250-i*54, r=(now/130+i|0)%2, col=r?'255,40,60':'50,110,255', s=cx.createRadialGradient(q,y,1,q,y,46); s.addColorStop(0,`rgba(${col},.9)`); s.addColorStop(1,`rgba(${col},0)`); cx.fillStyle=s; cx.fillRect(q-46,y-46,92,92) } }
-}
-let wake=false; const end=$('#end'); for(const [e,v] of [['pointerenter',1],['focus',1],['pointerleave',0],['blur',0]]) end.addEventListener(e,()=>wake=!!v);
-const spin=t=>{ if(!document.hidden&&scrollY>innerHeight*.25) draw(t); requestAnimationFrame(spin) };
-build(); let wide=innerWidth; addEventListener('resize',()=>{ if(innerWidth!==wide||Math.abs(innerHeight*.52-H)>90){wide=innerWidth;build()} });
-requestAnimationFrame(spin);
+// ---- three moves, one button
+(()=>{
+const box=$('#stage'), cv=$('#road'), c=cv.getContext('2d',{alpha:false}), btn=$('#hold'), shout=$('#shout'), picks=$$('.moves button'), rows=$$('.moves li');
+const COL=['#1aa6ff','#ff8a1a','#ff2da6'], AT=[.5,1.25,2.1], PUSH=[.9,1.5,2.2], WORD=['Blue boost','Orange boost','Pink boost'];
+const REST=['Hold to drift','Press when the ring closes','Hold: get behind him'], HELD=['Let go to boost','Press when the ring closes','Let go when it is full'];
+let W=0,H=0,cx=0,hor=0,F=0,K=1,mode=0,user=false,held=false,charge=0,boost=0,bcol=COL[0],dir=1,curve=0,meX=0,yaw=0,pace=1,dist=0,t=0,auto=0,bits=[],flash=0,flashCol='',seen=false,prev=0,lastUser=-99,clock=0;
+let foe={x:0,z:11,on:false}, orb=null, camX=0;
+const size=()=>{ const q=Math.min(devicePixelRatio||1,1.5); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*q; cv.height=H*q; c.setTransform(q,0,0,q,0,0); const slim=W<760; cx=slim?W*.5:W*.57; hor=H*.42; F=slim?H*.7:H*.92; K=slim?.68:Math.min(1,W/(F*1.7)) };
+const near=1.15, CAM=1.25, HALF=3.3;
+const sx=(x,z)=>cx+(x-camX)*F/z+curve*z*z*F*.0011/1, sy=(y,z)=>hor+(CAM-y)*F/z;
+const rnd=(s=>()=>(s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>14)>>>0)/4294967296))(7);
+const sky=Array.from({length:46},(_,i)=>({x:i/46*2.6-1.3+rnd()*.03,w:.03+rnd()*.05,h:.05+rnd()*rnd()*.27,win:Array.from({length:26},()=>[rnd(),rnd(),rnd()])}));
+const side=Array.from({length:18},(_,i)=>({k:i,s:i%2?1:-1,h:4+rnd()*11,x:5.2+rnd()*2.6,d:4+rnd()*3,sign:rnd()<.62?['#ff2da6','#3be6ff','#ffb02e','#ff3a42','#38f0a0'][rnd()*5|0]:0,y:1.3+rnd()*2,t:rnd()})), LOOP=126;
+const lines=Array.from({length:70},()=>({a:rnd()*Math.PI*2,r:1.3+rnd()*4.6,z:rnd()*40}));
+const poly=(col,...p)=>{ c.fillStyle=col; c.beginPath(); for(let i=0;i<p.length;i+=2) i?c.lineTo(p[i],p[i+1]):c.moveTo(p[i],p[i+1]); c.fill() };
 
-// ---- hold to slide
-const road=$('#road'), dc=$('#drift'), d=dc.getContext('2d'), btn=$('#hold'), won=$('#won'), fills=$$('.lamps i'), names=$$('.lamps span'), COL=['#36a6ff','#ff9824','#ff2d92'], AT=[.7,1.6,2.8], WORD=['Blue push','Orange kick','Pink. Go!'], PUSH=[1.1,1.9,2.8];
-let held=false,charge=0,boost=0,boostCol=COL[0],ang=0,pace=1,off=0,sparks=[],view=false,prev=0,DW=0,DH=0;
-const size=()=>{const q=Math.min(devicePixelRatio||1,2);DW=dc.clientWidth;DH=dc.clientHeight;dc.width=DW*q;dc.height=DH*q;d.setTransform(q,0,0,q,0,0)}; size(); addEventListener('resize',size);
-const level=()=>charge>=AT[2]?3:charge>=AT[1]?2:charge>=AT[0]?1:0;
-const press=()=>{held=true;charge=0;btn.classList.add('held');btn.textContent='Let go to boost'};
-const free=()=>{ if(!held)return; held=false; const l=level(); btn.classList.remove('held'); btn.style.removeProperty('--c'); btn.textContent='Hold to slide';
-  if(l){ boost=PUSH[l-1]; boostCol=COL[l-1]; won.textContent=WORD[l-1]; won.style.color=boostCol; won.animate(still?[{opacity:1},{opacity:1},{opacity:0}]:[{opacity:0,transform:'translateX(-30%) skewX(-24deg)'},{opacity:1,transform:'none',offset:.14},{opacity:1,offset:.7},{opacity:0,transform:'translateX(40%) skewX(-24deg)'}],{duration:1300,easing:'cubic-bezier(.2,.8,.3,1)'}) } charge=0 };
-btn.addEventListener('pointerdown',e=>{btn.setPointerCapture(e.pointerId);press()}); for(const e of ['pointerup','pointercancel','lostpointercapture','blur']) btn.addEventListener(e,free);
-btn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)press()}}); btn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')free()}); btn.addEventListener('contextmenu',e=>e.preventDefault());
-new IntersectionObserver(([e])=>view=e.isIntersecting).observe(road);
-const marks=Array.from({length:64},()=>[Math.random(),Math.random(),.3+Math.random()]);
-function race(now){
-  requestAnimationFrame(race); const dt=Math.min((now-prev)/1000,.05); prev=now; if(!view||document.hidden) return;
-  if(held) charge=Math.min(charge+dt,3.2); boost=Math.max(0,boost-dt); const l=level();
-  ang+=((held?-.52:0)-ang)*Math.min(1,dt*7); pace+=(((boost>0?2.7:held?.86:1))-pace)*Math.min(1,dt*(boost>0?9:3)); off+=dt*pace*(still?.12:1)*DW*.95;
-  fills.forEach((f,i)=>{const a=i?AT[i-1]:0; f.style.transform=`scaleX(${clamp((charge-a)/(AT[i]-a))})`; names[i].classList.toggle('lit',l>i)}); if(l) btn.style.setProperty('--c',COL[l-1]);
-  d.fillStyle='#0c0a16'; d.fillRect(0,0,DW,DH); const mid=DH*.5, hw=DH*.25;
-  d.fillStyle='#15121f'; d.fillRect(0,mid-hw,DW,hw*2);
-  for(const [col,y] of [['#ff2d92',mid-hw],['#27caff',mid+hw]]){ const g=d.createLinearGradient(0,y-26,0,y+26); g.addColorStop(0,col+'00'); g.addColorStop(.5,col+'55'); g.addColorStop(1,col+'00'); d.fillStyle=g; d.fillRect(0,y-26,DW,52); d.fillStyle=col; d.fillRect(0,y-2,DW,4) }
-  d.fillStyle='#f3effa'; const gap=DW*.16; for(let x=-(off%gap);x<DW;x+=gap){ d.globalAlpha=.5; d.fillRect(x,mid-2,gap*.42*Math.min(1.6,pace),4) }
-  for(const m of marks){ const x=DW-((off*m[2]*1.25+m[0]*DW*1.3)%(DW*1.3)), y=m[1]*DH, inside=Math.abs(y-mid)<hw; d.globalAlpha=(inside?.10:.26)*Math.min(1.8,pace); d.fillStyle=boost>0?boostCol:'#9d8fd0'; d.fillRect(x,y,(16+60*m[2])*pace*pace*.55,2) } d.globalAlpha=1;
-  const s=clamp(DH/420,.7,1.35)*1.25, x=DW*(.42)+(pace-1)*DW*.055, y=mid+Math.sin(ang)*-hw*.62;
-  if(held&&!still) for(let i=0;i<3;i++) sparks.push([x-46*s,y+(20+Math.random()*24)*s,-260-Math.random()*420,30+Math.random()*190,.45,l?COL[l-1]:'#cfc8e6']);
-  if(boost>0&&!still) for(let i=0;i<4;i++) sparks.push([x-60*s,y+(Math.random()-.5)*70*s,-700-Math.random()*500,(Math.random()-.5)*30,.35,boostCol]);
-  sparks=sparks.filter(p=>(p[4]-=dt)>0); for(const p of sparks){ p[0]+=p[2]*dt; p[1]+=p[3]*dt; d.globalAlpha=clamp(p[4]*2.6); d.fillStyle=p[5]; d.fillRect(p[0],p[1],boost>0?26:9,3) } d.globalAlpha=1;
-  d.save(); d.translate(x,y); d.rotate(ang); d.scale(s,s);                                    // your car from above: long nose, two pods, three engines
-  const fl=(boost>0?92:held?18:34)*(still?1:.8+Math.random()*.4), fc=boost>0?boostCol:'#ff2d92'; for(const [ex,ey] of [[-52,0],[-44,-36],[-44,36]]){ const g=d.createLinearGradient(ex,0,ex-fl,0); g.addColorStop(0,fc); g.addColorStop(1,fc+'00'); d.fillStyle=g; d.beginPath(); d.moveTo(ex,ey-5); d.lineTo(ex-fl,ey); d.lineTo(ex,ey+5); d.fill() }
-  const P=(c,...q)=>{d.fillStyle=c;d.beginPath();q.forEach(([a,b],i)=>i?d.lineTo(a,b):d.moveTo(a,b));d.fill()};
-  P('#2a2540',[-26,-34],[-10,-34],[10,-8],[10,8],[-10,34],[-26,34],[-18,0]);
-  for(const k of [-1,1]) P('#c50f38',[-46,30*k],[36,31*k],[62,35*k],[34,41*k],[-46,42*k]);
-  P('#e8143f',[-52,-10],[8,-13],[104,0],[8,13],[-52,10]); P('#ff6d8d',[-20,-3],[96,0],[-20,3]); P('#0b0913',[-14,-7],[12,-6],[18,0],[12,6],[-14,7]); P('#e8143f',[-54,-20],[-40,-9],[-40,9],[-54,20]);
-  d.restore();
-}
-requestAnimationFrame(race);
+// your car as you see it from behind, drawn after a frame of the game
+const ship=(x,y,s,roll,yw,main,dark,glow,fire)=>{
+  c.save(); c.translate(x,y); c.globalAlpha*=.55; c.fillStyle='#000'; c.beginPath(); c.ellipse(0,s*.1,s*.56,s*.075,0,0,7); c.fill(); c.globalAlpha/=.55;
+  c.rotate(roll); c.transform(1,0,-yw*.55,1,0,0); c.scale(s/600,s/600); c.translate(0,-70);
+  for(const k of [-1,1]){ c.save(); c.scale(k,1);
+    poly('#0b0d18',70,-70,130,-50,236,48,80,-10); poly(dark,72,-20,152,-122,177,-103,92,30,72,30); poly(main,62,-52,150,-124,176,-102,76,-18);
+    poly(main,152,-78,190,-52,262,46,290,74,284,92,262,90,240,64,154,-58); poly(dark,154,-58,240,64,262,90,250,84,222,60); c.restore() }
+  poly(dark,-52,-118,-44,-34,-52,-24,-78,-28); poly(dark,52,-118,44,-34,52,-24,78,-28);
+  poly(dark,-42,-122,0,-148,42,-122,47,-90,-47,-90); poly('#05060c',-26,-120,0,-137,26,-120,22,-100,-22,-100);
+  poly(main,-50,-84,-38,-96,38,-96,50,-84,51,-38,24,72,-24,72,-51,-38); poly('#ffffff26',-12,-94,12,-94,9,70,-9,70); poly(dark,28,-94,50,-84,51,-38,24,72,14,72);
+  c.fillStyle='#05060c'; c.beginPath(); c.ellipse(0,64,23,19,0,0,7); c.fill();
+  c.globalCompositeOperation='lighter';
+  for(const [ex,ey,r] of [[0,64,17],[-276,82,14],[276,82,14]]){ const R=r*(3+fire*7), g=c.createRadialGradient(ex,ey,1,ex,ey,R); g.addColorStop(0,glow); g.addColorStop(.25,glow+'aa'); g.addColorStop(1,glow+'00'); c.fillStyle=g; c.fillRect(ex-R,ey-R,R*2,R*2); c.fillStyle='#fff'; c.beginPath(); c.arc(ex,ey,r*.62,0,7); c.fill() }
+  c.restore();
+};
+const burst=(x,y,n,col,v)=>{ for(let i=0;i<n;i++){ const a=Math.random()*6.3, k=v*(.3+Math.random()); bits.push([x,y,Math.cos(a)*k,Math.sin(a)*k,.5+Math.random()*.4,col]) } };
+const say=(w,col)=>{ if(!user) return; shout.textContent=w; shout.style.color=col; shout.getAnimations().forEach(a=>a.cancel()); shout.animate(calm?[{opacity:1},{opacity:1},{opacity:0}]:[{opacity:0,translate:'-60px 0'},{opacity:1,translate:'0 0',offset:.12},{opacity:1,offset:.72},{opacity:0,translate:'60px 0'}],{duration:1500,easing:'cubic-bezier(.2,.8,.3,1)'}) };
+const level=()=>AT.filter(a=>charge>=a).length;
+const go=(sec,col)=>{ boost=sec; bcol=col };
+
+const reset=()=>{ held=false; charge=0; orb=null; t=0; auto=0; foe={x:mode===2?1.35:.9,z:mode===2?9:12,on:mode>0}; btn.textContent=REST[mode]; btn.classList.remove('held'); btn.style.removeProperty('--c') };
+const down=()=>{
+  if(mode===1){ if(!orb||orb.back||orb.done) return; const q=orb.t/orb.T;
+    if(q>.74){ orb.back=true; orb.t=0; flash=.35; flashCol='255,236,190'; say('Sent back','#ffe9b8') } else { orb.done=true; say('Too early',"#ff6a70") } return }
+  held=true; charge=0; if(mode===2&&foe.z>14) held=false; };
+const up=()=>{ if(!held) return; held=false;
+  if(mode===0){ const l=level(); if(l){ go(PUSH[l-1],COL[l-1]); say(WORD[l-1],COL[l-1]) } dir=-dir }
+  if(mode===2){ if(charge>=1){ go(1.9,'#3be6ff'); foe.pass=true; say('Slingshot','#3be6ff') } else say('Too early','#ff6a70') }
+  charge=0 };
+
+const step=dt=>{
+  clock+=dt; t+=dt;
+  if(user&&clock-lastUser>7&&!held){ user=false; reset() }
+  if(!user&&!calm){ auto+=dt;                                    // nobody plays: the road shows how it is done
+    if(mode===0){ if(!held&&auto>1.9){ down(); auto=0 } else if(held&&auto>2.5){ up(); auto=0 } }
+    if(mode===1&&orb&&!orb.back&&!orb.done&&orb.t/orb.T>.9) down();
+    if(mode===2){ if(!held&&!foe.pass&&foe.z<9.5&&auto>1){ down(); auto=0 } else if(held&&auto>1.7){ up(); auto=0 } } }
+  boost=Math.max(0,boost-dt); flash=Math.max(0,flash-dt);
+  const ease=(a,b,k)=>a+(b-a)*(1-Math.exp(-dt*k));
+  pace=ease(pace,boost>0?1.75:1,boost>0?7:2.2); dist+=dt*pace*(calm?9:46);
+  if(mode===0){ if(held) charge=Math.min(charge+dt,2.6); curve=ease(curve,held?dir:0,held?2.6:3.4); yaw=ease(yaw,held?dir*.62:0,7); meX=ease(meX,held?dir*.55:0,3) }
+  else { curve=ease(curve,Math.sin(clock*.5)*.18,1.5) }
+  if(mode===1){ foe.z=ease(foe.z,12,2); foe.x=Math.sin(clock*.9)*1.1; meX=ease(meX,Math.sin(clock*.6)*.35,3); yaw=ease(yaw,0,5);
+    if(!orb&&t>1) orb={t:0,T:1.45,x:foe.x,z:foe.z};
+    if(orb){ orb.t+=dt; const q=orb.t/orb.T;
+      if(orb.back&&orb.t>.42){ burst(sx(foe.x,foe.z),sy(.5,foe.z),46,'#ffb02e',420); flash=.2; flashCol='255,170,60'; foe.z=26; orb=null; t=0 }
+      else if(!orb.back&&q>=1.08){ if(!orb.done) say('Hit','#ff6a70'); burst(sx(meX,3),sy(.4,3),24,'#ff3a42',300); flash=.5; flashCol='230,13,23'; pace=.7; orb=null; t=0 } } }
+  if(mode===2){
+    if(held) charge=Math.min(1,charge+dt/1.15);
+    if(foe.pass){ foe.z-=dt*9.5; foe.x=ease(foe.x,1.5,3); meX=ease(meX,-.8,5); yaw=ease(yaw,boost>1.5?-.35:0,8); if(foe.z<1.3){ foe={x:Math.random()<.5?-1.35:1.35,z:44,on:true}; auto=0 } }
+    else { foe.z=ease(foe.z,held?5.4:9,1.6); meX=ease(meX,held?foe.x:-foe.x*.5,3.4); yaw=ease(yaw,held?0:0,6) } }
+  camX=ease(camX,meX*(mode===2?.92:.62),5);
+  const l=level(); btn.classList.toggle('held',held&&user); if(user){ btn.textContent=(held?HELD:REST)[mode]; if(held) btn.style.setProperty('--c',mode===0?(l?COL[l-1]:'#cfd8ea'):charge>=1?'#3be6ff':'#cfd8ea') }
+};
+
+const draw=dt=>{
+  let g=c.createLinearGradient(0,0,0,hor); g.addColorStop(0,'#05060c'); g.addColorStop(.7,'#120c26'); g.addColorStop(1,'#3a1440'); c.fillStyle=g; c.fillRect(0,0,W,hor+1);
+  const drift=curve*W*.05+camX*-8, U=Math.max(W,H*1.2);
+  c.save(); c.translate(cx+U*.27+drift*.5,hor-H*.27); c.fillStyle='#1c1338'; c.beginPath(); c.arc(0,0,H*.13,0,7); c.fill(); c.strokeStyle='#6d5a9a55'; c.lineWidth=H*.02; c.beginPath(); c.ellipse(0,0,H*.24,H*.05,-.32,-.35,Math.PI+.35); c.stroke(); c.restore();
+  for(const b of sky){ const x=cx+b.x*U*.62+drift*1.6, w=b.w*U, h=b.h*H; c.fillStyle='#0a0b18'; c.fillRect(x,hor-h,w,h); c.fillStyle='#ffd9a0'; for(const [a,d,e] of b.win){ c.globalAlpha=.16+e*.5; c.fillRect(x+3+a*(w-9),hor-h+4+d*(h-8),4,2) } } c.globalAlpha=1;
+  g=c.createLinearGradient(0,hor,0,H); g.addColorStop(0,'#1c0f26'); g.addColorStop(.3,'#0b0c17'); g.addColorStop(1,'#06070e'); c.fillStyle=g; c.fillRect(0,hor,W,H-hor);
+  // buildings and signs along the road, far ones first
+  const out=[]; for(const b of side){ let z=(b.k*7-dist%LOOP+LOOP*2)%LOOP; if(z<LOOP-b.d) out.push([z,b]) } out.sort((a,b)=>b[0]-a[0]);
+  for(const [z0,b] of out){ const z1=Math.max(near,z0), z2=z0+b.d; if(z2<near+.3||z1>70) continue; const x=b.x*b.s, a=clamp((74-z1)/36);
+    const X1=sx(x,z1),X2=sx(x,z2),T1=sy(b.h,z1),T2=sy(b.h,z2),B1=sy(0,z1),B2=sy(0,z2); c.globalAlpha=a; poly('#0b0d1a',X1,T1,X2,T2,X2,B2,X1,B1);
+    if(z0>near) poly('#080a14',X1,T1,X1+b.s*F*5/z1,T1,X1+b.s*F*5/z1,B1,X1,B1);
+    const cols=z1<34?6:3; for(let i=1;i<b.h*.8;i++) for(let q=0;q<cols;q++){ const on=(i*7+q*5+b.k*3)%6; if(on<2) continue; const y=i*1.2, u=z0+b.d*(q+.14)/cols, v=z0+b.d*(q+.86)/cols; if(u<near) continue; c.globalAlpha=a*(.12+on*.09); poly((i+b.k+q)%4?'#aecbff':'#ffd49a',sx(x,u),sy(y+.5,u),sx(x,v),sy(y+.5,v),sx(x,v),sy(y,v),sx(x,u),sy(y,u)) }
+    if(b.sign&&z0>near){ const sw=F*1.7/z1, sh=F*(.5+b.t*.7)/z1, S=X1-(b.s>0?sw:0), Y=sy(b.y+1,z1); c.globalAlpha=a; c.fillStyle='#05060c'; c.fillRect(S,Y,sw,sh); c.strokeStyle=b.sign; c.lineWidth=Math.max(1,F*.05/z1); c.strokeRect(S,Y,sw,sh); c.fillStyle=b.sign; c.fillRect(S+sw*.18,Y+sh*.4,sw*.64,sh*.2);
+      const ry=sy(0,z1); c.globalAlpha=a*.2; const rg=c.createLinearGradient(0,ry,0,ry+F*1.3/z1); rg.addColorStop(0,b.sign); rg.addColorStop(1,b.sign+'00'); c.fillStyle=rg; c.fillRect(X1-b.s*F*2.1/z1-(b.s>0?0:sw*.0),ry,-b.s*sw*.7,F*1.3/z1) } }
+  c.globalAlpha=1;
+  // road and barriers
+  const Z=[]; for(let z=near;z<80;z*=1.16) Z.push(z);
+  const strip=(x0,y0,x1,y1,col)=>{ c.fillStyle=col; c.beginPath(); Z.forEach((z,i)=>i?c.lineTo(sx(x0,z),sy(y0,z)):c.moveTo(sx(x0,z),sy(y0,z))); [...Z].reverse().forEach(z=>c.lineTo(sx(x1,z),sy(y1,z))); c.fill() };
+  g=c.createLinearGradient(0,hor,0,H); g.addColorStop(0,'#2a1838'); g.addColorStop(.25,'#12131f'); g.addColorStop(1,'#0c0e18'); strip(-HALF,0,HALF,0,g);
+  for(const s of [-1,1]){ strip(HALF*s,0,HALF*s,.62,'#14060c');
+    for(let k=0;k<14;k++){ const a=k*4-dist%4, b=a+2; if(b<near) continue; const p=Math.max(a,near), m=.31, x=HALF*s, tip=.9, z1=p, z2=b; poly('#6d0c16',sx(x,z1),sy(0,z1),sx(x,z1+tip),sy(m,z1+tip),sx(x,z1),sy(.62,z1),sx(x,z2),sy(.62,z2),sx(x,z2+tip),sy(m,z2+tip),sx(x,z2),sy(0,z2)) }
+    strip(HALF*s,.62,HALF*s,.70,boost>0?bcol:'#ff2347'); strip((HALF-.16)*s,0,(HALF-.1)*s,0,'#cfd8ea88') }
+  for(const lane of [-1.1,1.1]) for(let k=0;k<12;k++){ const a=k*6-dist%6, b=a+2.2; if(b<near+.1) continue; const p=Math.max(a,near); c.globalAlpha=clamp((60-p)/40)*.8; poly('#cfd8ea',sx(lane-.05,p),sy(0,p),sx(lane+.05,p),sy(0,p),sx(lane+.05,b),sy(0,b),sx(lane-.05,b),sy(0,b)) } c.globalAlpha=1;
+  // speed in the air
+  if(!calm){ const draft=mode===2&&held; c.lineCap='round'; for(const l of lines){ l.z-=dt*pace*46; if(l.z<near) l.z+=40; const z=l.z, len=(.5+pace*pace*.9)*(boost>0?1.9:1), r=draft?1.1+l.r*.22:l.r, x=Math.cos(l.a)*r+(draft?meX:0), y=Math.sin(l.a)*r+(draft?.6:1.2); if(y<.02) continue; c.globalAlpha=clamp((40-z)/26)*(boost>0?.95:draft?.6:.26); c.strokeStyle=boost>0?bcol:draft?'#3be6ff':'#b9c6e6'; c.lineWidth=Math.min(5,(boost>0?.045:.022)*F/z); c.beginPath(); c.moveTo(sx(x,z),sy(y,z)); c.lineTo(sx(x,z+len),sy(y,z+len)); c.stroke() } c.globalAlpha=1 }
+  // the other car
+  const other=()=>{ if(foe.on&&foe.z>1.3){ c.globalAlpha=clamp((46-foe.z)/18)*clamp((foe.z-1.2)/1); ship(sx(foe.x,foe.z),sy(.34,foe.z),F*1.5*K/foe.z,Math.sin(clock*2.1)*.03,0,mode===1?'#d9560c':'#2456d8',mode===1?'#7a2c06':'#122a70',mode===1?'#ffb02e':'#3be6ff',.1); c.globalAlpha=1 } };
+  const mz=3-(pace-1)*-.55, mex=sx(meX,mz), mey=sy(.34,mz)+(calm?0:Math.sin(clock*7)*1.4), S=F*1.5*K/mz;
+  if(foe.z>mz) other();
+  if(held&&mode===0&&!calm){ const col=level()?COL[level()-1]:'#cfd8ea'; for(let i=0;i<3;i++) bits.push([mex-dir*S*(Math.random()*.9-.45),mey+S*.09,-dir*(200+Math.random()*900),-60-Math.random()*420,.2+Math.random()*.35,col]) }
+  ship(mex,mey,S,yaw*.36,yaw,'#d9101c','#6f0610',boost>0?bcol:'#ff2da6',boost>0?1:.15);
+  if(foe.z<=mz) other();
+  // the shot and its ring
+  if(orb){ let q=orb.t/orb.T, x,y,r; if(orb.back){ q=orb.t/.42; const z=mz+(foe.z-mz)*q; x=sx(meX+(foe.x-meX)*q,z); y=sy(.7,z); r=F*.17/z } else { const z=orb.z+(mz-orb.z)*Math.min(1,q*q*.4+q*.6); x=sx(orb.x+(meX-orb.x)*q,z); y=sy(.7,z); r=F*.2/z;
+      const hot=q>.74, R=S*(.42+(1-q)*1.5); c.globalAlpha=clamp(q*3); c.strokeStyle=orb.done?'#8d3338':hot?'#ffe9b8':'#ffffff'; c.lineWidth=hot?7:3; c.beginPath(); c.arc(mex,mey-S*.12,R,0,7); c.stroke(); c.globalAlpha=.4; c.lineWidth=2; c.beginPath(); c.arc(mex,mey-S*.12,S*.5,0,7); c.stroke(); c.globalAlpha=1 }
+    c.globalCompositeOperation='lighter'; const col=orb.back?'#ffe9b8':'#ff5a3a', gg=c.createRadialGradient(x,y,1,x,y,r*3.4); gg.addColorStop(0,'#ffffff'); gg.addColorStop(.25,col); gg.addColorStop(1,col+'00'); c.fillStyle=gg; c.fillRect(x-r*4,y-r*4,r*8,r*8); c.globalCompositeOperation='source-over' }
+  bits=bits.filter(b=>(b[4]-=dt)>0); c.lineWidth=3; for(const b of bits){ b[3]+=700*dt; b[0]+=b[2]*dt; b[1]+=b[3]*dt; c.globalAlpha=clamp(b[4]*3); c.strokeStyle=b[5]; c.beginPath(); c.moveTo(b[0],b[1]); c.lineTo(b[0]-b[2]*.035,b[1]-b[3]*.035); c.stroke() } c.globalAlpha=1;
+  // lamps over the car, as on the dashboard of the game
+  const n=mode===0?3:mode===2?1:0, L=Math.min(S*.32,110), gap=6, tot=n*L+(n-1)*gap, ly=mode===2?mey+S*.2:mey-S*.52; if(n&&held) for(let i=0;i<n;i++){ const lo=mode===0&&i?AT[i-1]:0, hi=mode===0?AT[i]:1, x=mex-tot/2+i*(L+gap), k=clamp((charge-lo)/(hi-lo)); c.fillStyle='#05060ccc'; c.fillRect(x-3,ly-3,L+6,16); c.fillStyle=mode===0?COL[i]:'#3be6ff'; c.globalAlpha=k>=1?1:.6; c.fillRect(x,ly,L*k,10); c.globalAlpha=1 }
+  if(flash>0&&!calm){ g=c.createRadialGradient(cx,H*.55,H*.2,cx,H*.55,W*.75); g.addColorStop(0,`rgba(${flashCol},0)`); g.addColorStop(1,`rgba(${flashCol},${flash*.9})`); c.fillStyle=g; c.fillRect(0,0,W,H) }
+  g=c.createLinearGradient(0,0,0,H*.16); g.addColorStop(0,'#070912'); g.addColorStop(1,'#07091200'); c.fillStyle=g; c.fillRect(0,0,W,H*.16);
+  const kmh=Math.round(452+Math.sin(clock*1.7)*4+(pace-1)*64), slim=W<760; c.save(); c.translate(slim?W-18:clamp(W*.05,18,88),slim?hor+8:H-34); c.transform(1,0,-.14,1,0,0); c.textAlign=slim?'right':'left'; c.fillStyle=boost>0?bcol:'#eef2fa'; c.font=`900 ${slim?30:46}px Saira,sans-serif`; try{c.fontStretch='expanded'}catch(_){} c.fillText(kmh+' km/h',0,0); c.restore();
+};
+
+let raf=0; const loop=now=>{ raf=0; if(!seen||document.hidden) return; const dt=Math.min((now-prev)/1000,.05); prev=now; if(!calm||user||W===0){ step(dt); draw(dt) } raf=requestAnimationFrame(loop) };
+const wake=()=>{ if(!raf&&seen&&!document.hidden){ prev=performance.now(); raf=requestAnimationFrame(loop) } };
+size(); draw(0); addEventListener('resize',()=>{ size(); draw(0) }); new IntersectionObserver(([e])=>{ seen=e.isIntersecting; wake() }).observe(box); document.addEventListener('visibilitychange',wake);
+document.fonts?.ready.then(()=>draw(0));
+picks.forEach((b,i)=>b.onclick=()=>{ mode=i; user=false; picks.forEach((x,k)=>x.setAttribute('aria-pressed',k===i)); rows.forEach((x,k)=>x.classList.toggle('on',k===i)); boost=0; shout.textContent=''; reset(); draw(0) });
+const press=()=>{ if(!user){ user=true; if(!(mode===1&&orb&&!orb.back&&!orb.done)) { const f=foe,o=orb; reset(); foe=f; orb=o } } lastUser=clock; down() }, free=()=>{ lastUser=clock; if(user) up() };
+btn.addEventListener('pointerdown',e=>{ if(e.button) return; try{btn.setPointerCapture(e.pointerId)}catch(_){} press() }); for(const e of ['pointerup','pointercancel','blur']) btn.addEventListener(e,free);
+btn.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); if(!e.repeat) press() } }); btn.addEventListener('keyup',e=>{ if(e.key===' '||e.key==='Enter') free() }); btn.addEventListener('contextmenu',e=>e.preventDefault());
+})();
 </script>
 </body>
 </html>
