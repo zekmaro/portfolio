@@ -590,7 +590,7 @@ $$('[data-send]').forEach(b=>{ const words=b.textContent; let back=0; b.onclick=
 const box=$('#stage'), cv=$('#road'), c=cv.getContext('2d',{alpha:false}), btn=$('#hold'), shout=$('#shout'), picks=$$('.moves button'), rows=$$('.moves li');
 const COL=['#1aa6ff','#ff8a1a','#ff2da6'], AT=[.5,1.25,2.1], PUSH=[.9,1.5,2.2], WORD=['Blue boost','Orange boost','Pink boost'];
 const REST=['Hold to drift','Press when the ring closes','Press when it turns gold'], HELD=['Let go to boost','Press when the ring closes','Press when it turns gold'];
-let W=0,H=0,cx=0,hor=0,F=0,K=1,mode=0,user=false,held=false,charge=0,boost=0,bcol=COL[0],dir=1,curve=0,meX=0,yaw=0,pace=1,dist=0,t=0,auto=0,bits=[],flash=0,flashCol='',seen=false,prev=0,lastUser=-99,clock=0;
+let W=0,H=0,cx=0,hor=0,F=0,K=1,mode=0,user=false,held=false,charge=0,boost=0,bcol=COL[0],dir=1,curve=0,meX=0,yaw=0,pace=1,dist=0,t=0,auto=0,bits=[],flash=0,flashCol='255,255,255',seen=false,prev=0,lastUser=-99,clock=0;
 let foe={x:0,z:11,on:false}, orb=null, camX=0;
 const size=()=>{ const q=Math.min(devicePixelRatio||1,1.5); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*q; cv.height=H*q; c.setTransform(q,0,0,q,0,0); const slim=W<760; cx=slim?W*.5:W*.57; hor=H*.42; F=slim?H*.7:H*.92; K=slim?.68:Math.min(1,W/(F*1.7)) };
 const near=1.15, CAM=1.25, HALF=3.3;
@@ -649,7 +649,7 @@ const step=dt=>{
       if(orb.back&&orb.t>.42){ burst(sx(foe.x,foe.z),sy(.5,foe.z),46,'#ffb02e',420); flash=.2; flashCol='255,170,60'; foe.z=26; orb=null; t=0 }
       else if(!orb.back&&q>=1.08){ if(!orb.done) say('Hit','#ff6a70'); burst(sx(meX,3),sy(.4,3),24,'#ff3a42',300); flash=.5; flashCol='230,13,23'; pace=.7; orb=null; t=0 } } }
   if(mode===2){ meX=ease(meX,Math.sin(clock*.6)*.25,3); yaw=ease(yaw,0,5);
-    if(!foe.go){ foe.z=ease(foe.z,9.5,1.7); foe.x=Math.sin(clock*1.3)*1.9 }
+    if(!foe.go){ foe.z=ease(foe.z,9.5,1.7); foe.x=Math.sin(clock*1.05)*1.9 }
     else if(foe.go==='out'){ foe.t+=dt; foe.z+=dt*9; foe.x+=foe.way*dt*5; foe.y+=dt*(3.4-foe.t*5); foe.roll+=foe.way*dt*9 }
     else { foe.z-=dt*(8+boost*3); if(foe.go==='hit'&&foe.z<=4.3){ foe.go='out'; foe.t=0; foe.y=0; foe.roll=0; foe.way=foe.x>=meX?1:-1; burst(sx(foe.x,foe.z),sy(.5,foe.z),54,'#ffb02e',520); flash=.3; flashCol='255,170,60'; say('Smash','#ffa04a') } }
     if(foe.t>1.1&&foe.go==='out'||foe.z<1.3){ if(foe.go==='miss') say('Missed','#ff6a70'); foe={x:0,z:46,on:true}; auto=0 } }
@@ -703,7 +703,7 @@ const draw=dt=>{
   const kmh=Math.round(360+Math.sin(clock*1.7)*3+(pace-1)*205), slim=W<760; c.save(); c.translate(slim?W-18:clamp(W*.05,18,88),slim?hor+8:H-34); c.transform(1,0,-.14,1,0,0); c.textAlign=slim?'right':'left'; c.fillStyle=boost>0?bcol:'#eef2fa'; c.font=`900 ${slim?30:46}px Saira,sans-serif`; try{c.fontStretch='expanded'}catch(_){} c.fillText(kmh+' km/h',0,0); c.restore();
 };
 
-let raf=0; const loop=now=>{ raf=0; if(!seen||document.hidden) return; const dt=Math.min((now-prev)/1000,.05); prev=now; if(!calm||user||W===0){ step(dt); draw(dt) } raf=requestAnimationFrame(loop) };
+let raf=0; const loop=now=>{ raf=0; if(!seen||document.hidden) return; const dt=clamp((now-prev)/1000,0,.05); prev=now; if(!calm||user||W===0){ step(dt); draw(dt) } raf=requestAnimationFrame(loop) };
 const wake=()=>{ if(!raf&&seen&&!document.hidden){ prev=performance.now(); raf=requestAnimationFrame(loop) } };
 size(); draw(0); addEventListener('resize',()=>{ size(); draw(0) }); new IntersectionObserver(([e])=>{ seen=e.isIntersecting; wake() }).observe(box); document.addEventListener('visibilitychange',wake);
 document.fonts?.ready.then(()=>draw(0));
