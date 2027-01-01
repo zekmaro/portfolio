@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Race for the Core: free VR racing game in your browser</title>
-<meta name="description" content="The city goes dark, seven racers die, and everyone thinks it was you. A combat racing game with five missions, free in your browser: on a computer, or in VR on Meta Quest.">
+<meta name="description" content="Eight drivers race through a city that runs on one battery. Not all of them came to win. A combat racing game, free in your browser: on a computer, or in VR on Meta Quest.">
 <meta name="theme-color" content="#05060c">
 <link rel="canonical" href="https://arama.dev/race-for-the-core">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Race for the Core">
 <meta property="og:url" content="https://arama.dev/race-for-the-core">
 <meta property="og:title" content="Race for the Core">
-<meta property="og:description" content="The city went dark. Seven racers died. Everyone thinks it was you. Play chapter 1 free in your browser, on a computer or in VR.">
+<meta property="og:description" content="Eight drivers. One city. Not everybody came here to race. Play chapter 1 free in your browser, on a computer or in VR.">
 <meta property="og:image" content="https://arama.dev/race-for-the-core/media/share.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:video:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Race for the Core">
-<meta name="twitter:description" content="The city went dark. Seven racers died. Everyone thinks it was you. Play chapter 1 free in your browser, on a computer or in VR.">
+<meta name="twitter:description" content="Eight drivers. One city. Not everybody came here to race. Play chapter 1 free in your browser, on a computer or in VR.">
 <meta name="twitter:image" content="https://arama.dev/race-for-the-core/media/share.jpg?v=3">
 <meta name="twitter:image:alt" content="The title Race for the Core over the view from the cockpit, driving through a neon city at night">
 <link rel="icon" href="/race-for-the-core/media/icon.svg" type="image/svg+xml">
@@ -112,7 +112,6 @@ h1 .top::after{content:"";flex:1;height:.17em;background:linear-gradient(90deg,v
 .night{position:relative;background:var(--ink)}
 .night li{position:relative;height:100svh;overflow:hidden;display:flex;align-items:flex-end;padding:0 var(--pad) 9vh}
 .night li>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.night .wanted>img{object-position:57% 50%}
 .night li::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05060c00 40%,#05060ce6 100%)}
 .night p{position:relative;z-index:1;font-size:clamp(30px,5vw,92px);transform:skewX(-8deg);transform-origin:0 100%;max-width:11.5em;text-wrap:balance}
 .night em{font-style:normal;color:var(--cyan)}.night .bad{color:var(--hot)}
@@ -121,7 +120,6 @@ h1 .top::after{content:"";flex:1;height:.17em;background:linear-gradient(90deg,v
 .js .night li{position:absolute;inset:0;opacity:0;visibility:hidden}
 .js .night li.on{opacity:1;visibility:visible}
 .js .night li.on p{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
-.js .night li.on>img.half{animation:die .75s step-end both}
 @keyframes up{from{opacity:0;translate:0 24px}}
 @keyframes die{0%{opacity:1}34%{opacity:0}46%{opacity:1}72%{opacity:0}100%{opacity:0}}
 
@@ -133,15 +131,6 @@ section{position:relative}
 .head{padding:clamp(68px,13vh,150px) var(--pad) clamp(28px,5vh,56px);display:grid;gap:20px}
 
 /* who did it */
-.who{padding:0 var(--pad) clamp(80px,13vh,150px)}
-.poster{position:relative;border:3px solid var(--red);padding:10px;background:repeating-linear-gradient(125deg,#3d050b 0 5px,#19030a 5px 12px);transform:rotate(-.8deg);max-width:1500px;margin:0 auto}
-.poster>div{background:#0b0509;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:end}
-.poster img{width:100%;aspect-ratio:13/9;height:100%;object-fit:cover}
-.poster .txt{padding:clamp(20px,3vw,54px) clamp(20px,3vw,54px) clamp(24px,3.4vw,60px) 0;position:relative}
-.poster h3{font-size:clamp(70px,11.5vw,210px);line-height:.8;margin:0 0 .24em -.72em}
-.poster p{padding-left:clamp(20px,2.6vw,46px)}
-.poster .did{font-weight:700;font-size:1.3em;line-height:1.3;text-wrap:balance}
-.poster .how{margin-top:.8em;color:#dccfd5;max-width:26em}
 
 /* try it */
 .try{background:#070912}
@@ -165,39 +154,10 @@ section{position:relative}
 .stage .off{display:none}
 .school{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px clamp(30px,6vw,110px);align-items:center;padding:clamp(56px,9vh,110px) var(--pad)}
 .school h3{font-size:clamp(28px,3.4vw,60px);margin-bottom:16px}
-.school ol{display:flex;flex-wrap:wrap;gap:8px;counter-reset:l}
-.school li{counter-increment:l;display:flex;gap:.6em;align-items:baseline;padding:9px 16px 10px;background:#121830;font-weight:700;line-height:1.3}
-.school li::before{content:counter(l);color:var(--cyan);font-weight:900;font-stretch:125%}
 html:not(.js) .stage{height:auto;padding:0 var(--pad) 60px}html:not(.js) .stage>:not(.moves){display:none}html:not(.js) .moves{position:static;max-width:40em}html:not(.js) .moves button{color:var(--paper);cursor:auto}
 
 /* chapter 1: each picture slides over the one before */
-.torch ol{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:repeat(5,minmax(84vh,auto));column-gap:clamp(24px,4vw,72px);padding-right:var(--pad)}
-.torch li{display:contents}
-.torch .pic{grid-column:1;grid-row:var(--n)/6;align-self:start;position:sticky;top:max(calc(var(--bar) + 14px),calc(50vh - 17.5vw));margin:10vh 0;background:var(--deep)}
-.torch li:last-child .pic{margin-bottom:0}
-.pic img,.pic video{width:100%;aspect-ratio:16/9;height:auto;object-fit:cover}
-.pic video,.slats video{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .3s}
-.pic video.run,.slats video.run{opacity:1}
-.torch .txt{grid-column:2;grid-row:var(--n);padding:calc(10vh + 17.5vw - 90px) 0 14vh}
-.torch .txt>div{position:sticky;top:calc(50vh - 90px);display:grid;gap:16px}
-.torch h3{font-size:clamp(32px,3.7vw,66px)}
-.torch .txt p{color:#d3daea}
 
-/* the chapters that are still being made: slanted strips, half in the dark */
-.next{padding-bottom:clamp(80px,13vh,150px)}
-.slats{display:flex;gap:10px;overflow:hidden;height:clamp(440px,66vh,720px);padding:0}
-.slats li{position:relative;flex:1 1 0;min-width:0;overflow:hidden;transform:skewX(-8deg);background:var(--deep)}
-.slats li:first-child{margin-left:-60px}.slats li:last-child{margin-right:-60px}
-.slats .in{position:absolute;inset:0 -60px;transform:skewX(8deg)}
-.slats img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50%) 50%;filter:saturate(.85) brightness(.95)}
-.slats .in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05060c00 30%,#05060cd9 72%,#05060cf7 100%)}
-.slats .txt{position:absolute;left:clamp(16px,1.6vw,30px);right:clamp(16px,1.5vw,28px);bottom:clamp(22px,4vh,40px);z-index:1}
-.slats li:first-child{flex-grow:1.5}.slats li:last-child{flex-grow:1.22}.slats li:first-child .txt{left:calc(128px + var(--pad)*.45)}.slats li:last-child .txt{right:calc(60px + 20px)}
-.slats h3{transform:none;font-size:clamp(24px,2.5vw,48px);margin:10px 0 12px}
-.slats p{transform:skewX(8deg);transform-origin:0 100%;color:#dbe2f1;max-width:20em;line-height:1.42}
-.slats h3+p{min-height:4.26em}
-.slats .lock{display:flex;align-items:center;gap:9px;font-weight:600;color:#dbe2f1}
-.slats .lock svg{width:15px;height:19px;flex:none}
 
 /* medals and garage */
 .pay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:50px clamp(30px,6vw,110px);padding:clamp(90px,15vh,170px) var(--pad)}
@@ -241,7 +201,7 @@ kbd.sp{width:100%}
 .steps a{color:#fff}
 
 /* end */
-.last{min-height:100svh;display:grid;align-content:center;justify-items:start;gap:26px;padding:120px var(--pad) 90px;background:url(/race-for-the-core/media/night-dark.webp) 50% 40%/cover}
+.last{min-height:100svh;display:grid;align-content:center;justify-items:start;gap:26px;padding:120px var(--pad) 90px;background:url(/race-for-the-core/media/story-last.webp) 50% 40%/cover}
 .last::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--ink),#05060c40 30%,#05060c80 60%,var(--ink))}
 .last>*{position:relative}
 .last .title{font-size:min(13vw,24vh);line-height:.84;transform:skewX(-8deg);transform-origin:0 100%;color:#c9d1e2}
@@ -265,19 +225,6 @@ dialog video{width:100%;height:auto;aspect-ratio:16/9;max-height:84vh}
 dialog button{position:absolute;right:0;top:-54px;min-height:48px;padding:0 6px;background:none;border:0;color:inherit;font:700 1.05rem Saira,sans-serif;cursor:pointer}
 
 @media (max-width:1000px){
-  .torch ol{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;padding:0;gap:54px}
-  .torch li{display:block}
-  .torch .pic{position:relative;top:0;margin:0}
-  .torch .txt>div{position:static}
-  .torch .txt{padding:18px var(--pad) 0;gap:10px}
-  .torch h3{font-size:clamp(30px,7vw,60px)}
-  .slats{flex-direction:column;height:auto;gap:8px}
-  .slats li,.slats li:first-child,.slats li:last-child{transform:none;margin:0;flex:none;height:max(230px,40vw)}
-  .slats h3+p{min-height:0}.slats .in::after{background:linear-gradient(180deg,#05060c00 14%,#05060ca6 46%,#05060ce6 76%,#05060cf2 100%)}
-  .slats .in{inset:0;transform:none}
-  .slats .txt,.slats li:first-child .txt,.slats li:last-child .txt{left:var(--pad);right:var(--pad)}
-  .slats h3{transform:skewX(-8deg);font-size:clamp(30px,5.4vw,50px)}
-  .slats p{transform:none;max-width:34em}
   .hands,.pay,.school{grid-template-columns:minmax(0,1fr)}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:1fr}
@@ -297,11 +244,6 @@ dialog button{position:absolute;right:0;top:-54px;min-height:48px;padding:0 6px;
   .open .tch.acts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.open .plain{width:100%}
   .night p{font-size:clamp(28px,8.6vw,52px)}
   .night li{padding-bottom:12vh}
-  .night .wanted>img{height:66%;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
-  .poster>div{grid-template-columns:minmax(0,1fr)}
-  .poster .txt{padding:0 18px 24px}.poster p{padding:0}
-  .poster h3{font-size:21vw;margin:-.42em 0 .24em -.03em;position:relative}
-  .poster .did{font-size:1.2em}
   .facts{grid-template-columns:minmax(0,1fr);gap:22px}
   .stage{height:max(640px,92svh);max-height:820px}
   .moves{right:var(--pad);max-width:none;top:0}
@@ -328,7 +270,22 @@ dialog button{position:absolute;right:0;top:-54px;min-height:48px;padding:0 6px;
 @media (max-width:760px){.touch .under{align-items:stretch}}
 @media (min-width:761px) and (max-height:640px){h1{font-size:min(14vw,24vh)}}
 @media (min-width:761px) and (max-height:520px){.open{min-height:320px;padding-top:var(--bar);padding-bottom:16px}.go.big{min-height:54px;font-size:1.2rem}.need{margin-top:8px;font-size:.88rem}.lead{font-size:18px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .night li.on>img.half{opacity:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.night .long{max-width:17em}
+.six{padding-bottom:clamp(80px,13vh,150px);overflow:hidden}
+.six ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 -34px;padding:0}
+.six li{position:relative;aspect-ratio:16/12.400;overflow:hidden;transform:skewX(-8deg);background:var(--deep)}
+.six .in{position:absolute;inset:0 -60px;transform:skewX(8deg)}
+.six img{width:100%;height:80%;object-fit:cover;object-position:50% 72%;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s}
+.six li:hover img{transform:scale(1.05);filter:brightness(1.35)}
+.six .in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05060c00 50%,#05060c 79%)}
+.six .txt{position:absolute;left:clamp(62px,5.400vw,104px);right:clamp(30px,3vw,54px);bottom:clamp(16px,2.400vw,38px);transform:skewX(8deg);z-index:1}
+.six h3{font-size:clamp(34px,4.200vw,76px);line-height:.9;margin:8px 0 10px}
+.six .txt p{color:#dbe2f1;line-height:1.4;max-width:24em}.six h3+p{min-height:2.800em}
+.six .lock{display:flex;align-items:center;gap:9px;font-weight:600}.six .lock svg{width:15px;height:19px;flex:none}.six .lock.free{color:var(--cyan)}
+@media (max-width:1000px){.six ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.six ol{grid-template-columns:minmax(0,1fr);margin:0;gap:8px}.six li,.six .in,.six .txt{transform:none}.six li{aspect-ratio:16/12}.six h3+p{min-height:0}.six .in{inset:0}.six .txt{left:var(--pad);right:var(--pad)}}
+@media (prefers-reduced-motion:reduce){.six img{transition:none}.six li:hover img{transform:none}}
 </style>
 </head>
 <body>
@@ -342,7 +299,7 @@ dialog button{position:absolute;right:0;top:-54px;min-height:48px;padding:0 6px;
 
 <header class="bar" id="bar">
   <a class="name wide" href="#top" aria-label="Race for the Core, back to the top">Race for the C<svg class="o" aria-hidden="true"><use href="#core"/></svg>re</a>
-  <nav aria-label="On this page"><a href="#story">Story</a><a href="#moves">Moves</a><a href="#missions">Missions</a><a href="#controls">Controls</a></nav>
+  <nav aria-label="On this page"><a href="#story">Story</a><a href="#moves">Moves</a><a href="#rivals">Rivals</a><a href="#controls">Controls</a></nav>
   <a class="go pc" href="/race-for-the-core/game">Play now</a><button class="go tch" type="button" data-send>Send link</button>
 </header>
 
@@ -356,7 +313,7 @@ dialog button{position:absolute;right:0;top:-54px;min-height:48px;padding:0 6px;
   </div>
   <h1 aria-label="Race for the Core"><span class="top" aria-hidden="true">Race for</span><span aria-hidden="true">the C<svg class="o"><use href="#core"/></svg>re</span></h1>
   <div class="under">
-    <p class="lead">The city went dark. Seven racers died. Everyone thinks it was you.</p>
+    <p class="lead">Eight drivers. One city. Not everybody came here to race.</p>
     <div>
       <div class="acts pc"><a class="film" data-film href="/race-for-the-core/media/trailer.mp4"><i></i><span>Watch the trailer</span></a><a class="go big" href="/race-for-the-core/game">Play now</a></div>
       <p class="need pc">Free, in your browser. On a computer with a keyboard, or in VR on a Meta Quest.<br>Turn the sound on. About 35 MB to load.</p>
@@ -368,22 +325,12 @@ dialog button{position:absolute;right:0;top:-54px;min-height:48px;padding:0 6px;
 
 <div class="night" id="story">
   <ol>
-    <li class="on"><img src="/race-for-the-core/media/night-city.webp" width="1600" height="900" loading="lazy" alt=""><p class="wide">The city of Lago runs on one battery. <em>The Core.</em></p></li>
-    <li><img src="/race-for-the-core/media/night-lit.webp" width="1600" height="900" loading="lazy" alt=""><p class="wide">You were in a street race. Eight cars.</p></li>
-    <li><img src="/race-for-the-core/media/night-dark.webp" width="1600" height="900" loading="lazy" alt=""><img class="half" src="/race-for-the-core/media/night-half.webp" width="1600" height="900" loading="lazy" alt=""><p class="wide">Then the lights went out. Seven racers died.</p></li>
-    <li class="wanted"><img src="/race-for-the-core/media/night-wanted.webp" width="1600" height="900" loading="lazy" alt="A billboard in the dark city: Wanted, with a picture of your car. The Core is gone."><p class="wide">The Core was stolen. You lived. <span class="bad">So they hunt you.</span></p></li>
+    <li class="on"><img src="/race-for-the-core/media/story-core.webp" width="1600" height="900" loading="lazy" alt="A billboard over the night city: The Core, ten years of light"><p class="wide">This whole city runs on one battery. <em>The Core.</em></p></li>
+    <li><img src="/race-for-the-core/media/story-eight.webp" width="1600" height="900" loading="lazy" alt=""><p class="wide long">Tonight, eight drivers race through it. You are one of them.</p></li>
+    <li><img src="/race-for-the-core/media/story-win.webp" width="1600" height="900" loading="lazy" alt=""><p class="wide">You think tonight is about winning.</p></li>
+    <li><img src="/race-for-the-core/media/story-who.webp" width="1600" height="900" loading="lazy" alt=""><p class="wide">Somebody here wants <span class="bad">something else.</span></p></li>
   </ol>
 </div>
-
-<section aria-labelledby="h-who">
-  <div class="head"><h2 id="h-who">Find out who did it</h2><p class="say">Your engineer Mara is on the radio. The police will not help you. But she knows a name.</p></div>
-  <div class="who">
-    <article class="poster"><div>
-      <img src="/race-for-the-core/media/car-torch.webp" width="1100" height="762" loading="lazy" alt="Torch's car: long, orange, with six big wheels, in a red canyon">
-      <div class="txt"><h3>Torch</h3><p class="did">He made the bombs that killed seven racers.</p><p class="how">Nothing gets through his armour. You will have to find out what does.</p></div>
-    </div></article>
-  </div>
-</section>
 
 <div class="wall" aria-hidden="true"></div>
 <section class="try" id="moves" aria-labelledby="h-try">
@@ -399,26 +346,28 @@ dialog button{position:absolute;right:0;top:-54px;min-height:48px;padding:0 6px;
     <button class="hold" id="hold" type="button">Hold to drift</button>
   </div>
   <div class="school">
-    <div><h3>First time here?</h3><p class="say">Start with the training. Ten short lessons show you every move, one at a time. You cannot lose in them.</p></div>
-    <ol role="list"><li>Gas</li><li>Steering</li><li>Drift</li><li>Boost</li><li>Shoot</li><li>Send it back</li><li>Smash</li><li>Slow time</li><li>Nitro</li><li>A small race</li></ol>
+    <div><h3>First time here?</h3><p class="say">Start with the training. It shows you every move, one at a time, and you cannot lose in it.</p></div>
+
   </div>
 </section>
 <div class="wall" aria-hidden="true"></div>
 
-<!-- Missions. Every clip is media/<name>.mp4 with its still media/<name>.webp. A mission without data-clip shows only the still. -->
-<section class="torch" id="missions" aria-labelledby="h-c1">
-  <div class="head"><h2 id="h-c1">Chapter&nbsp;1: Torch</h2><p class="say">The police want you, so you need proof. Five missions, from the first race to the man who made the bombs.</p></div>
+<!-- Who they are is not told here: the game does that. The pictures are made by tools/menu_pics.gd (shadows). -->
+<section class="six" id="rivals" aria-labelledby="h-six">
+  <div class="head"><h2 id="h-six">Six names nobody says out loud</h2><p class="say">One of them knows what happens tonight. Chapter 1 is open now. The others are still in the making.</p></div>
   <ol role="list">
-    <li role="listitem" style="--n:1"><div class="pic"><img src="/race-for-the-core/media/lights-out.webp" width="1200" height="675" loading="lazy" alt="Your car on a wet street between neon signs"><video data-clip="lights-out" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
-      <div class="txt"><div><h3>Lights Out</h3><p>Eight cars, two laps through the city. Just a normal street race. That is what everybody thinks.</p></div></div></li>
-    <li role="listitem" style="--n:2"><div class="pic"><img src="/race-for-the-core/media/no-witnesses.webp" width="1100" height="619" loading="lazy" alt="Fire on a dark bridge, seen from the cockpit"><video data-clip="no-witnesses" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
-      <div class="txt"><div><h3>No Witnesses</h3><p>Torch's crew holds a race. Whoever is last blows up, again and again. Don't be last.</p></div></div></li>
-    <li role="listitem" style="--n:3"><div class="pic"><img src="/race-for-the-core/media/mine-road.webp" width="1100" height="619" loading="lazy" alt="Next to a black truck in a red canyon, a shot coming in"><video data-clip="mine-road" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
-      <div class="txt"><div><h3>The Mine Road</h3><p>A truck with no name drives here at night. You want what is in it, and you are not the only one.</p></div></div></li>
-    <li role="listitem" style="--n:4"><div class="pic"><img src="/race-for-the-core/media/rockslide.webp" width="1100" height="619" loading="lazy" alt="Your car on a canyon road under a purple sky"><video data-clip="rockslide" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
-      <div class="txt"><div><h3>Rockslide</h3><p>People race in this canyon every week. This week Torch knows that you are coming.</p></div></div></li>
-    <li role="listitem" style="--n:5"><div class="pic"><img src="/race-for-the-core/media/duel-torch.webp" width="1100" height="619" loading="lazy" alt="Side by side with Torch's crew in front of a burning furnace"><video data-clip="duel-torch" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
-      <div class="txt"><div><h3>Duel: Torch</h3><p>He is waiting for you in his quarry, and he does not plan to let you leave.</p></div></div></li>
+    <li role="listitem"><div class="in"><img src="/race-for-the-core/media/rival-1.webp" width="1200" height="750" loading="lazy" alt=""></div>
+      <div class="txt"><p class="lock free">Chapter 1: open now</p><h3 aria-label="Unknown driver">???</h3><p>Where the road burns, somebody is waiting.</p></div></li>
+    <li role="listitem"><div class="in"><img src="/race-for-the-core/media/rival-2.webp" width="1200" height="750" loading="lazy" alt=""></div>
+      <div class="txt"><p class="lock"><svg viewBox="0 0 15 19" role="img" aria-label="Locked:"><path fill="none" stroke="currentColor" stroke-width="2.200" d="M3.500 8V5.500a4 4 0 018 0V8"/><path fill="currentColor" d="M0 8h15v11H0z"/></svg>Chapter 2</p><h3 aria-label="Unknown driver">???</h3><p>Some secrets cost more than money.</p></div></li>
+    <li role="listitem"><div class="in"><img src="/race-for-the-core/media/rival-3.webp" width="1200" height="750" loading="lazy" alt=""></div>
+      <div class="txt"><p class="lock"><svg viewBox="0 0 15 19" role="img" aria-label="Locked:"><path fill="none" stroke="currentColor" stroke-width="2.200" d="M3.500 8V5.500a4 4 0 018 0V8"/><path fill="currentColor" d="M0 8h15v11H0z"/></svg>Chapter 3</p><h3 aria-label="Unknown driver">???</h3><p>Something very heavy drives through the city at night.</p></div></li>
+    <li role="listitem"><div class="in"><img src="/race-for-the-core/media/rival-4.webp" width="1200" height="750" loading="lazy" alt=""></div>
+      <div class="txt"><p class="lock"><svg viewBox="0 0 15 19" role="img" aria-label="Locked:"><path fill="none" stroke="currentColor" stroke-width="2.200" d="M3.500 8V5.500a4 4 0 018 0V8"/><path fill="currentColor" d="M0 8h15v11H0z"/></svg>Chapter 4</p><h3 aria-label="Unknown driver">???</h3><p>Nobody has ever seen this car. Only its tracks in the snow.</p></div></li>
+    <li role="listitem"><div class="in"><img src="/race-for-the-core/media/rival-5.webp" width="1200" height="750" loading="lazy" alt=""></div>
+      <div class="txt"><p class="lock"><svg viewBox="0 0 15 19" role="img" aria-label="Locked:"><path fill="none" stroke="currentColor" stroke-width="2.200" d="M3.500 8V5.500a4 4 0 018 0V8"/><path fill="currentColor" d="M0 8h15v11H0z"/></svg>Chapter 5</p><h3 aria-label="Unknown driver">???</h3><p>Every road here is guarded. Who are the guards afraid of?</p></div></li>
+    <li role="listitem"><div class="in"><img src="/race-for-the-core/media/rival-6.webp" width="1200" height="750" loading="lazy" alt=""></div>
+      <div class="txt"><p class="lock"><svg viewBox="0 0 15 19" role="img" aria-label="Locked:"><path fill="none" stroke="currentColor" stroke-width="2.200" d="M3.500 8V5.500a4 4 0 018 0V8"/><path fill="currentColor" d="M0 8h15v11H0z"/></svg>Chapter 6</p><h3 aria-label="Unknown driver">???</h3><p>Nobody has ever been faster.</p></div></li>
   </ol>
 </section>
 
@@ -428,7 +377,7 @@ dialog button{position:absolute;right:0;top:-54px;min-height:48px;padding:0 6px;
     <ul class="medals">
       <li style="--m:#f08c47"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#medal"/></svg><div><b>Bronze</b><span>You won the mission.</span></div></li>
       <li style="--m:#ccdfff"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#medal"/></svg><div><b>Silver</b><span>You won it in one go, from start to end.</span></div></li>
-      <li style="--m:#ffd138"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#medal"/></svg><div><b>Gold</b><span>In one go, and one hard extra goal. Every mission has its own.</span></div></li>
+      <li style="--m:#ffd138"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#medal"/></svg><div><b>Gold</b><span>In one go, and one hard extra goal. You find out which one when you win.</span></div></li>
     </ul>
   </div>
   <div>
@@ -491,33 +440,16 @@ dialog button{position:absolute;right:0;top:-54px;min-height:48px;padding:0 6px;
   </div>
   <dl class="facts">
     <div><dt>Computer or Quest</dt><dd>A computer with a keyboard, or a Meta Quest with both controllers.</dd></div>
-    <div><dt>Sound on</dt><dd>Mara tells you on the radio what to do.</dd></div>
+    <div><dt>Sound on</dt><dd>Mara, your engineer, talks to you on the radio.</dd></div>
     <div><dt>About 35 MB</dt><dd>It loads before you start. The songs load while you play.</dd></div>
     <div><dt>No account</dt><dd>Nothing to install. Your progress is saved in your browser.</dd></div>
   </dl>
   <ol class="steps"><li><span>Put on your Quest and open its browser.</span></li><li><span>Go to <b class="addr">arama.dev/race-for-the-core</b> and press Play now.</span></li><li><span>Press ENTER VR, sit down, take the wheel.</span></li></ol>
 </section>
 
-<!-- The chapters that are not out yet. Only stills, and nothing here can be clicked. -->
-<section class="next" id="next" aria-labelledby="h-next">
-  <div class="head"><h2 id="h-next">Torch was not alone</h2><p class="say">Five more chapters are in the making. You can already see them in the game, but they are locked. These pictures are from unfinished work.</p></div>
-  <ol class="slats" role="list">
-    <li style="--at:40%"><div class="in"><img src="/race-for-the-core/media/car-silk.webp" width="1200" height="832" loading="lazy" alt="Silk's silver car on a violet city road at night"></div>
-      <div class="txt"><p class="lock"><svg viewBox="0 0 15 19" role="img" aria-label="Locked:"><path fill="none" stroke="currentColor" stroke-width="2.200" d="M3.500 8V5.500a4 4 0 018 0V8"/><path fill="currentColor" d="M0 8h15v11H0z"/></svg>Chapter 2</p><h3>Silk</h3><p>She sells secrets. She told the police it was you.</p></div></li>
-    <li style="--at:74%"><div class="in"><img src="/race-for-the-core/media/next-hammer.webp" width="1200" height="675" loading="lazy" alt="Hammer's heavy blue car in front of burning chimneys"></div>
-      <div class="txt"><p class="lock"><svg viewBox="0 0 15 19" role="img" aria-label="Locked:"><path fill="none" stroke="currentColor" stroke-width="2.200" d="M3.500 8V5.500a4 4 0 018 0V8"/><path fill="currentColor" d="M0 8h15v11H0z"/></svg>Chapter 3</p><h3>Hammer</h3><p>He built the truck that took the Core away.</p></div></li>
-    <li style="--at:22%"><div class="in"><img src="/race-for-the-core/media/next-ghost.webp" width="1200" height="675" loading="lazy" alt="Ghost's green car on an icy road under northern lights"></div>
-      <div class="txt"><p class="lock"><svg viewBox="0 0 15 19" role="img" aria-label="Locked:"><path fill="none" stroke="currentColor" stroke-width="2.200" d="M3.500 8V5.500a4 4 0 018 0V8"/><path fill="currentColor" d="M0 8h15v11H0z"/></svg>Chapter 4</p><h3>Ghost</h3><p>The cameras saw your car that night. It was not your car.</p></div></li>
-    <li style="--at:42%"><div class="in"><img src="/race-for-the-core/media/next-warden.webp" width="1200" height="675" loading="lazy" alt="A prison road at night, seen from the cockpit"></div>
-      <div class="txt"><p class="lock"><svg viewBox="0 0 15 19" role="img" aria-label="Locked:"><path fill="none" stroke="currentColor" stroke-width="2.200" d="M3.500 8V5.500a4 4 0 018 0V8"/><path fill="currentColor" d="M0 8h15v11H0z"/></svg>Chapter 5</p><h3>Warden</h3><p>He runs the police. Somebody sent the guards home.</p></div></li>
-    <li style="--at:47%"><div class="in"><img src="/race-for-the-core/media/next-zero.webp" width="1200" height="675" loading="lazy" alt="A road in space, high over a planet"></div>
-      <div class="txt"><p class="lock"><svg viewBox="0 0 15 19" role="img" aria-label="Locked:"><path fill="none" stroke="currentColor" stroke-width="2.200" d="M3.500 8V5.500a4 4 0 018 0V8"/><path fill="currentColor" d="M0 8h15v11H0z"/></svg>Chapter 6</p><h3>Zero</h3><p>He wants to be the fastest racer there is.</p></div></li>
-  </ol>
-</section>
-
 <section class="last" id="last" aria-labelledby="h-last">
-  <h2 id="h-last" class="title" aria-label="Race for the Core. Go and get it back."><span aria-hidden="true">Race for</span><b aria-hidden="true">the C<svg class="o gone" id="empty"><use href="#core"/></svg>re</b></h2>
-  <p class="say">Something is missing. Go and get it back. Chapter 1 is free: five missions and the training.</p>
+  <h2 id="h-last" class="title" aria-label="Race for the Core"><span aria-hidden="true">Race for</span><b aria-hidden="true">the C<svg class="o"><use href="#core"/></svg>re</b></h2>
+  <p class="say">The race starts tonight, and there is one place left on the grid. Chapter 1 is free.</p>
   <div class="acts pc"><a class="go big" id="end" href="/race-for-the-core/game">Play now</a><a class="film" data-film href="/race-for-the-core/media/trailer.mp4"><i></i><span>Watch the trailer</span></a></div>
   <div class="take tch"><p class="say">To play, open this address on your computer or in the browser of your Quest:</p><p class="where">arama.dev/race-for-the-core</p><div class="acts"><button class="go big" type="button" data-send>Send me the link</button><a class="film" data-film href="/race-for-the-core/media/trailer.mp4"><i></i><span>Watch the trailer</span></a></div></div>
   <p class="told tch" id="told" role="status"></p>
@@ -556,23 +488,17 @@ if(films){
   const hero=$('#hero'); hero.dataset.src=M+(matchMedia('(max-width:699.98px)').matches?'hero-phone.mp4':'hero.mp4');
   let there=false; const look=new IntersectionObserver(([e])=>{there=e.isIntersecting; there?play(hero):hero.pause()});
   const start=()=>setTimeout(()=>look.observe($('#open')),150); document.readyState==='complete'?start():addEventListener('load',start);
-  const eye=new IntersectionObserver(es=>es.forEach(({target:t,isIntersecting:on})=>on?play(t.film):t.film.pause()),{rootMargin:'-18% 0px -18% 0px'});
-  $$('[data-clip]').forEach(v=>{ v.dataset.src=M+v.dataset.clip+'.mp4'; const li=v.closest('li'), t=v.closest('.torch')?$('.txt',li):li; t.film=v; eye.observe(t) });
 }
 
-// ---- top bar, the night in four pictures, and the Core that disappears
-const bar=$('#bar'), night=$('#story'), steps=$$('.night li'), name=$('.bar .o'); let at=0;
+// ---- top bar, and the night in four pictures
+const bar=$('#bar'), night=$('#story'), steps=$$('.night li'); let at=0;
 const scrolled=()=>{
   bar.classList.toggle('on',scrollY>innerHeight*.72);
   const r=night.getBoundingClientRect(), p=clamp(-r.top/(r.height-innerHeight)), k=Math.min(3,Math.floor(p*3.999));
   if(k!==at){ steps[at].classList.remove('on'); steps[k].classList.add('on'); at=k }
-  name.classList.toggle('gone',r.top<0&&k>1);
 };
 let asked=false; addEventListener('scroll',()=>{ if(!asked){asked=true;requestAnimationFrame(()=>{asked=false;scrolled()})} },{passive:true}); addEventListener('resize',scrolled); scrolled();
 new IntersectionObserver(([e],o)=>{ if(e.isIntersecting){ $$('.night img').forEach(i=>i.loading='eager'); o.disconnect() } },{rootMargin:'100% 0px'}).observe(night);
-
-// ---- the Core comes back while you are about to play
-const end=$('#end'), empty=$('#empty'); for(const [e,v] of [['pointerenter',0],['focus',0],['pointerleave',1],['blur',1]]) end.addEventListener(e,()=>empty.classList.toggle('gone',!!v));
 
 // ---- trailer
 const film=$('#film'), tr=$('#trailer');
