@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://arama.dev/race-for-the-core">
+<base href="/race-for-the-core/game/">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Race for the Core</title>
+<meta name="description" content="A VR combat racing game that runs in your browser, with a headset or a keyboard. Chapter 1 is free.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23d40a1a'/%3E%3Cpath d='M4 12V4h5a2.5 2.5 0 010 5H6' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+html,body{margin:0;height:100%;background:#05060d;color:#e9ebf5;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none}
+canvas{display:block;width:100%;height:100%;outline:none}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#05060d;transition:opacity .5s}
+#load h1{font-size:clamp(34px,8vw,84px);margin:0;letter-spacing:.02em}
+#bar{width:min(420px,70vw);height:6px;background:#1b1e30;border-radius:3px;overflow:hidden}
+#fill{height:100%;width:0;background:#24d4de;transition:width .2s}
+#msg{color:#a9afc8;font-size:16px;max-width:36em;text-align:center;padding:0 20px;line-height:1.5}
+</style>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Your browser does not support canvas.</canvas>
+<div id="load"><h1>RACE FOR THE CORE</h1><div id="bar"><div id="fill"></div></div><div id="msg">Warming the tyres...</div></div>
+<script>
+// Loud moments (crash + rock + engine) add up to more than the speakers can play and would crackle: everything goes through a limiter.
+(() => { const link = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (to, ...a) {
+    if (!(to instanceof AudioDestinationNode) || this.pnLast) return link.call(this, to, ...a);
+    const c = this.context;
+    if (!c.pnIn) { const l = c.createDynamicsCompressor(), g = c.createGain(); g.pnLast = true;
+      l.threshold.value = -5; l.knee.value = 4; l.ratio.value = 20; l.attack.value = 0.001; l.release.value = 0.12;
+      g.gain.value = 0.72; link.call(l, g); g.connect(to); c.pnIn = l; }   // 0.72 takes back the gain the browser adds by itself
+    link.call(this, c.pnIn, ...a); return to; };
+  // The layers of a song are started one after the other; "now" can differ by a few milliseconds between them, so they share one start time.
+  const go = AudioBufferSourceNode.prototype.start; let at = 0, said = -1e9;
+  AudioBufferSourceNode.prototype.start = function (when = 0, ...a) {
+    if (when || !(this.buffer?.duration > 30)) return go.call(this, when, ...a);
+    const n = performance.now(); if (n - said > 40) at = this.context.currentTime + 0.05;
+    said = n; return go.call(this, at, ...a); }; })();
+</script>
+<script>
+// Godot's WebXR layer exposes neither controller haptics nor foveation, so both are bridged here.
+(function(){
+  var session=null, layers=[], fov=0.7;
+  window.pnHapticCount=0;
+  window.pnHaptic=function(hand,amp,ms){
+    if(!session) return;
+    for(var s of session.inputSources){
+      if(s.handedness!==hand||!s.gamepad) continue;
+      var h=(s.gamepad.hapticActuators&&s.gamepad.hapticActuators[0])||null;
+      try{ if(h&&h.pulse){h.pulse(amp,ms);window.pnHapticCount++;}
+        else if(s.gamepad.vibrationActuator){s.gamepad.vibrationActuator.playEffect('dual-rumble',{duration:ms,strongMagnitude:amp,weakMagnitude:amp});window.pnHapticCount++;} }catch(e){}
+    }
+  };
+  function setFov(l){try{if(l&&'fixedFoveation' in l)l.fixedFoveation=fov;}catch(e){}}
+  window.pnFoveate=function(v){fov=v;layers.forEach(setFov);};
+  if(navigator.xr&&navigator.xr.requestSession){
+    var rs=navigator.xr.requestSession.bind(navigator.xr);
+    navigator.xr.requestSession=function(m,o){return rs(m,o).then(function(s){session=s;layers=[];s.addEventListener('end',function(){session=null;layers=[];});return s;});};
+  }
+  if(window.XRWebGLBinding&&XRWebGLBinding.prototype.createProjectionLayer){
+    var cp=XRWebGLBinding.prototype.createProjectionLayer;
+    XRWebGLBinding.prototype.createProjectionLayer=function(o){var l=cp.call(this,o);layers.push(l);setFov(l);return l;};
+  }
+  if(window.XRWebGLLayer){
+    var L=window.XRWebGLLayer;
+    window.XRWebGLLayer=new Proxy(L,{construct:function(T,a){var l=new T(...a);layers.push(l);setFov(l);return l;}});
+  }
+})();
+</script>
+<script>
+// Headset browsers keep pages alive for days. When a newer build is online, reload, but never during a VR session.
+window.pnLab=true;window.pnBuild='01 Jan 13:06';
+(function(){var xr=0,busy=false;
+  if(navigator.xr&&navigator.xr.requestSession){var rs=navigator.xr.requestSession.bind(navigator.xr);
+    navigator.xr.requestSession=function(){return rs.apply(null,arguments).then(function(s){xr++;s.addEventListener('end',function(){xr--;setTimeout(check,300);});return s;});};}
+  function check(){if(busy||xr||document.hidden)return;busy=true;
+    fetch('index.version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){busy=false;t=t.trim();
+      if(!t||t===window.pnBuild||xr)return;
+      if(sessionStorage.pnTried===t)return;sessionStorage.pnTried=t;location.reload();}).catch(function(){busy=false;});}
+  document.addEventListener('visibilitychange',check);window.addEventListener('pageshow',check);window.addEventListener('focus',check);
+})();
+</script>
+<script src="pn-0101130601.js"></script>
+<script>
+(function(){
+  var cfg={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"pn-0101130601","experimentalVK":false,"fileSizes":{"pn-0101130601.pck":39099264,"pn-0101130601.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, fill=document.getElementById('fill'), msg=document.getElementById('msg'), load=document.getElementById('load');
+  function fail(e){msg.textContent=e&&e.message||String(e);console.error(e);}
+  var missing=Engine.getMissingFeatures({threads:false});
+  if(missing.length){fail('This browser is missing: '+missing.join(', '));return;}
+  // A phone has neither keys nor a wheel: say so before it loads 70 MB. Headset browsers are mobile too, but they can play.
+  var ua=navigator.userAgent, headset=/OculusBrowser|Quest|Pico|VR\b/i.test(ua), phone=!headset&&(/Android|iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1));
+  if(phone&&!/[?&]phone/.test(location.search)){
+    document.getElementById('bar').remove();msg.textContent='This game needs a keyboard or a VR headset. Open this page on your computer or in the browser of your Quest:';
+    var at=document.createElement('p');at.textContent='arama.dev/race-for-the-core';at.style.cssText='margin:0;font-size:20px;font-weight:600;padding:0 20px;text-align:center';load.appendChild(at);
+    var b=document.createElement('a');b.href='https://arama.dev/race-for-the-core';b.textContent='Watch the trailer';b.style.cssText='color:#fff;background:#24d4de;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:600';load.appendChild(b);return;
+  }
+  new Engine(cfg).startGame({onProgress:function(c,t){if(t>0){fill.style.width=(100*c/t)+'%';if(c>=t)msg.textContent='Building the circuit...';}}})
+    .then(function(){load.style.opacity=0;setTimeout(function(){load.remove();},500);document.getElementById('canvas').focus();},fail);
+})();
+</script>
+</body>
+</html>
+
