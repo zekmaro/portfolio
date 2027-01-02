@@ -1,797 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Andrey Arama — Full-Stack Developer & AI Product Builder</title>
-  <meta name="description" content="Full-Stack Developer & AI Product Builder based in Vienna. Building AI-native products end-to-end." />
-  <meta property="og:title" content="Andrey Arama — Full-Stack Developer & AI Product Builder" />
-  <meta property="og:description" content="Building AI-native products end-to-end, from architecture to deployment." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://arama.dev" />
-  <meta property="og:image" content="https://arama.dev/new_preview.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Andrey Arama — Full-Stack Developer & AI Product Builder" />
-  <meta name="twitter:description" content="Building AI-native products end-to-end, from architecture to deployment." />
-  <meta name="twitter:image" content="https://arama.dev/preview.png?v=3" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mega Cook Studio: games, mobile apps and web products by Andrey Arama</title>
+<meta name="description" content="The one-person studio of Andrey Arama in Vienna. See what is ready to play and use, and what is still in the works.">
+<meta name="theme-color" content="#ffc62b">
+<link rel="canonical" href="https://arama.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mega Cook Studio">
+<meta property="og:url" content="https://arama.dev/">
+<meta property="og:title" content="Mega Cook Studio">
+<meta property="og:description" content="Games, mobile apps and web products from the one-person studio of Andrey Arama in Vienna.">
+<meta property="og:image" content="https://arama.dev/img/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mega Cook Studio in big black letters on yellow. The three letters O are frying pans with pictures of the projects in them.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mega Cook Studio">
+<meta name="twitter:description" content="Games, mobile apps and web products from the one-person studio of Andrey Arama in Vienna.">
+<meta name="twitter:image" content="https://arama.dev/img/share.jpg">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Gabarito; src: url(/fonts/gabarito.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
 
-    :root {
-      --bg:            #f8f7f5;
-      --surface:       #ffffff;
-      --surface-2:     #f2f1ef;
-      --border:        #e4e3e0;
-      --border-hover:  #c8c7c3;
-      --text-primary:  #0d0d0d;
-      --text-secondary:#666666;
-      --text-muted:    #9a9a9a;
-      --accent:        #c0392b;
-      --accent-hover:  #a93226;
-      --accent-light:  rgba(192, 57, 43, 0.09);
-      --radius:        12px;
-    }
+:root {
+  color-scheme: light;
+  --yolk: #ffc62b;
+  --ink: #16140f;
+  --iron: #1d1b18;
+  --flame: #2450f5;
+  --pad: clamp(20px, 3vw, 44px);
+  --wide: 1560px;
+}
 
-    html { scroll-behavior: smooth; }
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: #fff; color: var(--ink); font: 450 18px/1.45 Gabarito, "Trebuchet MS", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+ul { list-style: none; padding: 0; }
+:focus-visible { outline: 3px solid var(--flame); outline-offset: 4px; border-radius: 8px; }
+.wrap { max-width: calc(var(--wide) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 30; background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; }
+.skip:focus { top: 12px; }
 
-    body {
-      background: var(--bg);
-      color: var(--text-primary);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 15px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
+/* The pan: a circle seen from above. --a is where the handle points. */
+.pan { position: relative; display: block; isolation: isolate; aspect-ratio: 1; border-radius: 50%; }
+.pan::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 98%; height: 13%; margin-top: -6.5%; transform: rotate(var(--a, -40deg)); transform-origin: 0 50%; border-radius: 0 99px 99px 0; background: linear-gradient(90deg, #0000 48%, #3b3833 48% 56%, var(--iron) 56%); -webkit-mask: radial-gradient(circle at 94% 50%, #0000 1.6%, #000 2%); mask: radial-gradient(circle at 94% 50%, #0000 1.6%, #000 2%); }
+.pan b { position: absolute; inset: 0; border-radius: 50%; background: var(--iron); box-shadow: inset 0 0 0 1px #000, inset .02em .03em .05em #6b665d; }
+.pan img, .pan .lid { position: absolute; inset: 7.5%; width: 85%; height: 85%; border-radius: 50%; object-fit: cover; }
+.pan .egg { position: absolute; inset: 9%; width: 82%; height: 82%; }
+.pan::after { content: ""; position: absolute; inset: 7.5%; border-radius: 50%; box-shadow: inset 0 6px 14px #0009, inset 0 0 0 2px #0006; pointer-events: none; }
 
-    /* ── Nav ─────────────────────────────────────────── */
-    nav {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 100;
-      height: 60px;
-      padding: 0 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(248, 247, 245, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
+/* Top of the page */
+.hero { background: var(--yolk); padding-bottom: clamp(34px, 4vw, 56px); overflow: clip; }
+.by { display: flex; justify-content: space-between; gap: 20px; padding-top: 24px; font-weight: 650; }
+.by a { text-underline-offset: 4px; }
+.stage { position: relative; margin-top: clamp(56px, 6.4vw, 104px); --s: min((100vw - 2 * var(--pad)) / 5.66, var(--wide) / 5.66); }
+h1 { font-size: var(--s); font-weight: 900; line-height: .8; letter-spacing: -.004em; text-transform: uppercase; margin-left: -.035em; white-space: nowrap; }
+h1 .line { display: block; }
+.o { position: relative; display: inline-block; color: transparent; }
+.o .pan { position: absolute; left: 50%; top: 50%; width: .765em; margin: -.3825em 0 0 -.3825em; animation: land .7s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+.o:nth-of-type(2) .pan { animation-delay: .1s; }
+@keyframes land { from { transform: translateY(-.35em) rotate(-50deg); opacity: 0; } }
+.intro { position: absolute; right: 0; bottom: -20px; width: min(calc(var(--s) * 1.62), 440px); }
+.intro .btn { margin-top: 20px; }
+.intro p { font-size: clamp(17px, 1.42vw, 22px); line-height: 1.32; font-weight: 550; text-wrap: pretty; }
 
-    .nav-logo {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-      text-decoration: none;
-      letter-spacing: -0.02em;
-    }
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 12px 24px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 700; font-size: 18px; line-height: 1.2; text-decoration: none; transition: transform .2s; }
+.btn:hover { transform: scale(1.04); }
+.btn svg { width: 15px; height: 15px; flex: none; }
+.btn.ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 2.5px var(--ink); }
 
-    .nav-links {
-      display: flex;
-      gap: 28px;
-      list-style: none;
-    }
+/* The bar that stays */
+.bar { position: fixed; z-index: 20; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; padding: 5px; border-radius: 99px; background: var(--ink); box-shadow: 0 0 0 1.5px #ffffff3d, 0 8px 26px #0004; }
+.bar a { padding: 10px 18px; border-radius: 99px; color: #fff; font-weight: 650; font-size: 17px; line-height: 1.3; text-decoration: none; transition: background .2s, color .2s; }
+.bar a:hover { background: #3a362f; }
+.bar a.here { background: var(--yolk); color: var(--ink); }
+.bar a:focus-visible { outline-color: #fff; outline-offset: -4px; border-radius: 99px; }
 
-    .nav-links a {
-      font-size: 13px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: color 0.18s;
-    }
-    .nav-links a:hover { color: var(--text-primary); }
+/* Sections */
+section { padding-top: clamp(64px, 8vw, 128px); scroll-margin-top: -24px; }
+#games { padding-top: clamp(44px, 4.6vw, 76px); scroll-margin-top: 0; }
+h2 { font-size: clamp(64px, 11vw, 176px); font-weight: 900; line-height: .8; letter-spacing: .004em; text-transform: uppercase; margin-left: -.03em; }
+h3 { font-size: clamp(28px, 2.3vw, 36px); font-weight: 850; line-height: 1.05; letter-spacing: -.015em; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; margin-bottom: clamp(26px, 3vw, 44px); }
+.head p { max-width: 24em; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; }
 
-    /* ── Hero ────────────────────────────────────────── */
-    #hero {
-      position: relative;
-      padding: 160px 40px 96px;
-      text-align: center;
-      overflow: hidden;
-    }
+.st { display: inline-flex; align-items: center; gap: 7px; padding: 5px 13px 6px; border-radius: 99px; font-size: 16px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.st.live { background: var(--ink); color: #fff; }
+.st.works { background: #fff; color: var(--ink); }
+.st.works svg { width: 12px; height: 15px; color: var(--flame); }
+.st.off { box-shadow: inset 0 0 0 2px var(--ink); }
 
-    /* radial glow */
-    #hero::before {
-      content: '';
-      position: absolute;
-      top: 38%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 720px;
-      height: 520px;
-      background: radial-gradient(ellipse, rgba(192, 57, 43, 0.14) 0%, rgba(192, 57, 43, 0.04) 45%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
+/* Race for the Core */
+.race { border-radius: clamp(22px, 2.6vw, 40px); overflow: clip; background: #0b0a12; color: #fff; }
+.film { position: relative; }
+.film img, .film video { width: 100%; height: auto; aspect-ratio: 2.1; object-fit: cover; object-position: 50% 62%; }
+.film video { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+.film button { position: absolute; right: 18px; top: 18px; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 99px; background: #0b0a12d9; color: #fff; font: 650 16px/1.2 Gabarito, sans-serif; cursor: pointer; }
+.race .txt { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px 56px; align-items: end; padding: clamp(24px, 3vw, 46px); }
+.race h3 { font-size: clamp(46px, 6.5vw, 104px); font-weight: 900; line-height: .86; letter-spacing: -.025em; text-transform: uppercase; margin-top: 18px; text-wrap: balance; }
+.race p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.38; text-wrap: pretty; }
+.race .st.live, .race .btn { background: #fff; color: var(--ink); }
+.race .btn { margin-top: 22px; }
+.race :focus-visible { outline-color: var(--yolk); }
 
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+/* The stove: what is still in the works */
+.stove { background: var(--yolk); border-radius: clamp(22px, 2.6vw, 40px); padding: clamp(44px, 5vw, 76px) clamp(20px, 3.4vw, 56px) clamp(32px, 3.6vw, 56px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px clamp(28px, 4vw, 72px); }
+.race + .stove, .table + .stove { margin-top: clamp(20px, 2.4vw, 36px); }
+.stove.two { grid-template-columns: repeat(2, 1fr); }
+.burner { position: relative; display: flow-root; width: min(100%, 330px); }
+.fire { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.flames { fill: var(--flame); transform-origin: 100px 100px; animation: burn 1.1s ease-in-out infinite alternate; }
+.rack { stroke: var(--iron); stroke-width: 5; stroke-linecap: round; }
+@keyframes burn { 0% { transform: scale(.985); } 40% { transform: scale(1.02); } 70% { transform: scale(.995); } 100% { transform: scale(1.03); } }
+.burner .pan { width: 82%; margin: 9%; transition: transform .45s cubic-bezier(.2, 1.6, .4, 1); }
+.dish:hover .pan { transform: rotate(-7deg) scale(1.02); }
+.dish .st { margin: 20px 0 12px; }
+.dish p { margin-top: 8px; max-width: 25em; text-wrap: pretty; }
+.dish .btn { margin-top: 18px; }
+.lid { background: radial-gradient(circle, #0000 60%, #0003 64%, #0000 67%), conic-gradient(from 20deg, #b9bdc0, #f6f7f7 8%, #a9aeb2 17%, #e9ebec 27%, #9ba1a5 38%, #f2f3f3 50%, #adb2b5 60%, #eff0f0 70%, #a0a6aa 82%, #e4e6e7 92%, #b9bdc0); }
+.lid text { font: 850 15.5px Gabarito, sans-serif; letter-spacing: .11em; text-transform: uppercase; fill: #2b2a28; }
 
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 14px;
-      border-radius: 100px;
-      background: var(--accent-light);
-      border: 1px solid rgba(192, 57, 43, 0.22);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--accent);
-      margin-bottom: 28px;
-    }
+/* The table: what is ready */
+.table { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(36px, 4vw, 60px) clamp(20px, 2.4vw, 36px); }
+.plate { grid-column: span 7; }
+.plate.sm { grid-column: span 5; }
+.plate .pic { display: block; aspect-ratio: 1.54; border-radius: clamp(20px, 2vw, 32px); overflow: clip; background: var(--bg); text-decoration: none; }
+.plate.sm .pic { aspect-ratio: 1.08; }
+.plate .pic img { width: 100%; height: 100%; object-fit: cover; object-position: var(--at, 50% 0); transition: transform .6s cubic-bezier(.2, .8, .3, 1); }
+.plate a.pic:hover img { transform: scale(1.03); }
+.plate .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 20px; }
+.plate p { margin-top: 10px; max-width: 32em; text-wrap: pretty; }
+.plate .go { display: inline-block; margin-top: 10px; padding: 6px 0; font-weight: 700; text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
+.plate .name { display: grid; place-items: center; font-size: clamp(52px, 7vw, 112px); font-weight: 900; letter-spacing: -.04em; line-height: 1; }
 
-    .hero-badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: pulse 2s infinite;
-    }
+/* Earlier work */
+.old h2 { font-size: clamp(34px, 4vw, 60px); line-height: .95; letter-spacing: -.02em; text-transform: none; margin: 0; }
+.old { display: grid; grid-template-columns: 5fr 7fr; gap: 24px 36px; }
+.old li { border-top: 2px solid var(--ink); }
+.old li a { display: grid; grid-template-columns: 12em 1fr auto; gap: 4px 20px; align-items: baseline; padding: 17px 0 19px; text-decoration: none; }
+.old li:last-child { border-bottom: 2px solid var(--ink); }
+.old b { font-weight: 800; font-size: 21px; }
+.old a:hover b { text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
+.old svg { width: 15px; height: 15px; align-self: center; }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
-    }
+/* Contact */
+.hello { background: var(--yolk); margin-top: clamp(64px, 8vw, 128px); padding-block: clamp(70px, 9vw, 140px) 110px; overflow: clip; }
+.hello h2 { font-size: min(17.2vw, 290px); white-space: nowrap; letter-spacing: -.02em; }
+.hello .in { display: grid; grid-template-columns: 1fr auto; gap: 30px 60px; align-items: end; margin-top: clamp(40px, 5vw, 76px); }
+.hello .in p { max-width: 25em; font-size: clamp(19px, 1.7vw, 25px); line-height: 1.35; font-weight: 550; }
+.mail { display: inline-block; margin-top: 16px; font-size: clamp(30px, 4.2vw, 64px); font-weight: 900; letter-spacing: -.025em; line-height: 1.1; text-decoration-thickness: .07em; text-underline-offset: .13em; }
+.hello ul { display: flex; gap: 12px; }
+.fine { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 30px; margin-top: clamp(50px, 6vw, 90px); font-size: 16px; }
 
-    h1 {
-      font-size: clamp(46px, 6.5vw, 80px);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.02;
-      margin-bottom: 16px;
-      color: var(--text-primary);
-    }
-
-    h1 .accent { color: var(--accent); }
-
-    .hero-role {
-      font-size: 17px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-      letter-spacing: -0.01em;
-    }
-
-    .hero-tagline {
-      font-size: 14px;
-      color: var(--text-muted);
-      max-width: 420px;
-      margin-bottom: 32px;
-      line-height: 1.7;
-    }
-
-    /* icon-only social buttons */
-    .hero-social {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 52px;
-    }
-
-    .social-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 9px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      text-decoration: none;
-      transition: color 0.18s, border-color 0.18s, transform 0.18s, box-shadow 0.18s;
-    }
-    .social-btn svg { width: 17px; height: 17px; flex-shrink: 0; }
-    .social-btn:hover {
-      color: var(--text-primary);
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
-    }
-
-    /* stats row */
-    .hero-stats {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 28px;
-      text-align: center;
-      min-width: 120px;
-    }
-
-    .stat-value {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      color: var(--text-primary);
-    }
-    .stat-value .accent { color: var(--accent); }
-
-    .stat-label {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 4px;
-      letter-spacing: 0.01em;
-    }
-
-    /* ── Layout shell ────────────────────────────────── */
-    section {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 80px 40px;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 48px;
-    }
-
-    .section-title {
-      font-size: 34px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-    }
-
-    .section-sub {
-      font-size: 14px;
-      color: var(--text-muted);
-      margin-top: 8px;
-    }
-
-    /* ── Divider ─────────────────────────────────────── */
-    .divider {
-      max-width: 1040px;
-      margin: 0 auto;
-      border: none;
-      border-top: 1px solid var(--border);
-    }
-
-    /* ── Projects ────────────────────────────────────── */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-      display: flex;
-      flex-direction: column;
-    }
-    .project-card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 28px rgba(0,0,0,0.07);
-    }
-
-    .card-preview {
-      width: 100%;
-      height: 148px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--border-hover);
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* subtle gradient tint per card */
-    .card-preview::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, transparent 30%, rgba(192,57,43,0.05) 100%);
-    }
-
-    .card-body {
-      padding: 18px 20px 22px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .card-name {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--text-primary);
-    }
-
-    .card-badge {
-      font-size: 10px;
-      font-weight: 500;
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: var(--surface-2);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .card-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.62;
-      margin-bottom: 14px;
-      flex: 1;
-    }
-
-    .card-stack {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 16px;
-    }
-
-    .tag {
-      font-size: 11px;
-      font-weight: 500;
-      padding: 3px 8px;
-      border-radius: 5px;
-      background: var(--surface-2);
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-    }
-
-    .card-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: none;
-      transition: gap 0.18s;
-      margin-top: auto;
-      width: fit-content;
-    }
-    .card-link:hover { gap: 9px; }
-    .card-link svg { width: 13px; height: 13px; flex-shrink: 0; }
-
-    /* ── Tech Stack ──────────────────────────────────── */
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .stack-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      transition: border-color 0.18s;
-    }
-    .stack-card:hover { border-color: var(--border-hover); }
-
-    .stack-card-title {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .stack-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .stack-tag {
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 13px;
-      border-radius: 7px;
-      background: var(--surface-2);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      transition: border-color 0.18s, background 0.18s;
-    }
-    .stack-tag:hover {
-      border-color: var(--border-hover);
-      background: #ebebeb;
-    }
-
-    /* ── Contact ─────────────────────────────────────── */
-    #contact { text-align: center; }
-
-    .contact-body {
-      font-size: 15px;
-      color: var(--text-secondary);
-      max-width: 380px;
-      margin: 0 auto 28px;
-      line-height: 1.65;
-    }
-
-    .btn-accent {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 24px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      background: var(--accent);
-      color: white;
-      border: none;
-      transition: background 0.18s, transform 0.18s, box-shadow 0.18s;
-      letter-spacing: -0.01em;
-    }
-    .btn-accent:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(192,57,43,0.3);
-    }
-
-    /* ── Footer ──────────────────────────────────────── */
-    footer {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 32px 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-copy {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 20px;
-    }
-    .footer-links a {
-      font-size: 13px;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.18s;
-    }
-    .footer-links a:hover { color: var(--text-secondary); }
-
-    /* ── Responsive ──────────────────────────────────── */
-    @media (max-width: 860px) {
-      .projects-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 600px) {
-      nav { padding: 0 20px; }
-      .nav-links { display: none; }
-
-      section { padding: 60px 20px; }
-      #hero { padding: 120px 20px 72px; }
-
-      h1 { font-size: 44px; }
-
-      .projects-grid { grid-template-columns: 1fr; }
-      .stack-grid { grid-template-columns: 1fr; }
-
-      footer { padding: 28px 20px; flex-direction: column; align-items: flex-start; }
-
-      .hero-stats { gap: 10px; }
-      .stat-card { padding: 14px 20px; min-width: 100px; }
-    }
-  </style>
+@media (max-width: 1080px) {
+  .intro { position: static; width: auto; max-width: 31em; margin-top: 46px; }
+  .intro p { font-size: 21px; }
+  .stove.two { padding-top: 76px; }
+  .stove.two .burner { width: min(100%, 290px); }
+  .stove .btn { padding-inline: 18px; font-size: 17px; }
+}
+@media (min-width: 1081px) {
+  .stove.two .dish { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: 0 30px; align-items: center; }
+}
+@media (max-width: 860px) {
+  .race .txt { grid-template-columns: 1fr; }
+  .old { grid-template-columns: 1fr; }
+  .hello .in { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  body { font-size: 17px; }
+  .stage { --w: calc(100vw - 2 * var(--pad)); margin-top: 34px; }
+  h1 { line-height: .775; margin-left: 0; }
+  h1 .word { display: block; }
+  h1 .m { font-size: calc(var(--w) / 2.6); margin-left: -.035em; }
+  h1 .c { font-size: calc(var(--w) / 2.72); margin-left: -.01em; }
+  h1 .s { font-size: calc(var(--w) / 3.35); margin-left: -.015em; }
+  .c .pan::before { content: none; }
+  .s .pan { --a: 118deg !important; }
+  .burner .pan { --a: -42deg !important; }
+  .intro { margin-top: 62px; }
+  .intro p { font-size: 20px; }
+  .by span { display: none; }
+  .bar a { padding: 10px 15px; font-size: 16px; }
+  .film img { aspect-ratio: 1; object-position: 50% 78%; }
+  .stove, .stove.two { grid-template-columns: 1fr; gap: 44px; padding-top: 48px; }
+  .burner, .stove.two .burner { width: 250px; }
+  .plate, .plate.sm { grid-column: 1 / -1; }
+  .plate.sm .name { font-size: 62px; aspect-ratio: 2; }
+  .old li a { grid-template-columns: 1fr auto; }
+  .old li a > span { grid-row: 2; grid-column: 1; }
+  .hello ul { flex-wrap: wrap; }
+}
+@media (max-width: 350px) {
+  .bar a { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .dish:hover .pan, .btn:hover, .plate a.pic:hover img { transform: none; }
+}
+</style>
 </head>
 <body>
+<a class="skip" href="#games">Skip to the projects</a>
 
-<!-- ── Navigation ──────────────────────────────── -->
-<nav>
-  <a href="#hero" class="nav-logo">Andrey Arama</a>
-  <ul class="nav-links">
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="go" viewBox="0 0 16 16"><path d="M2 14 13 3M4.5 2.500H13.500V11.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="heat" viewBox="0 0 12 15"><path d="M6.3 0C7 3.2 11.5 5 11.5 9.400A5.5 5.5 0 0 1 .5 9.400C.5 7.4 1.5 6 2.7 4.9 2.9 6.3 3.5 7 4.3 7.3 4.1 4.5 4.8 1.8 6.3 0Z" fill="currentColor"/></symbol>
+  <symbol id="burner" viewBox="0 0 200 200"><path class="rack" d="M100-4V204M-4 100H204"/><path class="flames" d="M180.0 102.4Q189.0 101.0 194.5 109.9Q187.3 117.5 178.7 114.3ZM177.7 119.0Q186.8 119.5 193.2 130.3Q181.7 135.3 174.0 130.4ZM172.1 134.7Q180.9 137.1 182.3 147.5Q172.6 151.5 166.1 145.1ZM163.3 148.9Q171.4 153.1 172.8 165.6Q160.3 165.5 155.3 157.8ZM151.7 161.0Q158.8 166.8 155.8 176.9Q145.3 176.6 142.0 168.1ZM137.9 170.4Q143.7 177.6 139.9 189.5Q128.4 184.3 127.0 175.3ZM122.4 176.8Q126.6 184.9 119.8 192.9Q110.3 188.4 110.7 179.3ZM106.0 179.8Q108.3 188.6 100.0 198.0Q91.7 188.6 94.0 179.8ZM89.3 179.3Q89.7 188.4 80.2 192.9Q73.4 184.9 77.6 176.8ZM73.0 175.3Q71.6 184.3 60.1 189.5Q56.3 177.6 62.1 170.4ZM58.0 168.1Q54.7 176.6 44.2 176.9Q41.2 166.8 48.3 161.0ZM44.7 157.8Q39.7 165.5 27.2 165.6Q28.6 153.1 36.7 148.9ZM33.9 145.1Q27.4 151.5 17.7 147.5Q19.1 137.1 27.9 134.7ZM26.0 130.4Q18.3 135.3 6.8 130.3Q13.2 119.5 22.3 119.0ZM21.3 114.3Q12.7 117.5 5.5 109.9Q11.0 101.0 20.0 102.4ZM20.0 97.6Q11.0 99.0 2.5 89.8Q12.7 82.5 21.3 85.7ZM22.3 81.0Q13.2 80.5 9.6 70.6Q18.3 64.7 26.0 69.6ZM27.9 65.3Q19.1 62.9 15.1 51.0Q27.4 48.5 33.9 54.9ZM36.7 51.1Q28.6 46.9 29.4 36.4Q39.7 34.5 44.7 42.2ZM48.3 39.0Q41.2 33.2 42.4 20.7Q54.7 23.4 58.0 31.9ZM62.1 29.6Q56.3 22.4 61.4 13.2Q71.6 15.7 73.0 24.7ZM77.6 23.2Q73.4 15.1 79.6 4.1Q89.7 11.6 89.3 20.7ZM94.0 20.2Q91.7 11.4 100.0 5.0Q108.3 11.4 106.0 20.2ZM110.7 20.7Q110.3 11.6 120.4 4.1Q126.6 15.1 122.4 23.2ZM127.0 24.7Q128.4 15.7 138.6 13.2Q143.7 22.4 137.9 29.6ZM142.0 31.9Q145.3 23.4 157.6 20.7Q158.8 33.2 151.7 39.0ZM155.3 42.2Q160.3 34.5 170.6 36.4Q171.4 46.9 163.3 51.1ZM166.1 54.9Q172.6 48.5 184.9 51.0Q180.9 62.9 172.1 65.3ZM174.0 69.6Q181.7 64.7 190.4 70.6Q186.8 80.5 177.7 81.0ZM178.7 85.7Q187.3 82.5 197.5 89.8Q189.0 99.0 180.0 97.6Z"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="by"><strong>Andrey Arama</strong><span>Vienna</span></p>
+    <div class="stage">
+      <h1 aria-label="Mega Cook Studio">
+        <span class="line"><span class="word m">Mega</span> <span class="word c">C<span class="o">o<span class="pan" style="--a:-112deg"><b></b><img src="/img/pan-race.webp" width="360" height="360" alt=""></span></span><span class="o">o<span class="pan" style="--a:-52deg"><b></b><img src="/img/pan-adara.webp" width="360" height="360" alt=""></span></span>k</span></span>
+        <span class="line"><span class="word s">Studi<span class="o">o<span class="pan" style="--a:16deg"><b></b><img src="/img/pan-book.webp" width="360" height="360" alt=""></span></span></span></span>
+      </h1>
+      <div class="intro">
+        <p>The one-person studio of Andrey Arama in Vienna. I make games, mobile apps and web products. Some are ready, some are still in the pan.</p>
+        <a class="btn" href="/race-for-the-core">Play Race for the Core <svg aria-hidden="true"><use href="#go"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="bar" aria-label="Sections">
+  <a href="#games">Games</a><a href="#mobile">Mobile</a><a href="#web">Web</a><a href="#contact">Contact</a>
 </nav>
 
-<!-- ── Hero ────────────────────────────────────── -->
-<div id="hero">
-  <div class="hero-inner">
+<main>
+<section id="games" class="wrap">
+  <div class="head"><h2>Games</h2></div>
 
-    <div class="hero-badge">
-      <span class="hero-badge-dot"></span>
-      Available for new projects
+  <article class="race">
+    <div class="film">
+      <picture>
+        <source media="(max-width: 680px)" srcset="/img/race-phone.webp" width="720" height="1080">
+        <img src="/img/race.webp" width="1600" height="900" alt="View from the cockpit of a red race car, between other cars on a wet neon street at night" fetchpriority="high">
+      </picture>
     </div>
-
-    <h1>Andrey <span class="accent">Arama</span></h1>
-    <p class="hero-role">Full-Stack Developer &amp; AI Product Builder</p>
-    <p class="hero-tagline">Building AI-native products end-to-end — from architecture to deployment. Based in Vienna.</p>
-
-    <div class="hero-social">
-      <a href="https://github.com/zekmaro" target="_blank" rel="noopener" class="social-btn" title="GitHub">
-        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
-      </a>
-      <a href="https://linkedin.com/in/andrey-arama-5a9521252" target="_blank" rel="noopener" class="social-btn" title="LinkedIn">
-        <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-      </a>
-      <a href="mailto:andrey@arama.dev" class="social-btn" title="Email">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-      </a>
-    </div>
-
-    <div class="hero-stats">
-      <div class="stat-card">
-        <div class="stat-value"><span class="accent">7</span>+</div>
-        <div class="stat-label">Projects Shipped</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value"><span class="accent">3</span>+</div>
-        <div class="stat-label">Years Building</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value"><span class="accent">2</span></div>
-        <div class="stat-label">Revenue Products</div>
+    <div class="txt">
+      <div><span class="st live">Live</span><h3>Race for the Core</h3></div>
+      <div>
+        <p>A free sci-fi combat racing game in your browser. Play it on a normal screen or in a VR headset. Chapter 1 is playable now, more chapters are in the works.</p>
+        <a class="btn" href="/race-for-the-core">Play it free <svg aria-hidden="true"><use href="#go"/></svg></a>
       </div>
     </div>
+  </article>
 
-  </div>
-</div>
-
-<hr class="divider" />
-
-<!-- ── Projects ─────────────────────────────────── -->
-<section id="projects">
-  <div class="section-header">
-    <h2 class="section-title">Projects</h2>
-    <p class="section-sub">Things I've built and shipped</p>
-  </div>
-  <div class="projects-grid">
-
-    <div class="project-card">
-      <div class="card-preview">WTM</div>
-      <div class="card-body">
-        <div class="card-top">
-          <span class="card-name">WearTheMusic</span>
-          <span class="card-badge">E-commerce</span>
-        </div>
-        <p class="card-desc">Full e-commerce platform for official artist merch with cross-border delivery from EU/US to Russia. Artist catalog, filtering, cart, checkout, and Telegram order updates.</p>
-        <div class="card-stack">
-          <span class="tag">Next.js</span>
-          <span class="tag">React</span>
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">Prisma</span>
-          <span class="tag">Telegram Bot</span>
-        </div>
-        <a href="https://wearthemusic.vercel.app" target="_blank" rel="noopener" class="card-link">
-          Visit site
-          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="card-preview">RP</div>
-      <div class="card-body">
-        <div class="card-top">
-          <span class="card-name">RedditPilot</span>
-          <span class="card-badge">SaaS · B2B</span>
-        </div>
-        <p class="card-desc">AI-powered B2B SaaS that monitors subreddits and drafts context-aware replies to help businesses generate leads from Reddit conversations.</p>
-        <div class="card-stack">
-          <span class="tag">Next.js</span>
-          <span class="tag">OpenAI API</span>
-          <span class="tag">PostgreSQL</span>
-        </div>
-        <a href="https://redditpilot.io" target="_blank" rel="noopener" class="card-link">
-          Visit site
-          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="card-preview">FP</div>
-      <div class="card-body">
-        <div class="card-top">
-          <span class="card-name">findpal.app</span>
-          <span class="card-badge">Mobile · Beta</span>
-        </div>
-        <p class="card-desc">Mobile app for discovering local events and connecting with people around shared hobbies. Currently in beta.</p>
-        <div class="card-stack">
-          <span class="tag">React Native</span>
-          <span class="tag">Node.js</span>
-          <span class="tag">PostgreSQL</span>
-        </div>
-        <a href="https://findpal.app" target="_blank" rel="noopener" class="card-link">
-          Visit site
-          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="card-preview">JB</div>
-      <div class="card-body">
-        <div class="card-top">
-          <span class="card-name">Jobby</span>
-          <span class="card-badge">AI Tool</span>
-        </div>
-        <p class="card-desc">AI job application tool that fetches listings and generates tailored cover letters, CVs, and application materials.</p>
-        <div class="card-stack">
-          <span class="tag">Next.js</span>
-          <span class="tag">OpenAI API</span>
-        </div>
-        <a href="https://jobby-blond.vercel.app" target="_blank" rel="noopener" class="card-link">
-          Visit site
-          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="card-preview">XG</div>
-      <div class="card-body">
-        <div class="card-top">
-          <span class="card-name">xegnage.studio</span>
-          <span class="card-badge">AI · Revenue</span>
-        </div>
-        <p class="card-desc">AI tool for monitoring mentions and drafting replies on X/Twitter for content creators. First paying user acquired organically.</p>
-        <div class="card-stack">
-          <span class="tag">Next.js</span>
-          <span class="tag">OpenAI API</span>
-        </div>
-        <a href="https://xegnage.studio" target="_blank" rel="noopener" class="card-link">
-          Visit site
-          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="card-preview">AI</div>
-      <div class="card-body">
-        <div class="card-top">
-          <span class="card-name">AI Study Platform</span>
-          <span class="card-badge">Hackathon</span>
-        </div>
-        <p class="card-desc">AI-powered educational platform built at a hackathon with a co-founder. Personalized study flows adapting to each learner's pace.</p>
-        <div class="card-stack">
-          <span class="tag">Next.js</span>
-          <span class="tag">OpenAI API</span>
-        </div>
-        <a href="https://hackaton-hoiv.vercel.app" target="_blank" rel="noopener" class="card-link">
-          Visit site
-          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="card-preview">LI</div>
-      <div class="card-body">
-        <div class="card-top">
-          <span class="card-name">LockedIn</span>
-          <span class="card-badge">Productivity</span>
-        </div>
-        <p class="card-desc">Productivity and focus app targeting Gen Z, designed to build deep work habits and minimize distractions.</p>
-        <div class="card-stack">
-          <span class="tag">Next.js</span>
-        </div>
-        <a href="https://lockedin-pied.vercel.app" target="_blank" rel="noopener" class="card-link">
-          Visit site
-          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-
+  <div class="stove">
+    <article class="dish">
+      <div class="burner"><svg class="fire" viewBox="0 0 200 200" aria-hidden="true"><use href="#burner"/></svg><div class="pan" style="--a:-140deg"><b></b><img src="/img/busted.webp" width="600" height="600" loading="lazy" alt="The planning table in BUSTED: a small model of a jewellery shop with a guard, and the crew next to it"></div></div>
+      <span class="st works"><svg aria-hidden="true"><use href="#heat"/></svg>In the works</span>
+      <h3>BUSTED</h3>
+      <p>A heist game, as an early prototype. Plan the robbery on a table, then do it, with bots as your crew. In the browser or in VR. The online version is solo only.</p>
+      <a class="btn" href="/busted">Try the prototype <svg aria-hidden="true"><use href="#go"/></svg></a>
+    </article>
+    <article class="dish">
+      <div class="burner"><svg class="fire" viewBox="0 0 200 200" aria-hidden="true"><use href="#burner"/></svg><div class="pan" style="--a:-42deg"><b></b><img src="/img/swarmle.webp" width="600" height="600" loading="lazy" alt="A solved Swarmle puzzle: one thick orange line through the numbers 1 to 4"></div></div>
+      <span class="st works"><svg aria-hidden="true"><use href="#heat"/></svg>In the works</span>
+      <h3>Swarmle</h3>
+      <p>A daily puzzle. Draw one line through the numbers and fill every square. It has a leaderboard and live races. Friends are playing an early version.</p>
+    </article>
+    <article class="dish">
+      <div class="burner"><svg class="fire" viewBox="0 0 200 200" aria-hidden="true"><use href="#burner"/></svg><div class="pan" style="--a:-40deg"><b></b><svg class="lid" viewBox="0 0 200 200" aria-hidden="true"><path id="arc" d="M100 100m-69 0a69 69 0 0 1 138 0" fill="none"/><text text-anchor="middle"><textPath href="#arc" startOffset="50%">Stolen Crown</textPath></text><circle cx="100" cy="104" r="33" fill="#1d1b18"/><path d="M82 115V94l9 8 9-14 9 14 9-8v21z" fill="#ffc62b"/></svg></div></div>
+      <span class="st works"><svg aria-hidden="true"><use href="#heat"/></svg>In the works</span>
+      <h3>Stolen Crown</h3>
+      <p>A knight fights his way through a castle and its bosses.</p>
+    </article>
   </div>
 </section>
 
-<hr class="divider" />
-
-<!-- ── Tech Stack ────────────────────────────────── -->
-<section id="skills">
-  <div class="section-header">
-    <h2 class="section-title">Tech Stack</h2>
-    <p class="section-sub">Technologies I work with</p>
-  </div>
-  <div class="stack-grid">
-    <div class="stack-card">
-      <div class="stack-card-title">Frontend</div>
-      <div class="stack-tags">
-        <span class="stack-tag">React</span>
-        <span class="stack-tag">Next.js</span>
-        <span class="stack-tag">TypeScript</span>
-        <span class="stack-tag">React Native</span>
+<section id="mobile" class="wrap">
+  <div class="head"><h2>Mobile</h2></div>
+  <div class="stove two">
+    <article class="dish">
+      <div class="burner"><svg class="fire" viewBox="0 0 200 200" aria-hidden="true"><use href="#burner"/></svg><div class="pan" style="--a:-125deg"><b></b><img src="/img/findpal.webp" width="600" height="600" loading="lazy" alt="The FindPal app on a phone, with plans like a pub quiz and a run club around it"></div></div>
+      <div>
+        <span class="st works"><svg aria-hidden="true"><use href="#heat"/></svg>In the works</span>
+        <h3>FindPal</h3>
+        <p>Find something to do nearby, and people to do it with. Every plan you go to becomes a stamp in your passport.</p>
+        <a class="btn" href="https://findpal.app">See findpal.app <svg aria-hidden="true"><use href="#go"/></svg></a>
       </div>
-    </div>
-    <div class="stack-card">
-      <div class="stack-card-title">Backend &amp; Database</div>
-      <div class="stack-tags">
-        <span class="stack-tag">Node.js</span>
-        <span class="stack-tag">PostgreSQL</span>
-        <span class="stack-tag">Python</span>
+    </article>
+    <article class="dish">
+      <div class="burner"><svg class="fire" viewBox="0 0 200 200" aria-hidden="true"><use href="#burner"/></svg><div class="pan" style="--a:-48deg"><b></b><img src="/img/adara.webp" width="600" height="600" loading="lazy" alt="The Adara coach, a white cartoon figure, doing a squat with a barbell"></div></div>
+      <div>
+        <span class="st works"><svg aria-hidden="true"><use href="#heat"/></svg>In the works</span>
+        <h3>Adara</h3>
+        <p>A training log for the gym. It shows what you did last time, so you know what to beat.</p>
       </div>
-    </div>
-    <div class="stack-card">
-      <div class="stack-card-title">AI &amp; APIs</div>
-      <div class="stack-tags">
-        <span class="stack-tag">OpenAI API</span>
-        <span class="stack-tag">Claude API</span>
-      </div>
-    </div>
-    <div class="stack-card">
-      <div class="stack-card-title">DevOps &amp; Tools</div>
-      <div class="stack-tags">
-        <span class="stack-tag">Docker</span>
-        <span class="stack-tag">Vercel</span>
-        <span class="stack-tag">Git</span>
-      </div>
-    </div>
+    </article>
   </div>
 </section>
 
-<hr class="divider" />
-
-<!-- ── Contact ──────────────────────────────────── -->
-<section id="contact">
-  <div class="section-header">
-    <h2 class="section-title">Get in touch</h2>
+<section id="web" class="wrap">
+  <div class="head"><h2>Web</h2></div>
+  <div class="table">
+    <article class="plate sm">
+      <a class="pic" style="--bg:#faf5e9;--at:0 0" href="https://break1tdown.com" tabindex="-1" aria-hidden="true"><img src="/img/break1tdown.webp" width="1204" height="1008" loading="lazy" alt=""></a>
+      <div class="row"><h3>break1tdown</h3><span class="st live">Live</span></div>
+      <p>Short breakdowns of how founders built their products.</p>
+      <a class="go" href="https://break1tdown.com">break1tdown.com</a>
+    </article>
+    <article class="plate">
+      <a class="pic" style="--bg:#ffc5cd" href="https://redditpilot.io" tabindex="-1" aria-hidden="true"><img src="/img/redditpilot.webp" width="1652" height="980" loading="lazy" alt=""></a>
+      <div class="row"><h3>RedditPilot</h3><span class="st live">Live</span></div>
+      <p>A Reddit marketing coach. You note what really happened, and it turns your own words into posts and replies.</p>
+      <a class="go" href="https://redditpilot.io">redditpilot.io</a>
+    </article>
+    <article class="plate">
+      <a class="pic" style="--bg:#0b0b0d" href="https://wearthemusic.vercel.app" tabindex="-1" aria-hidden="true"><img src="/img/wtm.webp" width="1736" height="1029" loading="lazy" alt=""></a>
+      <div class="row"><h3>WearTheMusic</h3><span class="st live">Live, orders paused</span></div>
+      <p>Official artist merch, delivered to Russia. New orders are paused at the moment, but you can look around the shop.</p>
+      <a class="go" href="https://wearthemusic.vercel.app">Visit WearTheMusic</a>
+    </article>
+    <article class="plate sm">
+      <div class="pic name" style="--bg:#e9e7e1" aria-hidden="true">XEngage</div>
+      <div class="row"><h3>XEngage</h3><span class="st off">Offline right now</span></div>
+      <p>Helps people write on X in their own voice.</p>
+    </article>
   </div>
-  <p class="contact-body">
-    Open to interesting projects, collaborations, and full-time opportunities. Reach out directly.
-  </p>
-  <a href="mailto:andrey@arama.dev" class="btn-accent">
-    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/>
-    </svg>
-    andrey@arama.dev
-  </a>
+
+  <div class="stove two">
+    <article class="dish">
+      <div class="burner"><svg class="fire" viewBox="0 0 200 200" aria-hidden="true"><use href="#burner"/></svg><div class="pan" style="--a:-125deg"><b></b><img src="/img/kept-between.webp" width="560" height="560" loading="lazy" alt="Drawing of two people under an umbrella, looking at a low sun"></div></div>
+      <div>
+        <span class="st works"><svg aria-hidden="true"><use href="#heat"/></svg>In the works</span>
+        <h3>Kept Between</h3>
+        <p>A private book for two, made from your own photos and words.</p>
+      </div>
+    </article>
+    <article class="dish">
+      <div class="burner"><svg class="fire" viewBox="0 0 200 200" aria-hidden="true"><use href="#burner"/></svg><div class="pan" style="--a:-45deg"><b></b><svg class="lid" viewBox="0 0 200 200" aria-hidden="true"><text text-anchor="middle"><textPath href="#arc" startOffset="50%">Founder HQ</textPath></text><circle cx="100" cy="104" r="33" fill="#1d1b18"/><path d="M84 96h32M84 104h32M84 112h20" stroke="#ffc62b" stroke-width="4.5" stroke-linecap="round"/></svg></div></div>
+      <div>
+        <span class="st works"><svg aria-hidden="true"><use href="#heat"/></svg>In the works</span>
+        <h3>Founder HQ</h3>
+        <p>One workspace for all projects, AI chats, agents and terminals.</p>
+      </div>
+    </article>
+  </div>
 </section>
 
-<hr class="divider" />
+<section id="earlier" class="wrap old">
+  <h2>Earlier work</h2>
+  <ul>
+    <li><a href="https://jobby-blond.vercel.app"><b>Jobby</b><span>Finds job listings and drafts the application</span><svg aria-hidden="true"><use href="#go"/></svg></a></li>
+    <li><a href="https://hackaton-hoiv.vercel.app"><b>AI Study Platform</b><span>Study help, built at a hackathon</span><svg aria-hidden="true"><use href="#go"/></svg></a></li>
+    <li><a href="https://lockedin-pied.vercel.app"><b>Lockin</b><span>Turns your life goals into a game</span><svg aria-hidden="true"><use href="#go"/></svg></a></li>
+  </ul>
+</section>
+</main>
 
-<!-- ── Footer ───────────────────────────────────── -->
-<footer>
-  <span class="footer-copy">© 2026 Andrey Arama</span>
-  <div class="footer-links">
-    <a href="https://github.com/zekmaro" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://linkedin.com/in/andrey-arama-5a9521252" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:andrey@arama.dev">Email</a>
+<footer id="contact" class="hello">
+  <div class="wrap">
+    <h2 aria-label="Say hello">Say hell<span class="o">o<span class="pan" style="--a:-58deg"><b></b><svg class="egg" viewBox="0 0 100 100" aria-hidden="true"><path d="M47 17c14-5 27 2 31 14 3 8 10 13 8 25-2 13-13 14-20 21-8 8-22 10-32 3-8-6-9-14-15-22-6-9-3-21 6-26 9-5 13-12 22-15Z" fill="#fff"/><circle cx="51" cy="49" r="17" fill="#ffb300"/><path d="M41 45c1.5-5 5-7.5 9-8" fill="none" stroke="#ffe08a" stroke-width="3.5" stroke-linecap="round"/></svg></span></span></h2>
+    <div class="in">
+      <div>
+        <p>I am open to interesting projects, collaborations and <span style="white-space:nowrap">full-time</span> work.</p>
+        <a class="mail" href="mailto:andrey@arama.dev">andrey@arama.dev</a>
+      </div>
+      <ul>
+        <li><a class="btn ghost" href="https://github.com/zekmaro">GitHub</a></li>
+        <li><a class="btn ghost" href="https://linkedin.com/in/andrey-arama-5a9521252">LinkedIn</a></li>
+      </ul>
+    </div>
+    <p class="fine"><span>© 2027 Andrey Arama</span><span>Made with Godot, TypeScript, React, React Native, Node.js, Python and PostgreSQL</span></p>
   </div>
 </footer>
 
+<script>
+// The bar shows which section you are in.
+const links = [...document.querySelectorAll('.bar a')];
+const parts = links.map(a => document.querySelector(a.hash));
+const mark = () => {
+  const line = innerHeight * .45;
+  let now = parts.findLastIndex(p => p.getBoundingClientRect().top < line);
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = parts.length - 1;
+  links.forEach((a, i) => { a.classList.toggle('here', i === now); i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+};
+addEventListener('scroll', mark, { passive: true });
+addEventListener('resize', mark);
+mark();
+
+// The race moves on big screens only, and only once you get to it.
+const film = document.querySelector('.film');
+const wanted = matchMedia('(min-width: 900px) and (hover: hover) and (prefers-reduced-motion: no-preference)').matches && !navigator.connection?.saveData;
+if (wanted) new IntersectionObserver(([e], self) => {
+  if (!e.isIntersecting) return;
+  self.disconnect();
+  const v = Object.assign(document.createElement('video'), { src: '/img/race.mp4', muted: true, loop: true, playsInline: true });
+  v.setAttribute('aria-hidden', 'true');
+  const b = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Pause video' });
+  let stopped = false;
+  b.onclick = () => { stopped = !stopped; stopped ? v.pause() : v.play(); b.textContent = stopped ? 'Play video' : 'Pause video'; };
+  v.addEventListener('playing', () => film.append(v, b), { once: true });
+  v.play().catch(() => {});
+  new IntersectionObserver(([x]) => { if (!stopped) x.isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(film);
+}, { threshold: .25 }).observe(film);
+</script>
 </body>
 </html>
